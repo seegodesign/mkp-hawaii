@@ -1,0 +1,27 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import CirclesContent from '../components/CirclesContent.astro';
+import { getCircles } from '../lib/tina/data';
+import { islands } from '../lib/tina/islands';
+
+const { data } = await getCircles();
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={data.circles.description} />
+    <meta name="theme-color" content="#003e45" />
+    <meta property="og:title" content={data.circles.title} />
+    <meta property="og:description" content={data.circles.description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{data.circles.title}</title>
+  </head>
+  <body>
+    <TinaIsland name="circles" wrapper={islands.circles.wrapper} primary>
+      <CirclesContent data={data.circles} />
+    </TinaIsland>
+  </body>
+</html>

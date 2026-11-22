@@ -1,0 +1,92 @@
+---
+import { tinaField } from '@tinacms/astro';
+import type { FaqQuery } from '../../tina/__generated__/types';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props { data: FaqQuery['faq']; }
+const { data } = Astro.props;
+
+// Keep CMS answers plain text, with paragraphs and consecutive bullet lines.
+function answerBlocks(answer: string) {
+  const blocks: { type: 'paragraph' | 'list'; lines: string[] }[] = [];
+  for (const line of answer.split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
+    if (line.startsWith('- ')) {
+      const previous = blocks.at(-1);
+      if (previous?.type === 'list') previous.lines.push(line.slice(2));
+      else blocks.push({ type: 'list', lines: [line.slice(2)] });
+    } else blocks.push({ type: 'paragraph', lines: [line] });
+  }
+  return blocks;
+}
+---
+<SiteHeader active="faq" />
+<main id="main-content">
+  <section class="faq-intro" aria-labelledby="faq-title">
+    <div class="faq-container">
+      <p class="eyebrow">Get to know MKP Hawaiʻi</p>
+      <h1 id="faq-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
+      <div class="yellow-rule" aria-hidden="true"></div>
+      <p class="faq-description" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
+    </div>
+  </section>
+  <section class="faq-container faq-questions" aria-label="Frequently asked questions" data-tina-field={tinaField(data, 'questions')}>
+    {data.questions?.map(item => item && (
+      <details class="faq-item">
+        <summary><h2 data-tina-field={tinaField(item, 'question')}>{item.question}</h2><span class="faq-toggle" aria-hidden="true"></span></summary>
+        <div class="faq-answer" data-tina-field={tinaField(item, 'answer')}>
+          {answerBlocks(item.answer).map(block => block.type === 'list'
+            ? <ul>{block.lines.map(line => <li>{line}</li>)}</ul>
+            : <p>{block.lines[0]}</p>)}
+        </div>
+      </details>
+    ))}
+  </section>
+  <section class="faq-contact" aria-labelledby="faq-contact-title">
+    <div class="faq-container">
+      <p class="eyebrow">Keep the conversation going</p>
+      <h2 id="faq-contact-title">Still have a question?</h2>
+      <p>Connect with our Hawaiʻi community. We’re here to listen and help you explore.</p>
+      <a class="button" href="https://hawaii.mkpusa.org/contact/">Let’s talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<SiteFooter />
+
+<style>
+  .faq-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
+  .faq-intro { background: var(--teal); color: #fff; padding-block: 72px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 20px; }
+  h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.1; letter-spacing: -2px; }
+  .yellow-rule { margin-block: 24px; }
+  .faq-description { max-width: 660px; font-size: 19px; line-height: 1.65; color: #e0edeb; }
+  .faq-questions { padding-block: 56px 72px; }
+  .faq-item { border-bottom: 1px solid #d9dfdb; }
+  .faq-item:first-child { border-top: 1px solid #d9dfdb; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 4px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--teal); background: #f7f8f6; }
+  h2 { font-size: 21px; line-height: 1.45; font-weight: 700; }
+  .faq-toggle { position: relative; flex: 0 0 24px; height: 24px; color: var(--teal); }
+  .faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; background: currentColor; top: 11px; left: 4px; width: 16px; height: 2px; }
+  .faq-toggle::after { transform: rotate(90deg); }
+  details[open] .faq-toggle::after { display: none; }
+  .faq-answer { padding: 0 48px 30px 4px; font-size: 17px; line-height: 1.8; color: #485255; overflow-wrap: anywhere; }
+  .faq-answer p + p, .faq-answer ul + p { margin-top: 16px; }
+  .faq-answer ul { padding-left: 24px; margin-block: 16px; }
+  .faq-answer li + li { margin-top: 6px; }
+  .faq-contact { background: #f2efea; padding-block: 56px; }
+  .faq-contact .eyebrow { color: var(--teal); }
+  .faq-contact h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -1px; }
+  .faq-contact p:not(.eyebrow) { margin-top: 16px; max-width: 560px; font-size: 18px; line-height: 1.7; color: #485255; }
+  .faq-contact .button { margin-top: 24px; font-size: 20px; }
+  @media (max-width: 560px) {
+    .faq-intro { padding-block: 48px; }
+    h1 { letter-spacing: -1px; }
+    .faq-description { font-size: 17px; }
+    .faq-questions { padding-block: 32px 48px; }
+    summary { padding-block: 22px; gap: 16px; }
+    h2 { font-size: 18px; }
+    .faq-answer { padding-right: 4px; font-size: 16px; }
+  }
+</style>

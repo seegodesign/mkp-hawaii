@@ -1,0 +1,85 @@
+---
+import '../styles/home.css';
+interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles'; }
+const { active = 'home' } = Astro.props;
+const contactUrl = 'https://hawaii.mkpusa.org/contact/';
+const circlesUrl = '/circles/';
+---
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="home">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="ManKind Project Hawaiʻi home">
+      <img src="/uploads/mkp-usa-logo.png" alt="The ManKind Project USA" width="1200" height="267" />
+      <span class="brand-location"><img src="/uploads/hawaii-vector.svg" alt="Hawaiʻi" width="111" height="66.2" /></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class:list={{ active: active === 'home' }} href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+      <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
+      <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>Weekend</a>
+      <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
+      <a class="button header-cta" href={contactUrl}>Get Involved</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+        <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
+        <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>Weekend</a>
+        <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
+        <a class="button" href={contactUrl}>Get Involved</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px 20px; background: var(--yellow); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { background: #fff; color: #0c192a; }
+.header-inner { max-width: 1440px; height: 110px; padding: 10px 32px 10px 50px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+.brand img { width: 300px; height: auto; }
+.brand-location { border-left: 1px solid #c1bfbf; margin-left: 27px; padding: 4px 0 4px 24px; font-size: 26px; font-weight: 700; }
+.brand .brand-location img { display: block; width: 3.5em; height: auto; }
+.desktop-nav { display: flex; align-items: center; gap: 30px; font-size: 18px; font-weight: 700; }
+.desktop-nav > a { text-decoration: none; position: relative; white-space: nowrap; }
+.desktop-nav > a:not(.button) { padding: 14px 0 20px; }
+.desktop-nav > a:not(.button)::after { content: ''; position: absolute; height: 5px; bottom: 7px; left: 0; width: 100%; background: var(--yellow); transform: scaleX(0); transition: transform .2s; }
+.desktop-nav > a.active::after, .desktop-nav > a:hover::after { transform: scaleX(1); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 36px; min-height: 56px; border-radius: 0; background: var(--yellow); color: #080b0b; text-decoration: none; font-weight: 800; font-size: 26px; line-height: 1.2; transition: background .2s, transform .2s; }
+.button:hover { background: #ffe56a; transform: translateY(-2px); }
+.header-cta { font-size: 20px; min-height: 42px; padding: 8px 26px; }
+.mobile-menu { display: none; }
+@media (max-width: 1100px) {
+  .header-inner { padding: 10px 30px; gap: 20px; }
+  .brand img { width: 250px; }
+  .brand-location { font-size: 23px; margin-left: 20px; padding-left: 20px; }
+  .desktop-nav { gap: 25px; font-size: 16px; }
+  .header-cta { font-size: 17px; padding: 9px 20px; }
+}
+@media (max-width: 900px) {
+  .header-inner { height: 100px; padding: 10px 24px; }
+  .brand img { width: 230px; }
+  .brand-location { font-size: 22px; }
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; }
+  .mobile-menu summary { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px; list-style: none; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu summary span { width: 25px; height: 2px; background: currentColor; }
+  .mobile-menu nav { position: absolute; z-index: 5; top: 100px; right: 0; left: 0; background: #fff; display: flex; flex-direction: column; align-items: stretch; padding: 18px 24px 26px; gap: 8px; box-shadow: 0 10px 20px #0003; }
+  .mobile-menu nav a { padding: 12px; text-decoration: none; font-size: 18px; font-weight: 700; }
+  .mobile-menu nav .button { margin-top: 8px; align-self: flex-start; padding: 12px 28px; }
+}
+@media (max-width: 560px) {
+  .header-inner { height: 96px; padding: 10px 16px; gap: 10px; }
+  .brand img { width: 192px; }
+  .brand-location { font-size: 18px; margin-left: 13px; padding-left: 13px; }
+  .mobile-menu nav { top: 96px; }
+  .mobile-menu summary { padding: 10px 4px; }
+}
+@media (max-width: 359px) {
+  .brand img { width: 160px; }
+  .brand-location { font-size: 16px; margin-left: 10px; padding-left: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .button, .desktop-nav > a::after { transition: none; } .button:hover { transform: none; } }
+</style>

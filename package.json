@@ -6,12 +6,28 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "astro dev --background && tinacms dev --port 4002 --datalayer-port 9000",
+    "dev:stop": "astro dev stop",
+    "dev:status": "astro dev status",
+    "dev:logs": "astro dev logs",
+    "check": "astro check",
+    "build": "tinacms build && astro build",
+    "build:local": "tinacms build --local --skip-cloud-checks --port 4002 --datalayer-port 9000 -c \"astro build\"",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "@astrojs/node": "^11.1.14",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tinacms/astro": "^0.8.0",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5",
+    "tinacms": "^3.15.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tinacms/cli": "^4.0.5",
+    "@types/node": "^24.19.2",
+    "typescript": "^6.0.3"
   }
 }

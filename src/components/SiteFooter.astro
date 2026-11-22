@@ -1,0 +1,39 @@
+---
+const contactUrl = 'https://hawaii.mkpusa.org/contact/';
+---
+<footer class="nw-footer">
+  <div class="nw-container nw-footer-top">
+    <a class="nw-footer-brand" href="/" aria-label="ManKind Project Hawaiʻi home"><img src="/uploads/mkp-usa-logo.png" width="1200" height="267" alt="The ManKind Project USA" loading="lazy" /><span>Hawaiʻi</span></a>
+    <p>Stronger men. Deeper connection.<br />A better world, together.</p>
+    <nav aria-label="Footer navigation"><a href="/">Home</a><a href="/circles/">Circles</a><a href="/weekend/">Weekend</a><a href="/faq/">FAQ</a><a href={contactUrl}>Get Involved ↗</a></nav>
+  </div>
+  <div class="nw-container nw-footer-bottom"><span>© {new Date().getFullYear()} ManKind Project Hawaiʻi</span><span>Part of the ManKind Project USA community.</span><a href="https://mkpusa.org/">Visit MKP USA ↗</a></div>
+</footer>
+
+<style>
+.nw-container { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
+.nw-footer { border-top: 1px solid #dedfd4; background: #f0eee6; }
+.nw-footer-top { display: flex; justify-content: space-between; gap: 40px; align-items: center; padding-block: 45px; }
+.nw-footer-brand { text-decoration: none; display: flex; align-items: center; gap: 17px; }
+.nw-footer-brand img { width: 180px; height: auto; mix-blend-mode: multiply; }
+.nw-footer-brand > span { border-left: 1px solid #bbbfb0; padding-left: 17px; font-size: 16px; font-weight: 600; }
+.nw-footer-top > p { font-size: 11px; color: #606b59; }
+.nw-footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.nw-footer nav > a { text-decoration: none; font-size: 11px; font-weight: 550; }
+.nw-footer nav > a:hover { text-decoration: underline; }
+.nw-footer-bottom { border-top: 1px solid #d6d9ce; display: flex; justify-content: space-between; gap: 20px; padding-block: 20px; color: #606c57; font-size: 9px; }
+.nw-footer-bottom a { text-decoration: none; }
+@media (max-width: 1150px) {
+  .nw-container { width: calc(100% - 72px); }
+  .nw-footer-top { flex-wrap: wrap; }
+  .nw-footer nav { margin-left: auto; }
+}
+@media (max-width: 700px) {
+  .nw-container { width: calc(100% - 44px); }
+  .nw-footer-top { flex-direction: column; align-items: flex-start; gap: 25px; padding-block: 35px; }
+  .nw-footer nav { margin-left: 0; gap: 24px; }
+  .nw-footer-top > p { font-size: 12px; }
+  .nw-footer-bottom { flex-direction: column; gap: 9px; font-size: 10px; }
+  :global(.nw-page) .nw-footer-bottom { padding-bottom: 105px; }
+}
+</style>

@@ -1,0 +1,79 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro';
+import type { PageQuery } from '../../tina/__generated__/types';
+import Icon from './Icon.astro';
+import SiteHeader from './SiteHeader.astro';
+import '../styles/home.css';
+
+interface Props {
+  data: PageQuery['page'];
+}
+
+const { data } = Astro.props;
+const contactUrl = 'https://hawaii.mkpusa.org/contact/';
+const weekendUrl = '/weekend/';
+const values = [
+  { icon: 'brotherhood', label: 'Brotherhood' },
+  { icon: 'mountains', label: 'Personal Growth' },
+  { icon: 'lotus', label: 'Emotional Integrity' },
+  { icon: 'wave', label: 'Service to Hawaiʻi' },
+] as const;
+---
+
+<SiteHeader active="home" />
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src={data.heroImage || '/uploads/weekend/summit-victory.webp'} alt="Men celebrating and helping one another reach a Hawaiian mountain summit at sunrise" width="1672" height="941" fetchpriority="high" data-tina-field={tinaField(data, 'heroImage')} />
+    <div class="hero-inner"><div class="hero-copy">
+      <p class="eyebrow"> MKPHawaiʻi</p>
+      <h1 id="hero-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
+      <div class="yellow-rule"></div>
+      <div class="hero-description" data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>
+      <a class="button" href={contactUrl}>Get Involved <Icon name="arrow" /></a>
+    </div></div>
+  </section>
+  <section class="values" aria-label="Our values">
+    <ul>{values.map(value => <li><Icon name={value.icon} /><span>{value.label}</span></li>)}</ul>
+  </section>
+  <section class="weekend" id="weekend" aria-labelledby="weekend-title">
+    <div class="weekend-copy">
+      <h2 id="weekend-title" data-tina-field={tinaField(data, 'weekendHeading')}>{data.weekendHeading}</h2>
+      <div class="yellow-rule"></div>
+      <p data-tina-field={tinaField(data, 'weekendDescription')}>{data.weekendDescription}</p>
+      <a class="button button-teal" href={weekendUrl}>Learn About the Weekend <Icon name="arrow" /></a>
+    </div>
+    <img class="weekend-photo" src={data.weekendImage || '/uploads/hawaii-mountains.jpg'} alt="Lush green ridges along the Nā Pali Coast in Hawaiʻi" width="1400" height="933" loading="lazy" data-tina-field={tinaField(data, 'weekendImage')} />
+  </section>
+  <section class="home-section events-section" id="events" aria-labelledby="events-title">
+    <div class="section-intro"><p class="eyebrow">Connect in Hawaiʻi</p><h2 id="events-title">Upcoming events</h2><p>Find a place to connect, grow, and take your next step.</p></div>
+    <div class="event-grid">{data.events?.map(event => event && <article class="event-card" data-tina-field={tinaField(event)}>
+      <Icon name="calendar" class="event-icon" />
+      <h3>{event.title}</h3>
+      <p class="event-description">{event.description}</p>
+      <dl><div><dt>Date</dt><dd>{event.date}</dd></div><div><dt>Time</dt><dd>{event.time}</dd></div>{event.location && <div><dt>Place</dt><dd>{event.location}</dd></div>}<div><dt>Contact</dt><dd>{event.contactName}</dd></div></dl>
+      <a class="event-contact" href={event.contactUrl || contactUrl}>Ask about this event <Icon name="arrow" /></a>
+    </article>)}</div>
+    {!data.events?.length && <p>New gatherings are being planned. <a href={contactUrl}>Contact the Hawaiʻi team for upcoming dates.</a></p>}
+  </section>
+  <section class="stories-section" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="home-section">
+      <div class="section-intro"><p class="eyebrow">Voices from our community</p><h2 id="testimonials-title">Every man has a story.</h2><p>Connection looks different for everyone. Hear what it can mean.</p></div>
+      {!data.testimonialsApproved && <p class="placeholder-note">Sample testimonials for layout preview. Quotes and videos will be replaced with approved participant stories.</p>}
+      <div class="testimonial-grid">{data.testimonials?.map(story => story && <figure class="testimonial-card" data-tina-field={tinaField(story)}>
+        <span class="quote-mark" aria-hidden="true">“</span><blockquote><p>“{story.quote}”</p></blockquote><figcaption>{story.name}{!data.testimonialsApproved && <span>Sample testimonial</span>}</figcaption>
+      </figure>)}</div>
+      <div class="video-grid">{data.videos?.map(video => video && <article class="video-card" data-tina-field={tinaField(video)}>
+        {video.url ? <a class="video-preview" href={video.url} aria-label={`Watch ${video.title}`}>
+          {video.poster && <img src={video.poster} alt="" width="960" height="540" loading="lazy" />}<span class="video-play" aria-hidden="true">▶</span><span class="video-action">Watch video ↗</span>
+        </a> : <div class="video-preview video-placeholder"><span class="video-placeholder-icon" aria-hidden="true">▷</span><span>Video testimonial coming soon</span></div>}
+        <div class="video-caption"><h3>{video.title}</h3><p>{video.url ? 'Watch a participant share his experience.' : 'A space for a participant to share his experience in his own words.'}</p></div>
+      </article>)}</div>
+    </div>
+  </section>
+</main>
+<footer class="home-footer">
+  <div><p class="eyebrow">Stay connected</p><h2>Keep in touch with MKP Hawaiʻi.</h2><p>Follow our community for stories, gatherings, and updates.</p></div>
+  <nav aria-label="Community links"><a href="/circles/">Circles</a><a href="/faq/">FAQ</a><a target="_blank" href="https://www.instagram.com/mkphawaii/">Instagram ↗</a><a target="_blank" href="https://www.facebook.com/mkphawaii/">Facebook ↗</a></nav>
+  <p class="home-copyright">© {new Date().getFullYear()} ManKind Project Hawaiʻi</p>
+</footer>

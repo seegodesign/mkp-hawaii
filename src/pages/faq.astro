@@ -1,0 +1,27 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import FaqContent from '../components/FaqContent.astro';
+import { getFaq } from '../lib/tina/data';
+import { islands } from '../lib/tina/islands';
+
+const { data } = await getFaq();
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={data.faq.description} />
+    <meta name="theme-color" content="#003e45" />
+    <meta property="og:title" content={data.faq.title} />
+    <meta property="og:description" content={data.faq.description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{data.faq.title}</title>
+  </head>
+  <body>
+    <TinaIsland name="faq" wrapper={islands.faq.wrapper} primary>
+      <FaqContent data={data.faq} />
+    </TinaIsland>
+  </body>
+</html>

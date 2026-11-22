@@ -16,6 +16,13 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.*
+!.env.example
+
+# Tina generates these on dev/build; tina-lock.json is committed.
+tina/__generated__/
+public/admin/
+.tina/
 
 # macOS-specific files
 .DS_Store

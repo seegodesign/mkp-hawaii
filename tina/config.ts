@@ -1,0 +1,146 @@
+import { defineConfig } from 'tinacms';
+
+export default defineConfig({
+  branch: process.env.TINA_BRANCH || process.env.GITHUB_HEAD_REF || process.env.VERCEL_GIT_COMMIT_REF || 'main',
+  clientId: process.env.PUBLIC_TINA_CLIENT_ID,
+  token: process.env.TINA_TOKEN,
+  build: { outputFolder: 'admin', publicFolder: 'public' },
+  media: { tina: { mediaRoot: 'uploads', publicFolder: 'public' } },
+  schema: {
+    collections: [
+      {
+        name: 'circles', label: 'Circles page', path: 'content/circles', format: 'json',
+        ui: { allowedActions: { create: false, delete: false }, router: () => '/circles/' },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title', isTitle: true, required: true },
+          { type: 'string', name: 'heading', label: 'Hero heading', required: true },
+          { type: 'string', name: 'description', label: 'Introduction / search description', required: true, ui: { component: 'textarea' } },
+          { type: 'object', name: 'howItWorks', label: 'How I-Groups work', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Heading', required: true },
+            { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+          ] },
+          { type: 'object', name: 'rounds', label: 'Meeting rounds', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Heading', required: true },
+            { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+          ] },
+          { type: 'object', name: 'coordinators', label: 'Island coordinators', list: true,
+            ui: { itemProps: (item) => ({ label: item.island || 'Island coordinator' }) },
+            fields: [
+              { type: 'string', name: 'island', label: 'Island', required: true },
+              { type: 'string', name: 'name', label: 'Coordinator name', required: true },
+              { type: 'string', name: 'email', label: 'Email address', required: true },
+              { type: 'string', name: 'phone', label: 'Phone number', required: true },
+              { type: 'string', name: 'sourceUrl', label: 'Public coordinator listing URL', required: true },
+            ],
+          },
+          { type: 'object', name: 'agreements', label: 'Boundaries and agreements', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Heading', required: true },
+            { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+          ] },
+        ],
+      },
+      {
+        name: 'faq',
+        label: 'FAQ page',
+        path: 'content/faq',
+        format: 'json',
+        ui: { allowedActions: { create: false, delete: false }, router: () => '/faq/' },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title', isTitle: true, required: true },
+          { type: 'string', name: 'heading', label: 'Heading', required: true },
+          { type: 'string', name: 'description', label: 'Introduction / search description', ui: { component: 'textarea' } },
+          {
+            type: 'object', name: 'questions', label: 'Questions and answers', list: true,
+            ui: { itemProps: (item) => ({ label: item.question || 'New question' }) },
+            fields: [
+              { type: 'string', name: 'question', label: 'Question', required: true },
+              { type: 'string', name: 'answer', label: 'Answer', required: true, description: 'Put each paragraph on its own line. Start a line with "- " for a bullet point.', ui: { component: 'textarea' } },
+            ],
+          },
+        ],
+      },
+      {
+        name: 'page',
+        label: 'Pages',
+        path: 'content/pages',
+        format: 'md',
+        match: { include: 'home' },
+        ui: {
+          allowedActions: { create: false, delete: false },
+          router: () => '/',
+        },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title', isTitle: true, required: true },
+          { type: 'string', name: 'heading', label: 'Heading', required: true },
+          { type: 'image', name: 'heroImage', label: 'Hero image' },
+          { type: 'string', name: 'weekendHeading', label: 'Weekend heading' },
+          { type: 'string', name: 'weekendDescription', label: 'Weekend description', ui: { component: 'textarea' } },
+          { type: 'image', name: 'weekendImage', label: 'Weekend image' },
+          { type: 'object', name: 'events', label: 'Upcoming events', list: true, ui: { itemProps: (item) => ({ label: item.title }) }, fields: [
+            { type: 'string', name: 'title', label: 'Event name', required: true },
+            { type: 'string', name: 'date', label: 'Date or date range', required: true },
+            { type: 'string', name: 'time', label: 'Time (include time zone)', required: true },
+            { type: 'string', name: 'location', label: 'Location' },
+            { type: 'string', name: 'description', label: 'Simple description', ui: { component: 'textarea' } },
+            { type: 'string', name: 'contactName', label: 'Contact person or team', required: true },
+            { type: 'string', name: 'contactUrl', label: 'Contact link (https://, mailto: or tel:)' },
+          ] },
+          { type: 'boolean', name: 'testimonialsApproved', label: 'Testimonials are approved for publication (removes sample labels)' },
+          { type: 'object', name: 'testimonials', label: 'Text testimonials', list: true, fields: [
+            { type: 'string', name: 'quote', label: 'Quote', required: true, ui: { component: 'textarea' } },
+            { type: 'string', name: 'name', label: 'Participant name', required: true },
+          ] },
+          { type: 'object', name: 'videos', label: 'Video testimonials', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Video title', required: true },
+            { type: 'string', name: 'url', label: 'Video link (leave empty for placeholder)' },
+            { type: 'image', name: 'poster', label: 'Preview image' },
+          ] },
+          { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
+        ],
+      },
+      {
+        name: 'weekend',
+        label: 'Weekend page',
+        path: 'content/weekend',
+        format: 'json',
+        ui: { allowedActions: { create: false, delete: false }, router: () => '/weekend/' },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title', isTitle: true, required: true },
+          { type: 'string', name: 'heading', label: 'Hero heading', required: true },
+          { type: 'string', name: 'description', label: 'Hero description', ui: { component: 'textarea' } },
+          { type: 'image', name: 'heroImage', label: 'Hero photograph', required: true },
+          { type: 'image', name: 'connectionImage', label: 'Connection photograph', required: true },
+          { type: 'image', name: 'landscapeImage', label: 'Landscape photograph', required: true },
+          { type: 'string', name: 'contactUrl', label: 'Conversation / contact URL' },
+          { type: 'string', name: 'registrationUrl', label: 'Confirmed registration URL (leave empty until available)' },
+          { type: 'string', name: 'dates', label: 'Weekend dates' },
+          { type: 'string', name: 'location', label: 'Venue / location' },
+          { type: 'string', name: 'cost', label: 'Registration cost' },
+          { type: 'string', name: 'status', label: 'Registration status' },
+          { type: 'string', name: 'recognition', label: 'Recognition statements', list: true },
+          { type: 'object', name: 'benefits', label: 'Possible benefits', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Heading' },
+            { type: 'string', name: 'description', label: 'Description', ui: { component: 'textarea' } },
+          ] },
+          { type: 'boolean', name: 'storiesApproved', label: 'All stories, names, portraits and permissions verified (removes draft labels)' },
+          { type: 'object', name: 'stories', label: 'Stories (drafts — replace with approved testimonials)', list: true, fields: [
+            { type: 'string', name: 'theme', label: 'Theme' },
+            { type: 'string', name: 'quote', label: 'Quote', ui: { component: 'textarea' } },
+            { type: 'string', name: 'name', label: 'Participant name' },
+            { type: 'image', name: 'image', label: 'Portrait' },
+            { type: 'string', name: 'alt', label: 'Portrait description' },
+          ] },
+          { type: 'object', name: 'logistics', label: 'What to expect', list: true, fields: [
+            { type: 'string', name: 'title', label: 'Heading' },
+            { type: 'string', name: 'description', label: 'Details', ui: { component: 'textarea' } },
+          ] },
+          { type: 'object', name: 'faqs', label: 'Frequently asked questions', list: true, fields: [
+            { type: 'string', name: 'question', label: 'Question' },
+            { type: 'string', name: 'answer', label: 'Answer', ui: { component: 'textarea' } },
+            { type: 'string', name: 'confirmation', label: 'Policy confirmation note (clear after approval)' },
+          ] },
+        ],
+      },
+    ],
+  },
+});

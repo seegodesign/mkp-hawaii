@@ -1,0 +1,139 @@
+---
+import { tinaField } from '@tinacms/astro';
+import type { WeekendQuery } from '../../tina/__generated__/types';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import WeekendIcon from './WeekendIcon.astro';
+import '../styles/weekend.css';
+interface Props { data: WeekendQuery['weekend']; }
+const { data } = Astro.props;
+const benefitIcons = ['compass', 'connection', 'sun', 'path', 'people'];
+const contactUrl = data.contactUrl || 'https://hawaii.mkpusa.org/contact/';
+const registrationUrl = data.registrationUrl || contactUrl;
+---
+<SiteHeader active="weekend" />
+<div class="nw-page">
+  <main id="main-content">
+    <section class="nw-hero" aria-labelledby="nw-title">
+      <img class="nw-hero-photo" src={data.heroImage} width="1208" height="877" alt="A group of men gathered on a green lawn overlooking the Hawaiʻi coastline" fetchpriority="high" data-tina-field={tinaField(data, 'heroImage')} />
+      <div class="nw-container nw-hero-layout">
+        <div class="nw-hero-copy">
+          <img class="nw-hero-logo" src="/uploads/nwta-logo.svg" width="1193" height="343" alt="" />
+          <h1 id="nw-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
+          <p class="nw-hero-description" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
+          <a href="#explore" class="nw-button nw-button-yellow">Explore the Weekend <WeekendIcon name="down" /></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nw-page-nav" aria-label="Weekend page sections">
+      <div class="nw-container flex items-center justify-between gap-6">
+        <div class="nw-anchor-links flex items-center gap-8"><a href="#explore">The invitation</a><a href="#about">The experience</a><a href="#stories">The stories</a><a href="#expect">The details</a><a href="#questions">Your questions</a></div>
+        <a class="nw-nav-cta" href="#upcoming">Upcoming weekend <WeekendIcon /></a>
+      </div>
+    </nav>
+
+
+    <section id="upcoming" class="nw-container nw-upcoming" aria-labelledby="upcoming-title">
+      <div class="nw-upcoming-heading">
+        <h2 id="upcoming-title">Your next adventure.</h2>
+        <p>Join us for the next New Warrior Training Adventure in Hawaiʻi.</p>
+      </div>
+      <div class="nw-next-weekend" id="registration-details">
+        <div class="nw-next-photo">
+          <img src={data.heroImage} alt="Men gathered together on a lawn overlooking the Hawaiʻi coast" width="1208" height="877" loading="lazy" data-tina-field={tinaField(data, 'heroImage')} />
+          <span class="nw-next-photo-label">New Warrior Training Adventure</span>
+          <div class="nw-next-photo-caption"><span>Show up as you are.</span><strong>Discover what’s possible.</strong></div>
+        </div>
+        <div class="nw-next-booking">
+          <div class="nw-next-date">
+            <p class="nw-eyebrow">Next Hawaiʻi NWTA · Friday–Sunday</p>
+            <h3 data-tina-field={tinaField(data, 'dates')}>{data.dates}</h3>
+            <div class="nw-next-location"><WeekendIcon name="pin" /><span data-tina-field={tinaField(data, 'location')}>{data.location}</span></div>
+          </div>
+          <div class="nw-next-offer">
+            <div class="nw-next-price"><span class="nw-next-original"><span class="sr-only">Regular price </span><s>$895</s></span><strong data-tina-field={tinaField(data, 'cost')}>{data.cost}</strong><span>per person</span></div>
+            <p class="nw-next-saving" data-tina-field={tinaField(data, 'status')}>{data.status}</p>
+            <ul class="nw-next-inclusions"><li><WeekendIcon name="check" /> Includes integration training</li><li>Includes nudity</li></ul>
+          </div>
+          <div class="nw-next-action">
+            <a class="nw-button nw-button-yellow" href={registrationUrl} target={data.registrationUrl ? '_blank' : undefined} rel={data.registrationUrl ? 'noopener noreferrer' : undefined}>{data.registrationUrl ? 'Register for the Weekend' : 'Ask about registration'} <WeekendIcon /></a>
+            <p>{data.registrationUrl ? 'Take the next step. Show up as you are.' : 'Connect with the Hawaiʻi team to reserve your place.'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="nw-container nw-section nw-recognition" aria-labelledby="recognition-title">
+      <div class="nw-recognition-photo">
+        <img src={data.connectionImage} alt="Men with their arms around one another, connecting outdoors in Hawaiʻi" width="1000" height="707" loading="lazy" data-tina-field={tinaField(data, 'connectionImage')} />
+        <span class="nw-photo-caption">Real connection. Right here in Hawaiʻi.</span>
+        <div class="nw-photo-note"><span class="nw-eyebrow">A different kind of strength</span><p>You don't have to<br />do it all alone.</p></div>
+      </div>
+      <div class="nw-recognition-copy">
+        <p class="nw-eyebrow nw-muted">A moment to be honest</p>
+        <h2 id="recognition-title">Does any of this<br />sound familiar?</h2>
+        <ul class="nw-recognition-list">{data.recognition?.map(statement => <li><span aria-hidden="true">—</span>{statement}</li>)}</ul>
+        <p class="nw-emphasis">You don't have to figure it all out alone.</p>
+      </div>
+    </section>
+
+    <section id="about" class="nw-about" aria-labelledby="about-title">
+      <div class="nw-container nw-section nw-about-grid">
+        <div><p class="nw-eyebrow">Step out of the everyday</p><h2 id="about-title">A weekend away.<br />A step toward yourself.</h2><p class="nw-about-label">The New Warrior Training Adventure</p></div>
+        <div class="nw-prose"><p>The NWTA is an immersive, experiential weekend for men. A chance to pause the noise, take an honest look at your life, and explore how you want to show up in it.</p><p>Through personal challenge, self-discovery, and connection with other men, you're invited to look at the patterns you carry—and the choices you can make next.</p><p>You bring your experience. Your questions. Your willingness to explore. You don't need to have it all figured out.</p><a class="nw-text-link" href="#expect">Get a feel for the weekend <WeekendIcon /></a></div>
+      </div>
+      <div class="nw-about-landscape"><img src={data.landscapeImage} alt="Lush green Hawaiian coastal ridges meeting the Pacific Ocean" width="1600" height="1066" loading="lazy" /><span>Room to breathe. Space to see things differently.</span></div>
+    </section>
+
+    <section class="nw-container nw-section nw-benefits" aria-labelledby="benefits-title">
+      <div class="nw-section-heading"><div><p class="nw-eyebrow nw-muted">Possibility, not a promise</p><h2 id="benefits-title">What might you take home?</h2></div><p>Every man's experience is his own.<br />Here are a few possibilities to explore.</p></div>
+      <div class="nw-benefits-grid">{data.benefits?.map((benefit, i) => <article><WeekendIcon name={benefitIcons[i]} /><span class="nw-benefit-number">0{i + 1}</span><h3>{benefit?.title}</h3><p>{benefit?.description}</p></article>)}</div>
+      <div class="nw-benefits-invitation"><span>You don't need to become someone else. Start with who you are.</span><a href="#upcoming" class="nw-text-link">Find your next step <WeekendIcon /></a></div>
+    </section>
+
+    <section id="stories" class="nw-stories" aria-labelledby="stories-title">
+      <div class="nw-container nw-section">
+        <div class="nw-section-heading"><div><p class="nw-eyebrow nw-muted">Different men. Different journeys.</p><h2 id="stories-title">Stories from men<br />who've been there.</h2></div>{!data.storiesApproved && <p class="nw-draft-note"><span>Stories in development</span>These are sample quotes and stock portraits.<br />Replace with approved participant stories.</p>}</div>
+        <div class="nw-stories-grid">{data.stories?.map(story => <article class="nw-story"><div class="nw-story-image"><img src={story?.image} alt={story?.alt} width="560" height="680" loading="lazy" />{!data.storiesApproved && <span>Illustrative portrait</span>}</div><div class="nw-story-copy"><p class="nw-story-theme">{story?.theme}</p><blockquote>“{story?.quote}”</blockquote><p class="nw-story-name">{story?.name} {!data.storiesApproved && <span>· Draft testimonial</span>}</p></div></article>)}</div>
+      </div>
+    </section>
+
+    <section id="expect" class="nw-container nw-section nw-expect" aria-labelledby="expect-title">
+      <div class="nw-section-heading"><div><p class="nw-eyebrow nw-muted">A little clarity goes a long way</p><h2 id="expect-title">What to expect.</h2></div><p>Big questions and practical details.<br />You deserve to understand both.</p></div>
+      <div class="nw-logistics-grid">{data.logistics?.map((item, i) => <article><span class="nw-detail-number">0{i + 1}</span><div><h3>{item?.title}</h3><p>{item?.description}</p></div></article>)}</div>
+      <div class="nw-confirmation-note"><span aria-hidden="true">ⓘ</span><p>We're confirming the next Hawaiʻi weekend. The details above are planning placeholders; please speak with the team before making travel or payment arrangements.</p><a href={contactUrl}>Ask the team <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section id="questions" class="nw-faq-section" aria-labelledby="questions-title">
+      <div class="nw-container nw-section nw-faq-grid">
+        <div class="nw-faq-intro"><p class="nw-eyebrow nw-muted">It's good to ask</p><h2 id="questions-title">Your questions.<br />Honest answers.</h2><p>Curiosity and skepticism are welcome here. Take the time you need.</p><a href={contactUrl} class="nw-text-link">Let's have a conversation <WeekendIcon /></a></div>
+        <div class="nw-faq-list">{data.faqs?.map(faq => <details class="nw-faq"><summary>{faq?.question}<span class="nw-plus" aria-hidden="true"></span></summary><div class="nw-faq-answer"><p>{faq?.answer}</p>{faq?.confirmation && <p class="nw-policy-note">To be confirmed: {faq.confirmation}</p>}{faq?.question?.startsWith('Can I') && <a class="nw-text-link" href={contactUrl}>Contact the Hawaiʻi team <WeekendIcon /></a>}</div></details>)}</div>
+      </div>
+    </section>
+
+
+    <section class="nw-final" aria-labelledby="final-title">
+      <img src={data.landscapeImage} alt="Dramatic green cliffs and open ocean along the Hawaiian coast" width="1600" height="1066" loading="lazy" />
+      <div class="nw-container nw-final-content"><p class="nw-eyebrow">The next step is yours</p><h2 id="final-title">Your next chapter<br />starts with a decision.</h2><p>You don't need to have all the answers.<br />Just the willingness to explore what's possible.</p><div class="nw-final-paths"><a class="nw-final-path" href={data.registrationUrl || '#upcoming'} target={data.registrationUrl ? '_blank' : undefined} rel={data.registrationUrl ? 'noopener noreferrer' : undefined}><span>I'm Ready</span><span>Register for the Weekend <WeekendIcon /></span></a><a class="nw-final-path" href={contactUrl}><span>I'm Curious</span><span>Talk to a Man <WeekendIcon /></span></a></div></div>
+    </section>
+
+    <section class="nw-container nw-referral" aria-labelledby="referral-title"><div><p class="nw-eyebrow nw-muted">For partners, friends & family</p><h2 id="referral-title">Know a man who might benefit from this experience?</h2><p>Share an invitation, without an expectation. Let him explore, ask questions, and decide for himself. The choice to participate should always be his.</p></div><div class="nw-share-control"><button type="button" class="nw-share-button" id="nw-share"><WeekendIcon name="share" /> Share this page</button><p id="nw-share-status" role="status" aria-live="polite"></p></div></section>
+  </main>
+  <SiteFooter />
+  <div class="nw-mobile-cta" aria-label="Take the next step"><a href={contactUrl}>Let's talk <span aria-hidden="true">↗</span></a><a class="nw-button nw-button-yellow" href="#upcoming">Upcoming weekend <WeekendIcon /></a></div>
+</div>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#nw-share');
+  const status = document.querySelector<HTMLElement>('#nw-share-status');
+  button?.addEventListener('click', async () => {
+    const url = new URL('/weekend/', window.location.origin).href;
+    try {
+      if (navigator.share) await navigator.share({ title: 'New Warrior Training Adventure · Hawaiʻi', url });
+      else { await navigator.clipboard.writeText(url); if (status) status.textContent = 'Link copied. Share it when the time feels right.'; }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+      if (status) status.textContent = `Copy this link to share: ${url}`;
+    }
+  });
+</script>
