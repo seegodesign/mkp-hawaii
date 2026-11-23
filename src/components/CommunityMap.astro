@@ -1,0 +1,452 @@
+---
+import type { CirclesQuery } from "../../tina/__generated__/types";
+import mapSvg from "../../public/uploads/hawaii-vector.svg?raw";
+interface Props {
+  coordinators: CirclesQuery["circles"]["coordinators"];
+}
+const { coordinators } = Astro.props;
+const paths = [...mapSvg.matchAll(/<path d="([^"]+)"/g)].map(
+  (match) => match[1],
+);
+const normalize = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036fʻ’']/g, "")
+    .toLowerCase();
+const islands = [
+  { name: "Niʻihau", key: "niihau", path: 6, x: 8, y: 23, hit: [4, 12, 9, 9] },
+  { name: "Kauaʻi", key: "kauai", path: 3, x: 19, y: 7, hit: [13, 8, 12, 10] },
+  { name: "Oʻahu", key: "oahu", path: 1, x: 44, y: 14, hit: [37, 15, 16, 12] },
+  {
+    name: "Molokaʻi",
+    key: "molokai",
+    path: 4,
+    x: 61,
+    y: 22,
+    hit: [55, 23, 12, 6],
+  },
+  { name: "Lānaʻi", key: "lanai", path: 5, x: 58, y: 38, hit: [58, 29, 7, 6] },
+  { name: "Maui", key: "maui", path: 2, x: 76, y: 28, hit: [66, 28, 14, 8] },
+  {
+    name: "Kahoʻolawe",
+    key: "kahoolawe",
+    path: 7,
+    x: 67,
+    y: 44,
+    hit: [65, 36, 6, 5],
+  },
+  {
+    name: "Hawaiʻi",
+    key: "hawaii",
+    path: 0,
+    x: 90,
+    y: 66,
+    hit: [80, 37, 22, 24],
+  },
+].map((island) => ({
+  ...island,
+  coordinator: coordinators?.find(
+    (item) => item && normalize(item.island ?? "").includes(island.key),
+  ),
+}));
+---
+
+<section
+  id="island-coordinators"
+  class="community-map-section"
+  aria-labelledby="community-map-title"
+>
+  <div class="circles-container circles-section">
+    <div class="circles-section-heading">
+      <h2 id="community-map-title">Find the circle nearest you</h2>
+      <p>
+        Every connection starts with a conversation. Find your island and meet
+        the coordinator who can help you find your circle.
+      </p>
+    </div>
+    <community-map>
+      <p class="map-instruction" id="map-instruction">
+        Hover over an island, or select it, to connect.
+      </p>
+      <div class="map-canvas">
+        <svg
+          viewBox="0 0 111 70"
+          aria-label="Interactive map of the Hawaiian islands"
+          aria-describedby="map-instruction"
+        >
+          {islands.map((island) => (
+            <g
+              class="map-island"
+              data-has-coordinator={Boolean(island.coordinator)}
+              role="button"
+              tabindex="0"
+              aria-label={`Show community contact for ${island.name}`}
+              aria-controls={`map-contact-${island.key}`}
+              aria-expanded="false"
+              data-island={island.key}
+            >
+              <rect
+                class="map-hit"
+                x={island.hit[0]}
+                y={island.hit[1]}
+                width={island.hit[2]}
+                height={island.hit[3]}
+                rx="1"
+              />
+              <path d={paths[island.path]} vector-effect="non-scaling-stroke" />
+              {island.coordinator && (
+                <text x={island.x} y={island.y} text-anchor="middle">
+                  {island.name}
+                </text>
+              )}
+            </g>
+          ))}
+        </svg>
+        {islands.map(({ key, name, coordinator }) => (
+          <div
+            class="map-contact"
+            id={`map-contact-${key}`}
+            role="region"
+            aria-label={`${name} community contact`}
+            hidden
+          >
+            <button
+              class="map-close"
+              type="button"
+              aria-label="Close community contact"
+            >
+              ×
+            </button>
+            <p class="map-contact-island">{name}</p>
+            <p class="map-contact-role">
+              {coordinator
+                ? "Community coordinator"
+                : "Connect with the Hawaiʻi team"}
+            </p>
+            {coordinator ? (
+              <>
+                <h3>{coordinator.name}</h3>
+                {coordinator.email && (
+                  <a href={`mailto:${coordinator.email}`}>
+                    {coordinator.email}
+                  </a>
+                )}
+                {coordinator.phone && (
+                  <a href={`tel:+1${coordinator.phone.replace(/\D/g, "")}`}>
+                    {coordinator.phone}
+                  </a>
+                )}
+              </>
+            ) : (
+              <>
+                <h3>Let’s find your circle.</h3>
+                <p>Contact our team for help finding a group near you.</p>
+                <a href="mailto:hawaii@mkpusa.org">hawaii@mkpusa.org</a>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="map-island-list" aria-label="Choose your island">
+        {islands
+          .filter(({ coordinator }) => coordinator)
+          .map(({ key, name }) => (
+            <button
+              type="button"
+              data-island={key}
+              aria-controls={`map-contact-${key}`}
+              aria-expanded="false"
+            >
+              {name}
+            </button>
+          ))}
+      </div>
+      <noscript>
+        <p>
+          Enable JavaScript to explore the map, or contact the Hawaiʻi team
+          below.
+        </p>
+      </noscript>
+    </community-map>
+  </div>
+</section>
+
+<script>
+  class CommunityMap extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = "true";
+      const triggers = [
+        ...this.querySelectorAll<HTMLElement | SVGElement>("[data-island]"),
+      ];
+      const cards = [...this.querySelectorAll<HTMLElement>(".map-contact")];
+      const canvas = this.querySelector<HTMLElement>(".map-canvas")!;
+      let active: string | undefined;
+      let timer: ReturnType<typeof setTimeout>;
+      const close = () => {
+        cards.forEach((card) => {
+          card.hidden = true;
+        });
+        triggers.forEach((trigger) =>
+          trigger.setAttribute("aria-expanded", "false"),
+        );
+        active = undefined;
+      };
+      const show = (trigger: HTMLElement | SVGElement) => {
+        clearTimeout(timer);
+        close();
+        active = trigger.dataset.island;
+        const card = cards.find((item) => item.id === `map-contact-${active}`)!;
+        card.hidden = false;
+        triggers.forEach((item) =>
+          item.setAttribute(
+            "aria-expanded",
+            String(item.dataset.island === active),
+          ),
+        );
+        const shape = triggers.find(
+          (item) =>
+            item instanceof SVGElement && item.dataset.island === active,
+        )!;
+        const bounds = shape.getBoundingClientRect();
+        const frame = canvas.getBoundingClientRect();
+        const left = Math.max(
+          12,
+          Math.min(
+            bounds.left - frame.left + bounds.width / 2 - card.offsetWidth / 2,
+            frame.width - card.offsetWidth - 12,
+          ),
+        );
+        const above = bounds.top - frame.top - card.offsetHeight - 12;
+        card.style.left = `${left}px`;
+        card.style.top = `${above >= 12 ? above : bounds.bottom - frame.top + 12}px`;
+      };
+      const deferClose = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (
+            !cards.some(
+              (card) => !card.hidden && card.contains(document.activeElement),
+            )
+          )
+            close();
+        }, 180);
+      };
+      const dismiss = () => {
+        clearTimeout(timer);
+        const trigger = triggers.find((item) => item.dataset.island === active);
+        if (cards.some((card) => card.contains(document.activeElement)))
+          (trigger as HTMLElement)?.focus();
+        close();
+      };
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("pointerenter", (event) => {
+          if ((event as PointerEvent).pointerType !== "touch") show(trigger);
+        });
+        trigger.addEventListener("pointerleave", (event) => {
+          if ((event as PointerEvent).pointerType !== "touch") deferClose();
+        });
+        trigger.addEventListener("focus", () => show(trigger));
+        trigger.addEventListener("click", () => show(trigger));
+        trigger.addEventListener("keydown", (event) => {
+          const key = (event as KeyboardEvent).key;
+          if (key === "Enter" || key === " ") {
+            event.preventDefault();
+            show(trigger);
+            cards
+              .find((card) => !card.hidden)
+              ?.querySelector<HTMLAnchorElement>("a")
+              ?.focus();
+          }
+          if (key === "ArrowDown") {
+            event.preventDefault();
+            show(trigger);
+            cards
+              .find((card) => !card.hidden)
+              ?.querySelector<HTMLAnchorElement>("a")
+              ?.focus();
+          }
+        });
+      });
+      cards.forEach((card) => {
+        card.addEventListener("pointerenter", () => clearTimeout(timer));
+        card.addEventListener("pointerleave", deferClose);
+        card.querySelector("button")?.addEventListener("click", dismiss);
+      });
+      this.addEventListener("focusout", (event) => {
+        if (!this.contains(event.relatedTarget as Node)) close();
+      });
+      this.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") dismiss();
+      });
+      this.addEventListener("pointerdown", (event) => {
+        if (
+          event.target === canvas ||
+          event.target === canvas.querySelector("svg")
+        )
+          close();
+      });
+    }
+  }
+  if (!customElements.get("community-map"))
+    customElements.define("community-map", CommunityMap);
+</script>
+
+<style>
+  .community-map-section {
+    background: var(--sky);
+  }
+  community-map {
+    display: block;
+  }
+  .map-instruction {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+  .map-canvas {
+    position: relative;
+    margin-block: 12px;
+    max-width: 50rem;
+    margin: 0 auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .map-island {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-hit {
+    fill: transparent;
+  }
+  .map-island path {
+    fill: var(--sage);
+    stroke: var(--teal);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: fill 0.18s;
+  }
+  .map-island[data-has-coordinator="false"] path {
+    fill: var(--mint);
+    stroke: var(--sage-muted);
+  }
+  .map-island text {
+    fill: var(--forest-light);
+    font-family: inherit;
+    font-size: 2.3px;
+    font-weight: 700;
+  }
+  .map-island:hover path,
+  .map-island[aria-expanded="true"] path {
+    fill: var(--yellow);
+    stroke: var(--gold-dark);
+  }
+  .map-island:focus-visible .map-hit {
+    stroke: var(--forest-light);
+    stroke-width: 0.3;
+    stroke-dasharray: 1 0.5;
+  }
+  .map-contact {
+    position: absolute;
+    z-index: 2;
+    width: min(310px, calc(100% - 24px));
+    padding: 24px;
+    background: var(--white);
+    border-top: 3px solid var(--teal);
+    box-shadow: 0 10px 36px var(--shadow-teal-15);
+    overflow-wrap: anywhere;
+  }
+  .map-contact[hidden] {
+    display: none;
+  }
+  .map-contact-island {
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding-right: 20px;
+  }
+  .map-contact-role {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    margin: 12px 0 5px;
+  }
+  .map-contact h3 {
+    font-size: 1.125rem;
+    margin-bottom: 12px;
+  }
+  .map-contact a {
+    display: block;
+    font-size: 0.875rem;
+    margin-top: 10px;
+    color: var(--forest-light);
+  }
+  .map-contact > p:not([class]) {
+    font-size: 0.875rem;
+  }
+  .map-close {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .map-island-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .map-island-list button {
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid var(--sage-muted);
+    border-radius: 30px;
+    color: var(--forest-light);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+  .map-island-list button:hover,
+  .map-island-list button[aria-expanded="true"] {
+    background: var(--forest-light);
+    color: white;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 4px;
+  }
+  @media (max-width: 640px) {
+    .map-contact {
+      position: relative;
+      left: auto !important;
+      top: auto !important;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .map-island-list {
+      margin-top: 24px;
+      gap: 8px;
+    }
+    .map-island-list button {
+      padding-inline: 18px;
+    }
+    .map-island text {
+      font-size: 2.8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-island path {
+      transition: none;
+    }
+  }
+</style>

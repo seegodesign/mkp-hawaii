@@ -11,11 +11,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, weekend copy and image, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
+Open http://localhost:4321/admin/index.html to edit **Home page** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, weekend copy and image, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
 
 The homepage uses clearly marked placeholder event details and sample testimonials until confirmed content is available. Circles opens `/circles/`, Weekend and the homepage training button open `/weekend/`, and Get Involved links to the existing Hawaii contact page. Both pages use unconfirmed event placeholders.
 
-The hero photograph is the provided project asset. The logo comes from [ManKind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
+The hero photograph is the provided project asset. The logo comes from [Mankind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
 
 `npm run dev` starts Astro in background mode and keeps Tina's local content server running in the terminal. Tina uses API port 4002 and datalayer port 9000 so it can run alongside projects using Tina's default ports. Wait for Tina's ready message before opening the editor. Press Ctrl+C to stop Tina, then run `npm run dev:stop` to stop Astro. Stop Tina before running a local build, which uses the same ports.
 
@@ -55,13 +55,15 @@ See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more 
 
 Visit `/weekend/`. In TinaCMS, open **Weekend page** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/weekend/page.json`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and Tailwind/CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
-Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details and replace the sample stories, participant names, portrait descriptions, and stock portraits with approved material. Only enable **All stories, names, portraits and permissions verified** once every story and image is approved; this removes the public draft labels. Clear individual FAQ confirmation notes after organizational review.
+Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details. Clear individual FAQ confirmation notes after organizational review.
 
-Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `brotherhood.webp` and `connection.webp` derive from the supplied community photo; `coast.webp` derives from the existing landscape. Illustrative portrait sources: [portrait 1](https://images.unsplash.com/photo-1500648767791-00dcc994a43e), [portrait 2](https://images.unsplash.com/photo-1560250097-0b93528c311a), [portrait 3](https://images.unsplash.com/photo-1519085360753-af0119f7cbe7). They do not depict training participants. Replace each image through Tina's media picker and update its description. FAQs use native HTML disclosure controls; page JavaScript handles sharing, alongside the existing Tina editor integration.
+Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape. FAQs use native HTML disclosure controls; page JavaScript handles sharing, alongside the existing Tina editor integration.
+
+The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaiʻi NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Weekend page → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
 
 ## Home page community content
 
-Edit **Pages → Home → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
+Edit **Home page → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
 
 Replace the sample text under **Text testimonials** and add approved video links under **Video testimonials**. An empty video URL displays a noninteractive coming-soon panel; a populated URL opens the video destination. Add an optional preview image through the media picker. Enable **Testimonials are approved for publication** after replacing all sample material with approved stories. Instagram and Facebook links appear in the homepage footer.
 

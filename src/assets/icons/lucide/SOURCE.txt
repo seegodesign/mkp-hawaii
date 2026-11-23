@@ -1,0 +1,11 @@
+Lucide icons: https://lucide.dev
+Upstream: https://github.com/lucide-icons/lucide
+Revision: e00b2b26350fe4dfb6f5273aa366f94974430903
+
+Original, unmodified SVGs from icons/:
+- users-round.svg
+- sprout.svg
+- heart-handshake.svg
+- hand-heart.svg
+
+License: see LICENSE in this directory.

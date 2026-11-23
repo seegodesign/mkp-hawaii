@@ -1,0 +1,50 @@
+:root {
+  --white: #ffffff;
+  --ink: #102a2c;
+  --ink-deep: #0c192a;
+  --navy: #183e63;
+  --navy-dark: #0b1d2e;
+  --ocean: #003e45;
+  --forest: #153d36;
+  --forest-light: #284f4b;
+  --teal: #356b64;
+  --teal-bright: #09606a;
+  --focus-blue: #007ab5;
+  --text: #485255;
+  --text-muted: #59655b;
+  --text-soft: #68735d;
+  --gold-dark: #735d20;
+  --gold: #a58619;
+  --gold-soft: #e6d597;
+  --yellow: #ffda27;
+  --yellow-light: #ffe56a;
+  --sage: #b8cdc0;
+  --sage-muted: #a9beb3;
+  --border: #d9dfdb;
+  --border-warm: #d9ddd0;
+  --sand: #f0eee6;
+  --cream: #faf9f5;
+  --surface: #f2efea;
+  --mint: #e1e9e3;
+  --sky: #b1e0ff;
+
+  /* Translucent colors for overlays, borders, and shadows. */
+  --cream-15: #f4f4e926;
+  --cream-5: #f4f4e90d;
+  --cream-96: #faf9f5f5;
+  --ink-deep-20: #0003;
+  --sage-55: #cbd5bc8c;
+  --shadow-forest-44: #07100a70;
+  --shadow-forest-76: #07100ac2;
+  --shadow-forest-8: #07100a15;
+  --shadow-forest-85: #07100ad9;
+  --shadow-navy-44: #11263d70;
+  --shadow-teal-15: #173b3026;
+  --white-14: #ffffff24;
+  --white-15: #ffffff26;
+  --white-25: #ffffff40;
+  --white-31: #ffffff50;
+  --white-38: #ffffff60;
+  --white-40: #ffffff66;
+  --white-50: #ffffff80;
+}

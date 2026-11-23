@@ -1,60 +1,234 @@
 ---
-import { tinaField } from '@tinacms/astro';
-import type { CirclesQuery } from '../../tina/__generated__/types';
-import SiteHeader from './SiteHeader.astro';
-import SiteFooter from './SiteFooter.astro';
-import '../styles/circles.css';
-interface Props { data: CirclesQuery['circles']; }
+import { tinaField } from "@tinacms/astro";
+import type { CirclesQuery } from "../../tina/__generated__/types";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import CommunityMap from "./CommunityMap.astro";
+import "../styles/circles.css";
+interface Props {
+  data: CirclesQuery["circles"];
+}
 const { data } = Astro.props;
+const agreementSources = {
+  open: "https://newengland.mkpusa.org/open-circle-agreements/",
+  guide: "https://mkpconnect.org/sites/default/files/Participant_Guide_to_MKP_USA_Online_Open_Mens_Groups.pdf",
+  toolkit: "https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf",
+};
+const circleAgreements = [
+  { title: "Confidentiality", text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work.", exception: 'Exception: Mandatory reporting and "duty to warn" laws override confidentiality if there is abuse/neglect of a child or vulnerable person, or an immediate threat of harm to self or others.', sources: [agreementSources.open, agreementSources.guide, agreementSources.toolkit] },
+  { title: 'Participation & "I" Statements', text: 'Speak openly and truthfully from your own perspective using "I" statements rather than "you," "we," or "he" statements. Every man retains the right to pass, say "no," or call "stop" at any time, and unsolicited advice is avoided unless explicitly asked for.', sources: [agreementSources.open, agreementSources.guide, agreementSources.toolkit] },
+  { title: "Safety", text: "Each man is responsible for his own physical and psychological safety, as well as the safety of others in the room.", sources: [agreementSources.toolkit, agreementSources.open] },
+  { title: "Non-Violence", text: "Violence—whether physical, verbal, emotional, or spiritual—is not tolerated. You acknowledge that your words and actions impact others and take responsibility for them.", sources: [agreementSources.guide] },
+  { title: "No Drugs or Alcohol", text: "Do not attend meetings under the influence of alcohol or recreational drugs. If you break this agreement, you agree to disclose it to the group and accept how the group chooses to handle it.", sources: [agreementSources.guide] },
+  { title: "Punctuality", text: "Groups start and end on time. If you arrive late, you enter without disrupting the flow of the circle (or follow the group's late-entry rule).", sources: [agreementSources.open, agreementSources.guide] },
+  { title: "Ethical Relationships (No Solicitation)", text: "Circles are not networking or business groups. Do not solicit business, promote personal agendas, or push religious or political beliefs during the meeting.", sources: [agreementSources.open, agreementSources.guide] },
+  { title: "Ask Permission", text: "Always ask before physically touching or facilitating/processing another man. Every participant has the right to decline unwanted physical contact or feedback.", sources: [agreementSources.open] },
+];
+
 ---
+
 <SiteHeader active="circles" />
 <main id="main-content" class="circles-page">
-  <section class="circles-hero" aria-labelledby="circles-title">
-    <div class="circles-container circles-hero-grid">
-      <div>
-        <p class="eyebrow">Men’s circles in Hawaiʻi</p>
-        <h1 id="circles-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
+  <section class="hero" aria-labelledby="circles-title">
+    <img
+      class="hero-photo"
+      src={data.heroImage}
+      alt="Men standing together outdoors in Hawaiʻi"
+      width="1800"
+      height="1013"
+      fetchpriority="high"
+      data-tina-field={tinaField(data, "heroImage")}
+    />
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 id="circles-title" data-tina-field={tinaField(data, "heading")}>
+          {data.heading}
+        </h1>
         <div class="yellow-rule" aria-hidden="true"></div>
-        <p class="circles-lead" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
-        <a class="button" href="#island-coordinators">Connect on your island <span aria-hidden="true">↓</span></a>
+        <p
+          class="hero-description"
+          data-tina-field={tinaField(data, "description")}
+        >
+          {data.description}
+        </p>
+        <a class="button" href="#island-coordinators">
+          Connect on your island <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <figure class="circles-photo"><img src="/uploads/weekend/brotherhood.webp" alt="Men standing together outdoors in Hawaiʻi" width="1800" height="1013" fetchpriority="high" /></figure>
     </div>
   </section>
-  <section class="circles-container circles-section" aria-labelledby="how-title">
-    <div class="circles-section-heading"><p class="eyebrow">Connection that continues</p><h2 id="how-title">How I-Groups work</h2><p>Integration Groups bring the work of personal growth into everyday life, with other men alongside you.</p></div>
-    <div class="circles-basics" data-tina-field={tinaField(data, 'howItWorks')}>
-      {data.howItWorks?.map((item, index) => item && <article><span class="circles-number" aria-hidden="true">0{index + 1}</span><h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3><p data-tina-field={tinaField(item, 'description')}>{item.description}</p></article>)}
-    </div>
-    <p class="circles-source">Part of MKP’s worldwide network of roughly 1,000 groups serving around 10,000 men. <a href="https://mkpusa.org/i-groups/">About MKP I-Groups ↗</a></p>
-  </section>
-  <section class="circles-islands" id="island-coordinators" aria-labelledby="islands-title">
-    <div class="circles-container circles-section">
-      <div class="circles-section-heading"><p class="eyebrow">Four islands. A place to begin.</p><h2 id="islands-title">Connect with your community</h2><p>Reach out to your island’s community coordinator. Share where you live, whether you’ve attended the NWTA, and what you’re looking for. Ask about current circles, guest visits, and meeting details before attending.</p></div>
-      <div class="circles-coordinators" data-tina-field={tinaField(data, 'coordinators')}>
-        {data.coordinators?.map(item => item && <article class="circles-card">
-          <p class="circles-island" data-tina-field={tinaField(item, 'island')}>{item.island}</p>
-          <p class="circles-role">Community coordinator</p>
-          <h3 data-tina-field={tinaField(item, 'name')}>{item.name}</h3>
-          <a class="circles-email" data-tina-field={tinaField(item, 'email')} href={`mailto:${item.email}?subject=${encodeURIComponent(`Connecting with a men’s circle on ${item.island}`)}`}>Email {item.name?.split(' ')[0]} <span aria-hidden="true">↗</span></a>
-          <a class="circles-address" href={`mailto:${item.email}`}>{item.email}</a>
-          <a class="circles-phone" data-tina-field={tinaField(item, 'phone')} href={`tel:+1${item.phone?.replace(/\D/g, '')}`}>{item.phone}</a>
-          <a class="circles-listing" data-tina-field={tinaField(item, 'sourceUrl')} href={item.sourceUrl}>View public coordinator listing ↗</a>
-        </article>)}
+  <section class="circles-intro" aria-labelledby="tradition-title">
+    <div class="circles-container circles-section circles-intro-layout">
+      <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
+      <div class="circles-intro-copy">
+        <p>
+          For thousands of years, men have gathered in circles to share wisdom,
+          face challenges, celebrate victories, and support one another through
+          life's transitions. Somewhere along the way, many of us lost touch
+          with this tradition.
+        </p>
+        <p>We're bringing it back.</p>
+        <p>
+          Our men's circles, also known as Integration Groups (I-Groups), bring
+          together everyday men from all walks of life who share a desire to
+          grow, live with integrity, and become better men, fathers, partners,
+          and leaders.
+        </p>
+        <p>
+          In a world that often expects men to figure everything out on their
+          own, we offer a place where you can put down the armor, speak
+          honestly, and be heard without judgment.
+        </p>
+        <p>
+          We don't try to fix each other. We don't give unsolicited advice. We
+          honor confidentiality, challenge each other with compassion, and take
+          responsibility for our own growth.
+        </p>
+        <p>
+          You don't need to have it all figured out. You just need to show up as
+          you are.
+        </p>
+        <p>
+          <strong>Find your circle. Find your brothers. Find yourself.</strong>
+        </p>
       </div>
-      <p class="circles-help">Not sure who to contact? Email the Hawaiʻi team at <a href="mailto:hawaii@mkpusa.org">hawaii@mkpusa.org</a> or <a href="https://hawaii.mkpusa.org/contact/">use the contact form</a>.</p>
     </div>
   </section>
-  <section class="circles-container circles-section circles-meeting" aria-labelledby="meeting-title">
-    <div class="circles-section-heading"><p class="eyebrow">Inside the circle</p><h2 id="meeting-title">Space to listen.<br />Room to be heard.</h2><p>Meetings often move through structured rounds. The exact flow varies by group.</p><a class="circles-text-link" href="https://mkpconnect.org/sites/default/files/2011PrimaryIntegrationTrainingandI-GroupManual.pdf">Explore the I-Group manual (PDF) ↗</a></div>
-    <ol class="circles-rounds" data-tina-field={tinaField(data, 'rounds')}>{data.rounds?.map(item => item && <li><h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3><p data-tina-field={tinaField(item, 'description')}>{item.description}</p></li>)}</ol>
+  <section
+    class="circles-container circles-section"
+    aria-labelledby="how-title"
+  >
+    <div class="circles-section-heading">
+      <h2 id="how-title">How MKP circles work:</h2>
+      <p>
+        An I-Group (short for integration group) is a peer-facilitated support
+        circle where men meet regularly—typically weekly or biweekly for two to
+        three hours—to practice accountability, emotional literacy, conflict
+        resolution, and personal growth.
+      </p>
+    </div>
+    <div class="circles-basics" data-tina-field={tinaField(data, "howItWorks")}>
+      {data.howItWorks?.map(
+        (item, index) =>
+          item && (
+            <article>
+              <span class="circles-number" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+              <p data-tina-field={tinaField(item, "description")}>
+                {item.description}
+              </p>
+            </article>
+          ),
+      )}
+    </div>
+    <p class="circles-source">
+      Part of MKP’s worldwide network of roughly 1,000 groups serving around
+      10,000 men.{" "}
+      <a href="https://mkpusa.org/i-groups/">About MKP I-Groups ↗</a>
+    </p>
+  </section>
+  <CommunityMap coordinators={data.coordinators} />
+  <section
+    class="circles-container circles-section circles-meeting"
+    aria-labelledby="meeting-title"
+  >
+    <div class="circles-section-heading">
+      <h2 id="meeting-title">
+        Space to listen.
+        <br />
+        Room to be heard.
+      </h2>
+      <p>
+        Meetings often move through structured rounds. The exact flow varies by
+        group.
+      </p>
+      <a
+        class="circles-text-link"
+        target="_blank"
+        href="https://mkpconnect.org/sites/default/files/2011PrimaryIntegrationTrainingandI-GroupManual.pdf"
+      >
+        Explore the I-Group manual (PDF) ↗
+      </a>
+    </div>
+    <ol class="circles-rounds" data-tina-field={tinaField(data, "rounds")}>
+      {data.rounds?.map(
+        (item) =>
+          item && (
+            <li>
+              <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+              <p data-tina-field={tinaField(item, "description")}>
+                {item.description}
+              </p>
+            </li>
+          ),
+      )}
+    </ol>
   </section>
   <section class="circles-boundaries" aria-labelledby="boundaries-title">
-    <div class="circles-container circles-section"><div class="circles-section-heading"><p class="eyebrow">A foundation of trust</p><h2 id="boundaries-title">Shared agreements & clear boundaries</h2></div>
-      <div class="circles-agreements" data-tina-field={tinaField(data, 'agreements')}>{data.agreements?.map(item => item && <article><h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3><p data-tina-field={tinaField(item, 'description')}>{item.description}</p></article>)}</div>
-      <p class="circles-source"><a href="https://mkpwa.org.au/i-groups/">Read more about I-Group support and limitations ↗</a></p>
+    <div class="circles-container circles-section">
+      <div class="circles-section-heading">
+        <h2 id="boundaries-title">Shared agreements & clear boundaries</h2>
+      </div>
+      <div
+        class="circles-agreements"
+        data-tina-field={tinaField(data, "agreements")}
+      >
+        {data.agreements?.map(
+          (item) =>
+            item && (
+              <article>
+                <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+                <p data-tina-field={tinaField(item, "description")}>
+                  {item.description}
+                </p>
+              </article>
+            ),
+        )}
+      </div>
+      <ol class="circles-agreement-list">
+        {circleAgreements.map((agreement) => (
+          <li>
+            <h3>{agreement.title}</h3>
+            <p>{agreement.text}</p>
+            {agreement.exception && <p><em>{agreement.exception}</em></p>}
+            <p class="circles-agreement-sources">Sources: {agreement.sources.map((source, sourceIndex) => (
+              <a href={source} aria-label={`Source ${sourceIndex + 1} for ${agreement.title}`}>{sourceIndex + 1}</a>
+            ))}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="circles-source">
+        <a href="https://mkpwa.org.au/i-groups/">
+          Read more about I-Group support and limitations ↗
+        </a>
+      </p>
     </div>
   </section>
-  <section class="circles-container circles-section circles-next" aria-labelledby="new-title"><div><p class="eyebrow">New to men’s work?</p><h2 id="new-title">Start with a conversation.</h2><p>You can reach out before completing any training. A coordinator can explain visitor options and help you explore where to begin.</p><p><a href="https://mkpusa.org/mkp-i-group-lists/">Browse MKP I-Group lists ↗</a> · <a href="https://hawaii.mkpusa.org/mens-groups/">View Hawaiʻi group listings ↗</a></p></div><a class="button" href="#island-coordinators">Find your coordinator <span aria-hidden="true">↑</span></a></section>
+  <section
+    class="circles-container circles-section circles-next"
+    aria-labelledby="new-title"
+  >
+    <div>
+      <h2 id="new-title">Start with a conversation.</h2>
+      <p>
+        You can reach out before completing any training. A coordinator can
+        explain visitor options and help you explore where to begin.
+      </p>
+      <p>
+        <a href="https://mkpusa.org/mkp-i-group-lists/">
+          Browse MKP I-Group lists ↗
+        </a>{" "}
+        ·{" "}
+        <a href="https://hawaii.mkpusa.org/mens-groups/">
+          View Hawaiʻi group listings ↗
+        </a>
+      </p>
+    </div>
+    <a class="button" href="#island-coordinators">
+      Find your coordinator <span aria-hidden="true">↑</span>
+    </a>
+  </section>
 </main>
 <SiteFooter />

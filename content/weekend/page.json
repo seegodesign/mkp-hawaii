@@ -1,9 +1,9 @@
 {
-  "title": "The Weekend · New Warrior Training Adventure | ManKind Project Hawaiʻi",
+  "title": "The Weekend · New Warrior Training Adventure | Mankind Project Hawaiʻi",
   "heading": "New Warrior Training Adventure",
   "description": "The NWTA is a life affirming personal development event.  It’s the most widely recognized modern initiation experience for men in the world.\n\nThe training is led by men with extensive experience in men’s transformational work, and is staffed largely by volunteers from the Hawaii MKP community. We hold these weekends on Oahu, Maui, the Island of Hawaii and Kauai.\n\n",
-  "heroImage": "/uploads/heros/nwta-hawaii.jpg",
-  "connectionImage": "/uploads/weekend/connection.webp",
+  "heroImage": "/uploads/heros/nwta-hawaii.avif",
+  "connectionImage": "/uploads/jorge-barros-Vyp3SyYBgKo-unsplash.jpg",
   "landscapeImage": "/uploads/weekend/coast.webp",
   "contactUrl": "https://hawaii.mkpusa.org/contact/",
   "registrationUrl": "https://mkpconnect.org/civicrm/event/register?reset=1&id=95912&_gl=1*1iyryrs*_gcl_au*ODg0NjExNzc5LjE3OTAwNDc4Mzk.",
@@ -11,6 +11,21 @@
   "location": "Wailuku, Hawaiʻi",
   "cost": "$795",
   "status": "Early bird · Save $100 until January 29",
+  "weekendContacts": [
+    { "name": "Sam Molitas", "location": "Maui", "description": "Sam is a certified co-leader and has staffed over 40 NWTA weekends.", "phone": "808-854-7243", "email": "sam_molitas@hotmail.com" },
+    { "name": "Joel Cosseboom", "location": "Oʻahu", "phone": "(808) 778-1304", "email": "joel@cosseboom.com" },
+    { "name": "Jordan Doronila", "location": "Los Angeles", "phone": "973-902-2601", "email": "jmdoronila@ucla.edu" }
+  ],
+  "practicalLogistics": [
+    "Duration: 48 hours, Friday evening to Sunday afternoon.",
+    "Location: Camp facility with group accommodations.",
+    "Leadership: Internationally certified leader team."
+  ],
+  "practicalCosts": [
+    "Prices vary by location; the average is $995 US.",
+    "Includes accommodations, meals, and materials.",
+    "Financial assistance and payment plans are often available."
+  ],
   "recognition": [
     "You feel like you're carrying everything alone.",
     "You're successful on paper, but something feels missing.",
@@ -40,28 +55,18 @@
       "description": "Connection with a community you can continue to get to know."
     }
   ],
-  "storiesApproved": false,
   "stories": [
     {
-      "theme": "On finding connection",
-      "quote": "I came looking for answers. What mattered most was realizing I didn't have to work through everything by myself.",
-      "name": "Participant name",
-      "image": "/uploads/weekend/portrait-1.webp",
-      "alt": "Illustrative stock portrait of a man outdoors; not a training participant"
+      "title": "Steve discovers how we show up",
+      "vimeoId": "1144403915"
     },
     {
-      "theme": "On showing up differently",
-      "quote": "For me, the possibility was simple: being more honest with myself, and bringing that honesty home.",
-      "name": "Participant name",
-      "image": "/uploads/weekend/portrait-2.webp",
-      "alt": "Illustrative stock portrait of a man; not a training participant"
+      "title": "Matt finds his power",
+      "vimeoId": "1144403906"
     },
     {
-      "theme": "On taking the first step",
-      "quote": "I was skeptical. Having a conversation with someone who had been there helped me decide what was right for me.",
-      "name": "Participant name",
-      "image": "/uploads/weekend/portrait-3.webp",
-      "alt": "Illustrative stock portrait of a man; not a training participant"
+      "title": "Michael learns to connect",
+      "vimeoId": "1144403910"
     }
   ],
   "logistics": [
@@ -126,5 +131,6 @@
       "answer": "Start with the Hawaiʻi contact page and ask to speak with a man who has attended. Bring your questions, including the difficult ones. You can explore the idea without making a commitment.",
       "confirmation": ""
     }
-  ]
+  ],
+  "storiesHeading": "Hear from men who have done the weekend"
 }
