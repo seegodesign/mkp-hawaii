@@ -1,10 +1,11 @@
 ---
+import Hero from "./Hero.astro";
 import { tinaField } from '@tinacms/astro';
-import type { FaqQuery } from '../../tina/__generated__/types';
+import type { FaqPage } from '../lib/tina/data';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 
-interface Props { data: FaqQuery['faq']; }
+interface Props { data: FaqPage; }
 const { data } = Astro.props;
 
 // Keep CMS answers plain text, with paragraphs and consecutive bullet lines.
@@ -22,13 +23,16 @@ function answerBlocks(answer: string) {
 ---
 <SiteHeader active="faq" />
 <main id="main-content">
-  <section class="faq-intro" aria-labelledby="faq-title">
-    <div class="faq-container">
-      <h1 id="faq-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
-      <div class="yellow-rule" aria-hidden="true"></div>
-      <p class="faq-description" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
-    </div>
-  </section>
+  <Hero
+    variant="faq"
+    titleId="faq-title"
+    heading={data.heading}
+    headingField={tinaField(data, "heading")}
+  >
+    <p slot="description" class="faq-description" data-tina-field={tinaField(data, "description")}>
+      {data.description}
+    </p>
+  </Hero>
   <section class="faq-container faq-questions" aria-label="Frequently asked questions" data-tina-field={tinaField(data, 'questions')}>
     {data.questions?.map(item => item && (
       <details class="faq-item">
@@ -53,9 +57,6 @@ function answerBlocks(answer: string) {
 
 <style>
   .faq-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
-  .faq-intro { background: var(--navy); color: var(--white); padding-block: 72px; }
-  h1 { font-size: clamp(2.375rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -2px; }
-  .yellow-rule { margin-block: 24px; }
   .faq-description { max-width: 660px; font-size: 1.1875rem; line-height: 1.65; color: var(--mint); }
   .faq-questions { padding-block: 56px 72px; }
   .faq-item { border-bottom: 1px solid var(--border); }
@@ -77,8 +78,6 @@ function answerBlocks(answer: string) {
   .faq-contact p { margin-top: 16px; max-width: 560px; font-size: 1.125rem; line-height: 1.7; color: var(--text); }
   .faq-contact .button { margin-top: 24px; font-size: 1.25rem; }
   @media (max-width: 560px) {
-    .faq-intro { padding-block: 48px; }
-    h1 { letter-spacing: -1px; }
     .faq-description { font-size: 1.0625rem; }
     .faq-questions { padding-block: 32px 48px; }
     summary { padding-block: 22px; gap: 16px; }

@@ -1,8 +1,8 @@
 ---
-import type { CirclesQuery } from "../../tina/__generated__/types";
+import type { CirclesPage } from '../lib/tina/data';
 import mapSvg from "../../public/uploads/hawaii-vector.svg?raw";
 interface Props {
-  coordinators: CirclesQuery["circles"]["coordinators"];
+  coordinators: CirclesPage["coordinators"];
 }
 const { coordinators } = Astro.props;
 const paths = [...mapSvg.matchAll(/<path d="([^"]+)"/g)].map(

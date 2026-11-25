@@ -1,6 +1,7 @@
 ---
-title: 'Mankind Project Hawaiʻi | Brotherhood, Growth & Connection'
-heading: You Don't Have to Figure It Out Alone.
+_template: home
+title: 'ManKind Project Hawaiʻi | Brotherhood, Growth & Connection'
+heading: You don't have to figure it out alone!
 heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
 aboutMkp: 'The ManKind Project is men’s community for the 21st Century. MKP is a nonprofit training and education organization with three decades of proven success hosting life-changing experiential personal development programs for men. MKP supports a global network of free peer-facilitated men’s groups and supports men in leading lives of integrity, authenticity, and service.'
 whyWeExist: 'We believe that emotionally mature, powerful, compassionate, and purpose-driven men will help heal some of our society’s deepest wounds. We support the powerful brilliance of men and we are willing to look at, and take full responsibility for, the pain we are also capable of creating – and suffering. We care deeply about men, our families, communities, and the planet.'
@@ -49,4 +50,4 @@ videos:
     url: ''
 ---
 
-MKP Hawaii's mission is to bring together men from all walks of life to support each other in becoming the best version of ourselves as possible.
+MKP Hawaii brings together men across the islands to support each other in becoming the best version of ourselves.

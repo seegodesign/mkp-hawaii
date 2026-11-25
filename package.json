@@ -6,7 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev --background && tinacms dev --port 4002 --datalayer-port 9000",
+    "dev": "astro dev --background --host && tinacms dev --port 4002 --datalayer-port 9000",
     "dev:stop": "astro dev stop",
     "dev:status": "astro dev status",
     "dev:logs": "astro dev logs",

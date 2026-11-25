@@ -93,6 +93,7 @@ summary:focus-visible {
 }
 .hero-photo {
   position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
   object-fit: cover;
@@ -351,9 +352,6 @@ h1 {
     min-height: 740px;
   }
   .hero-photo {
-    top: auto;
-    bottom: 0;
-    height: 400px;
     object-position: 20% center;
   }
   .hero-logo {
@@ -600,7 +598,7 @@ h1 {
   justify-content: center;
   gap: 18px;
   aspect-ratio: 16 / 9;
-  background: var(--ocean);
+  background: var(--navy);
   color: var(--white);
   text-decoration: none;
   text-align: center;
@@ -632,7 +630,7 @@ h1 {
   background: var(--white-15);
 }
 .video-placeholder {
-  background: linear-gradient(135deg, var(--ocean), var(--forest-light));
+  background: linear-gradient(135deg, var(--navy), var(--forest-light));
 }
 .video-caption {
   padding: 24px;
@@ -643,7 +641,7 @@ h1 {
   color: var(--text);
 }
 .home-footer {
-  background: var(--ocean);
+  background: var(--navy);
   color: var(--white);
   padding: 44px max(24px, calc((100vw - 1160px) / 2));
   display: grid;

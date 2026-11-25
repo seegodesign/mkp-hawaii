@@ -1,16 +1,16 @@
 ---
 import '../styles/globals.css';
 import '../styles/home.css';
-interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles'; }
+interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'get-involved'; }
 const { active = 'home' } = Astro.props;
-const contactUrl = 'https://hawaii.mkpusa.org/contact/';
+const involvedUrl = '/get-involved/';
 const circlesUrl = '/circles/';
 ---
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" id="home">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Mankind Project Hawaiʻi home">
-      <img src="/uploads/mkp-usa-logo.png" alt="The Mankind Project USA" width="1200" height="267" />
+    <a class="brand" href="/" aria-label="ManKind Project Hawaiʻi home">
+      <img src="/uploads/mkp-logo.webp" alt="The ManKind Project USA" width="1200" height="267" />
       <span class="brand-location"><img src="/uploads/hawaii-vector.svg" alt="Hawaiʻi" width="111" height="66.2" /></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -18,7 +18,7 @@ const circlesUrl = '/circles/';
       <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
       <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>The Weekend</a>
       <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
-      <a class="button header-cta" href={contactUrl}>Get Involved</a>
+      <a class="button header-cta" href={involvedUrl} aria-current={active === 'get-involved' ? 'page' : undefined}>Get Involved</a>
     </nav>
     <details class="mobile-menu">
       <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
@@ -27,16 +27,38 @@ const circlesUrl = '/circles/';
         <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
         <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>The Weekend</a>
         <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
-        <a class="button" href={contactUrl}>Get Involved</a>
+        <a class="button" href={involvedUrl} aria-current={active === 'get-involved' ? 'page' : undefined}>Get Involved</a>
       </nav>
     </details>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let compact = false;
+    let pending = false;
+    const updateHeader = () => {
+      // Separate thresholds keep the height change from toggling the header repeatedly.
+      compact = window.scrollY > (compact ? 48 : 120);
+      header.classList.toggle('is-compact', compact);
+      pending = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(updateHeader);
+      }
+    }, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
+  }
+</script>
+
 <style>
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px 20px; background: var(--yellow); transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
-.site-header { background: var(--white); color: var(--ink-deep); }
+.site-header { position: sticky; top: 0; z-index: 15; background: var(--white); color: var(--ink-deep); }
 .header-inner { max-width: 1440px; height: 110px; padding: 10px 32px 10px 50px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
 .brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand img { width: 300px; height: auto; }
@@ -51,6 +73,10 @@ const circlesUrl = '/circles/';
 .button:hover { background: var(--yellow-light); transform: translateY(-2px); }
 .header-cta { font-size: 1.25rem; min-height: 42px; padding: 1rem 2rem; }
 .mobile-menu { display: none; }
+.header-inner { transition: height .28s ease; }
+.brand { transform-origin: left center; transition: transform .28s ease; }
+.site-header.is-compact .header-inner { height: 76px; }
+.site-header.is-compact .brand { transform: scale(.86); }
 @media (max-width: 1100px) {
   .header-inner { padding: 10px 30px; gap: 20px; }
   .brand img { width: 250px; }
@@ -67,7 +93,7 @@ const circlesUrl = '/circles/';
   .mobile-menu summary { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px; list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
   .mobile-menu summary span { width: 25px; height: 2px; background: currentColor; }
-  .mobile-menu nav { position: absolute; z-index: 5; top: 100px; right: 0; left: 0; background: var(--white); display: flex; flex-direction: column; align-items: stretch; padding: 18px 24px 26px; gap: 8px; box-shadow: 0 10px 20px var(--ink-deep-20); }
+  .mobile-menu nav { position: absolute; z-index: 5; top: 100%; right: 0; left: 0; background: var(--white); display: flex; flex-direction: column; align-items: stretch; padding: 18px 24px 26px; gap: 8px; box-shadow: 0 10px 20px var(--ink-deep-20); }
   .mobile-menu nav a { padding: 12px; text-decoration: none; font-size: 1.125rem; font-weight: 700; }
   .mobile-menu nav .button { margin-top: 8px; align-self: flex-start; padding: 12px 28px; }
 }
@@ -75,12 +101,11 @@ const circlesUrl = '/circles/';
   .header-inner { height: 96px; padding: 10px 16px; gap: 10px; }
   .brand img { width: 192px; }
   .brand-location { font-size: 1.125rem; margin-left: 13px; padding-left: 13px; }
-  .mobile-menu nav { top: 96px; }
   .mobile-menu summary { padding: 10px 4px; }
 }
 @media (max-width: 359px) {
   .brand img { width: 160px; }
   .brand-location { font-size: 1rem; margin-left: 10px; padding-left: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .button, .desktop-nav > a::after { transition: none; } .button:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .button, .desktop-nav > a::after, .header-inner, .brand { transition: none; } .button:hover { transform: none; } }
 </style>

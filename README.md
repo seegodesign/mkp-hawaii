@@ -1,6 +1,6 @@
 # MKP Hawaii
 
-Astro with TinaCMS. Homepage content lives in `content/pages/home.md`; the editor schema is in `tina/config.ts`.
+Astro with TinaCMS. All four pages live in `content/pages/*.md` under one **Pages** collection. Home, Circles, Weekend, and FAQ each have their own template and editing fields in `tina/config.ts`. The collection links each document to its existing page for visual editing; creating and deleting pages remain disabled because the site uses fixed routes.
 
 ## Local editing
 
@@ -11,13 +11,15 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321/admin/index.html to edit **Home page** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, weekend copy and image, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
+Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, weekend copy and image, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
 
 The homepage uses clearly marked placeholder event details and sample testimonials until confirmed content is available. Circles opens `/circles/`, Weekend and the homepage training button open `/weekend/`, and Get Involved links to the existing Hawaii contact page. Both pages use unconfirmed event placeholders.
 
-The hero photograph is the provided project asset. The logo comes from [Mankind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
+The hero photograph is the provided project asset. The logo comes from [ManKind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
 
 `npm run dev` starts Astro in background mode and keeps Tina's local content server running in the terminal. Tina uses API port 4002 and datalayer port 9000 so it can run alongside projects using Tina's default ports. Wait for Tina's ready message before opening the editor. Press Ctrl+C to stop Tina, then run `npm run dev:stop` to stop Astro. Stop Tina before running a local build, which uses the same ports.
+
+Keep the site open at the local URL printed by Astro while developing. Components, scripts, and styles use Astro's built-in hot module replacement. Saving, adding, or deleting Markdown under `content/` also refreshes open pages automatically, including content saved through TinaCMS. Content refreshes wait briefly for Tina's local index to update. Use the dev server for live updates; `npm run preview` serves a finished build.
 
 ```sh
 npm run dev:status
@@ -53,29 +55,29 @@ See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more 
 
 ## Weekend page
 
-Visit `/weekend/`. In TinaCMS, open **Weekend page** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/weekend/page.json`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and Tailwind/CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
+Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and Tailwind/CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
 Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details. Clear individual FAQ confirmation notes after organizational review.
 
 Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape. FAQs use native HTML disclosure controls; page JavaScript handles sharing, alongside the existing Tina editor integration.
 
-The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaiʻi NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Weekend page → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
+The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaiʻi NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Pages → Weekend → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
 
 ## Home page community content
 
-Edit **Home page → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
+Edit **Pages → Home → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
 
 Replace the sample text under **Text testimonials** and add approved video links under **Video testimonials**. An empty video URL displays a noninteractive coming-soon panel; a populated URL opens the video destination. Add an optional preview image through the media picker. Enable **Testimonials are approved for publication** after replacing all sample material with approved stories. Instagram and Facebook links appear in the homepage footer.
 
 ## FAQ page
 
-Visit `/faq/`, linked from desktop and mobile navigation and both footers. In TinaCMS, open **FAQ page** to edit the page title, heading, introduction, and **Questions and answers**. Add, remove, or drag entries to reorder them; each entry is labeled with its question. Answers are plain text: put each paragraph on its own line and start bullet lines with `- `. Content is stored in `content/faq/page.json`, with live visual editing wired through the FAQ Tina island.
+Visit `/faq/`, linked from desktop and mobile navigation and both footers. In TinaCMS, open **Pages → FAQ** to edit the page title, heading, introduction, and **Questions and answers**. Add, remove, or drag entries to reorder them; each entry is labeled with its question. Answers are plain text: put each paragraph on its own line and start bullet lines with `- `. Content is stored in `content/pages/faq.md`, with live visual editing wired through the FAQ Tina island.
 
 The page is seeded with the supplied MKP Hawaii overview and all 19 answers from the attachment. The attachment contained no question headings, so matching questions were inferred. Answers use native HTML details/summary controls, which work with keyboards and without JavaScript; multiple answers can remain open at once.
 
 ## Circles page
 
-Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Circles page** to edit the introduction, how I-Groups work, meeting rounds, island coordinators, and boundaries. Content lives in `content/circles/page.json`; live editing uses the Circles Tina island.
+Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Pages → Circles** to edit the introduction, how I-Groups work, meeting rounds, island coordinators, and boundaries. Content lives in `content/pages/circles.md`; live editing uses the Circles Tina island.
 
 Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaiʻi island directories on November 22, 2026. Each card links to its source listing. Reconfirm these details with the community as roles change; update the coordinator fields in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaiʻi contact form and published area email.
 

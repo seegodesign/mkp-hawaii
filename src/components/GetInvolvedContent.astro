@@ -1,0 +1,71 @@
+---
+import { tinaField } from '@tinacms/astro';
+import type { GetInvolvedPage } from '../lib/tina/data';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import Hero from './Hero.astro';
+
+interface Props { data: GetInvolvedPage; }
+const { data } = Astro.props;
+---
+<SiteHeader active="get-involved" />
+<main id="main-content">
+  <Hero variant="faq" titleId="involved-title" heading={data.heading} headingField={tinaField(data, 'heading')}>
+    <p slot="description" class="involved-description" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
+    <a class="button involved-cta" href="#ways-to-connect">Find your next step <span aria-hidden="true">↓</span></a>
+  </Hero>
+  <section id="ways-to-connect" class="involved-container involved-paths" aria-labelledby="paths-title">
+    <h2 id="paths-title" data-tina-field={tinaField(data, 'pathsHeading')}>{data.pathsHeading}</h2>
+    <div class="paths-grid" data-tina-field={tinaField(data, 'paths')}>
+      {data.paths?.map(path => path && (
+        <article>
+          <h3 data-tina-field={tinaField(path, 'title')}>{path.title}</h3>
+          <p data-tina-field={tinaField(path, 'description')}>{path.description}</p>
+          <a href={path.url} data-tina-field={tinaField(path, 'label')}>{path.label} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="involved-contact" aria-labelledby="contact-title">
+    <div class="involved-container contact-grid">
+      <h2 id="contact-title" data-tina-field={tinaField(data, 'contactHeading')}>{data.contactHeading}</h2>
+      <div>
+        <p data-tina-field={tinaField(data, 'contactDescription')}>{data.contactDescription}</p>
+        <a class="button involved-cta" href={data.contactUrl || 'https://hawaii.mkpusa.org/contact/'}>Talk with the Hawaiʻi team <span aria-hidden="true">↗</span></a>
+        <a class="faq-link" href="/faq/">Have questions? Read our FAQ <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<SiteFooter />
+
+<style>
+  .involved-container { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
+  .involved-description { max-width: 680px; font-size: 1.1875rem; line-height: 1.7; color: var(--mint); }
+  .involved-cta { margin-top: 28px; font-size: 1.125rem; padding: 16px 24px; }
+  .involved-paths { padding-block: 76px 88px; scroll-margin-top: 120px; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.2; letter-spacing: -1px; }
+  .paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+  article { border-top: 4px solid var(--navy); padding-top: 28px; display: flex; flex-direction: column; align-items: flex-start; }
+  h3 { font-size: 1.5rem; margin: 0 0 18px; }
+  article p, .involved-contact p { font-size: 1.125rem; line-height: 1.75; color: var(--text); }
+  article p { margin-bottom: 28px; }
+  article a { margin-top: auto; font-weight: 700; text-underline-offset: 5px; line-height: 1.6; }
+  article a:hover, .faq-link:hover { color: var(--teal-bright); }
+  article a span { margin-left: 6px; }
+  .involved-contact { background: var(--surface); padding-block: 64px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 80px; }
+  .faq-link { display: block; width: fit-content; margin-top: 24px; text-underline-offset: 5px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .involved-container { width: calc(100% - 48px); }
+    .paths-grid { gap: 24px; }
+    .contact-grid { gap: 36px; }
+  }
+  @media (max-width: 700px) {
+    .involved-paths { padding-block: 48px; }
+    .paths-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .paths-grid { margin-top: 32px; }
+    .involved-contact { padding-block: 48px; }
+    .involved-cta { max-width: 100%; }
+  }
+</style>

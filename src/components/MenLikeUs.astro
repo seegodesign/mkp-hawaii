@@ -1,0 +1,111 @@
+<section class="men-like-us" aria-labelledby="men-like-us-title">
+  <div class="men-like-us-inner">
+    <h2 id="men-like-us-title">Men<br /> like us<span> …</span></h2>
+    <ol class="men-like-us-commitments">
+      <li><p>Make a <strong>powerful commitment</strong> to our personal development.</p></li>
+      <li><p><strong>Take risks and push our limits</strong> to continue evolving.</p></li>
+      <li><p>Are <strong>100% responsible</strong> for our choices and emotions.</p></li>
+      <li><p>Go <strong>beyond narrow stereotypes</strong> of manhood.</p></li>
+      <li><p>Work to <strong>better ourselves, our communities and our planet.</strong></p></li>
+      <li><p><strong>Connect, support and challenge</strong> other men to be the best men we can be.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .men-like-us {
+    background: var(--navy-dark);
+    color: var(--white);
+  }
+
+  .men-like-us-inner {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(40px, 7vw, 100px);
+    max-width: 1280px;
+    margin: auto;
+    padding: clamp(64px, 7vw, 104px) 40px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(4rem, 7.5vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+  }
+
+  h2 span {
+    display: block;
+    color: var(--yellow);
+  }
+
+  .men-like-us-commitments {
+    list-style: none;
+    counter-reset: commitments;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    counter-increment: commitments;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--white-25);
+  }
+
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  li::before {
+    content: counter(commitments, decimal-leading-zero);
+    color: var(--yellow);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+    padding-top: 5px;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  strong {
+    color: var(--yellow-light);
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .men-like-us-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 56px 24px;
+    }
+
+    h2 {
+      font-size: clamp(3.5rem, 12vw, 5rem);
+    }
+
+    h2 br {
+      display: none;
+    }
+
+    h2 span {
+      display: inline;
+    }
+
+    li {
+      gap: 16px;
+    }
+  }
+</style>

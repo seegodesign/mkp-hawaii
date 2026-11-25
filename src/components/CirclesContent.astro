@@ -1,62 +1,86 @@
 ---
+import Hero from "./Hero.astro";
 import { tinaField } from "@tinacms/astro";
-import type { CirclesQuery } from "../../tina/__generated__/types";
+import type { CirclesPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 import CommunityMap from "./CommunityMap.astro";
 import "../styles/circles.css";
 interface Props {
-  data: CirclesQuery["circles"];
+  data: CirclesPage;
 }
 const { data } = Astro.props;
 const agreementSources = {
   open: "https://newengland.mkpusa.org/open-circle-agreements/",
-  guide: "https://mkpconnect.org/sites/default/files/Participant_Guide_to_MKP_USA_Online_Open_Mens_Groups.pdf",
-  toolkit: "https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf",
+  guide:
+    "https://mkpconnect.org/sites/default/files/Participant_Guide_to_MKP_USA_Online_Open_Mens_Groups.pdf",
+  toolkit:
+    "https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf",
 };
 const circleAgreements = [
-  { title: "Confidentiality", text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work.", exception: 'Exception: Mandatory reporting and "duty to warn" laws override confidentiality if there is abuse/neglect of a child or vulnerable person, or an immediate threat of harm to self or others.', sources: [agreementSources.open, agreementSources.guide, agreementSources.toolkit] },
-  { title: 'Participation & "I" Statements', text: 'Speak openly and truthfully from your own perspective using "I" statements rather than "you," "we," or "he" statements. Every man retains the right to pass, say "no," or call "stop" at any time, and unsolicited advice is avoided unless explicitly asked for.', sources: [agreementSources.open, agreementSources.guide, agreementSources.toolkit] },
-  { title: "Safety", text: "Each man is responsible for his own physical and psychological safety, as well as the safety of others in the room.", sources: [agreementSources.toolkit, agreementSources.open] },
-  { title: "Non-Violence", text: "Violence—whether physical, verbal, emotional, or spiritual—is not tolerated. You acknowledge that your words and actions impact others and take responsibility for them.", sources: [agreementSources.guide] },
-  { title: "No Drugs or Alcohol", text: "Do not attend meetings under the influence of alcohol or recreational drugs. If you break this agreement, you agree to disclose it to the group and accept how the group chooses to handle it.", sources: [agreementSources.guide] },
-  { title: "Punctuality", text: "Groups start and end on time. If you arrive late, you enter without disrupting the flow of the circle (or follow the group's late-entry rule).", sources: [agreementSources.open, agreementSources.guide] },
-  { title: "Ethical Relationships (No Solicitation)", text: "Circles are not networking or business groups. Do not solicit business, promote personal agendas, or push religious or political beliefs during the meeting.", sources: [agreementSources.open, agreementSources.guide] },
-  { title: "Ask Permission", text: "Always ask before physically touching or facilitating/processing another man. Every participant has the right to decline unwanted physical contact or feedback.", sources: [agreementSources.open] },
+  {
+    title: "Confidentiality",
+    text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work.",
+    exception:
+      'Exception: Mandatory reporting and "duty to warn" laws override confidentiality if there is abuse/neglect of a child or vulnerable person, or an immediate threat of harm to self or others.',
+  },
+  {
+    title: 'Participation & "I" Statements',
+    text: 'Speak openly and truthfully from your own perspective using "I" statements rather than "you," "we," or "he" statements. Every man retains the right to pass, say "no," or call "stop" at any time, and unsolicited advice is avoided unless explicitly asked for.',
+  },
+  {
+    title: "Safety",
+    text: "Each man is responsible for his own physical and psychological safety, as well as the safety of others in the room.",
+  },
+  {
+    title: "Non-Violence",
+    text: "Violence—whether physical, verbal, emotional, or spiritual—is not tolerated. You acknowledge that your words and actions impact others and take responsibility for them.",
+  },
+  {
+    title: "No Drugs or Alcohol",
+    text: "Do not attend meetings under the influence of alcohol or recreational drugs. If you break this agreement, you agree to disclose it to the group and accept how the group chooses to handle it.",
+  },
+  {
+    title: "Punctuality",
+    text: "Groups start and end on time. If you arrive late, you enter without disrupting the flow of the circle (or follow the group's late-entry rule).",
+  },
+  {
+    title: "Ethical Relationships (No Solicitation)",
+    text: "Circles are not networking or business groups. Do not solicit business, promote personal agendas, or push religious or political beliefs during the meeting.",
+  },
+  {
+    title: "Ask Permission",
+    text: "Always ask before physically touching or facilitating/processing another man. Every participant has the right to decline unwanted physical contact or feedback.",
+  },
 ];
-
 ---
 
 <SiteHeader active="circles" />
 <main id="main-content" class="circles-page">
-  <section class="hero" aria-labelledby="circles-title">
-    <img
-      class="hero-photo"
-      src={data.heroImage}
-      alt="Men standing together outdoors in Hawaiʻi"
-      width="1800"
-      height="1013"
-      fetchpriority="high"
-      data-tina-field={tinaField(data, "heroImage")}
-    />
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <h1 id="circles-title" data-tina-field={tinaField(data, "heading")}>
-          {data.heading}
-        </h1>
-        <div class="yellow-rule" aria-hidden="true"></div>
-        <p
-          class="hero-description"
-          data-tina-field={tinaField(data, "description")}
-        >
-          {data.description}
-        </p>
-        <a class="button" href="#island-coordinators">
-          Connect on your island <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <Hero
+    titleId="circles-title"
+    parallax
+    heading={data.heading}
+    headingField={tinaField(data, "heading")}
+    image={{
+      src: data.heroImage,
+      alt: "Men standing together outdoors in Hawaiʻi",
+      width: 1800,
+      height: 1013,
+      field: tinaField(data, "heroImage"),
+    }}
+  >
+    <p
+      slot="description"
+      class="hero-description"
+      data-tina-field={tinaField(data, "description")}
+    >
+      {data.description}
+    </p>
+    <a class="button" href="#island-coordinators">
+      Connect on your island <span aria-hidden="true">↓</span>
+    </a>
+  </Hero>
   <section class="circles-intro" aria-labelledby="tradition-title">
     <div class="circles-container circles-section circles-intro-layout">
       <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
@@ -136,13 +160,14 @@ const circleAgreements = [
   >
     <div class="circles-section-heading">
       <h2 id="meeting-title">
-        Space to listen.
+        What goes on
         <br />
-        Room to be heard.
+        during these meetings?
       </h2>
       <p>
-        Meetings often move through structured rounds. The exact flow varies by
-        group.
+        Meetings usually move through four structured rounds based on the
+        archetypes of the Lover, Warrior, Magician, and King. The exact flow
+        varies by group.
       </p>
       <a
         class="circles-text-link"
@@ -168,11 +193,34 @@ const circleAgreements = [
   </section>
   <section class="circles-boundaries" aria-labelledby="boundaries-title">
     <div class="circles-container circles-section">
-      <div class="circles-section-heading">
-        <h2 id="boundaries-title">Shared agreements & clear boundaries</h2>
+      <div class="circles-agreements-heading">
+        <h2 id="boundaries-title">Shared agreements &amp; clear boundaries</h2>
+        <p>
+          Trust takes practice. These agreements help us listen honestly,
+          respect each other’s choices, and take responsibility for how we
+          show up in the circle.
+        </p>
       </div>
+      <ol class="circles-agreement-list" role="list">
+        {circleAgreements.map((agreement, index) => (
+          <li>
+            <span class="circles-agreement-number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3>{agreement.title}</h3>
+              <p>{agreement.text}</p>
+              {agreement.exception && (
+                <p class="circles-agreement-exception">
+                  {agreement.exception}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
       <div
-        class="circles-agreements"
+        class="circles-agreements-boundaries"
         data-tina-field={tinaField(data, "agreements")}
       >
         {data.agreements?.map(
@@ -187,23 +235,19 @@ const circleAgreements = [
             ),
         )}
       </div>
-      <ol class="circles-agreement-list">
-        {circleAgreements.map((agreement) => (
-          <li>
-            <h3>{agreement.title}</h3>
-            <p>{agreement.text}</p>
-            {agreement.exception && <p><em>{agreement.exception}</em></p>}
-            <p class="circles-agreement-sources">Sources: {agreement.sources.map((source, sourceIndex) => (
-              <a href={source} aria-label={`Source ${sourceIndex + 1} for ${agreement.title}`}>{sourceIndex + 1}</a>
-            ))}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="circles-source">
-        <a href="https://mkpwa.org.au/i-groups/">
-          Read more about I-Group support and limitations ↗
-        </a>
-      </p>
+      <details class="circles-agreement-resources">
+        <summary>Read the full agreements &amp; support guidelines</summary>
+        <p>
+          These principles draw on MKP group resources. Ask your coordinator
+          about the specific agreements your circle follows.
+        </p>
+        <ul role="list">
+          <li><a href={agreementSources.open}>Open circle agreements ↗</a></li>
+          <li><a href={agreementSources.guide}>Online group participant guide (PDF) ↗</a></li>
+          <li><a href={agreementSources.toolkit}>Men’s group &amp; I-Group toolkit (PDF) ↗</a></li>
+          <li><a href="https://mkpwa.org.au/i-groups/">I-Group support and limitations ↗</a></li>
+        </ul>
+      </details>
     </div>
   </section>
   <section

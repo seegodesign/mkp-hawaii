@@ -1,0 +1,79 @@
+---
+interface Props {
+  variant?: 'default' | 'weekend' | 'faq';
+  parallax?: boolean;
+  titleId: string;
+  heading: string;
+  headingField?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    field?: string;
+  };
+}
+
+const { variant = 'default', parallax = false, titleId, heading, headingField, image } = Astro.props;
+const classes = {
+  default: { section: 'hero', photo: 'hero-photo', inner: 'hero-inner', copy: 'hero-copy' },
+  weekend: { section: 'nw-hero', photo: 'nw-hero-photo', inner: 'nw-container nw-hero-layout', copy: 'nw-hero-copy' },
+  faq: { section: 'faq-intro', photo: undefined, inner: 'faq-container', copy: undefined },
+}[variant];
+---
+
+<section class={classes.section} aria-labelledby={titleId} data-parallax={parallax && image ? true : undefined}>
+  {image && (
+    <img
+      class={classes.photo}
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      fetchpriority="high"
+      data-tina-field={image.field}
+    />
+  )}
+  <div class={classes.inner}>
+    <div class={classes.copy}>
+      <slot name="logo" />
+      <h1 id={titleId} data-tina-field={headingField}>{heading}</h1>
+      {variant !== 'weekend' && <div class="yellow-rule" aria-hidden="true"></div>}
+      <slot name="description" />
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-parallax] > img {
+    transform: translateY(var(--hero-parallax, 0px));
+  }
+  .faq-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
+  .faq-intro { background: var(--navy); color: var(--white); padding-block: 72px; }
+  .faq-intro h1 { font-size: clamp(2.375rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -2px; }
+  .faq-intro .yellow-rule { margin-block: 24px; }
+  @media (max-width: 560px) {
+    .faq-intro { padding-block: 48px; }
+    .faq-intro h1 { letter-spacing: -1px; }
+  }
+</style>
+
+<script>
+  for (const hero of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let heroFrame = 0;
+    const updateHero = () => {
+      heroFrame = 0;
+      const distance = Math.max(0, Math.min(-hero.getBoundingClientRect().top, hero.offsetHeight));
+      hero.style.setProperty("--hero-parallax", `${reducedMotion.matches ? 0 : distance * 0.35}px`);
+    };
+    const scheduleHero = () => {
+      if (!heroFrame) heroFrame = requestAnimationFrame(updateHero);
+    };
+    window.addEventListener("scroll", scheduleHero, { passive: true });
+    window.addEventListener("resize", scheduleHero);
+    reducedMotion.addEventListener("change", scheduleHero);
+    scheduleHero();
+  }
+</script>

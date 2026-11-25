@@ -4,7 +4,6 @@
   --ink-deep: #0c192a;
   --navy: #183e63;
   --navy-dark: #0b1d2e;
-  --ocean: #003e45;
   --forest: #153d36;
   --forest-light: #284f4b;
   --teal: #356b64;
@@ -26,7 +25,7 @@
   --cream: #faf9f5;
   --surface: #f2efea;
   --mint: #e1e9e3;
-  --sky: #b1e0ff;
+  --sky: #e0f3ff;
 
   /* Translucent colors for overlays, borders, and shadows. */
   --cream-15: #f4f4e926;

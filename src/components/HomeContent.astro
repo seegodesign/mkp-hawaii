@@ -1,7 +1,9 @@
 ---
+import Hero from "./Hero.astro";
+import MenLikeUs from "./MenLikeUs.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { tinaField } from "@tinacms/astro";
-import type { PageQuery } from "../../tina/__generated__/types";
+import type { HomePage } from '../lib/tina/data';
 import Icon from "./Icon.astro";
 import UsersRound from "../assets/icons/lucide/users-round.svg";
 import Sprout from "../assets/icons/lucide/sprout.svg";
@@ -11,7 +13,7 @@ import SiteHeader from "./SiteHeader.astro";
 import "../styles/home.css";
 
 interface Props {
-  data: PageQuery["page"];
+  data: HomePage;
 }
 
 const { data } = Astro.props;
@@ -28,31 +30,25 @@ const valueIcons: Record<string, typeof UsersRound> = {
 
 <SiteHeader active="home" />
 <main id="main-content">
-  <section class="hero" aria-labelledby="hero-title">
-    <img
-      class="hero-photo"
-      src={data.heroImage || "/uploads/weekend/summit-victory.webp"}
-      alt="Men celebrating and helping one another reach a Hawaiian mountain summit at sunrise"
-      width="1672"
-      height="941"
-      fetchpriority="high"
-      data-tina-field={tinaField(data, "heroImage")}
-    />
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <h1 id="hero-title" data-tina-field={tinaField(data, "heading")}>
-          {data.heading}
-        </h1>
-        <div class="yellow-rule"></div>
-        <div class="hero-description" data-tina-field={tinaField(data, "body")}>
-          <TinaMarkdown content={data.body} />
-        </div>
-        <a class="button" href={contactUrl}>
-          Get Involved <Icon name="arrow" />
-        </a>
-      </div>
+  <Hero
+    titleId="hero-title"
+    heading={data.heading}
+    headingField={tinaField(data, "heading")}
+    image={{
+      src: data.heroImage || "/uploads/weekend/summit-victory.webp",
+      alt: "Men celebrating and helping one another reach a Hawaiian mountain summit at sunrise",
+      width: 1672,
+      height: 941,
+      field: tinaField(data, "heroImage"),
+    }}
+  >
+    <div slot="description" class="hero-description" data-tina-field={tinaField(data, "body")}>
+      <TinaMarkdown content={data.body} />
     </div>
-  </section>
+    <a class="button" href="/get-involved/">
+      Get Involved <Icon name="arrow" />
+    </a>
+  </Hero>
   <section class="home-about" aria-label="About the ManKind Project">
     <div class="home-about-inner">
       <article><h2>What is MKP?</h2><p data-tina-field={tinaField(data, "aboutMkp")}>{data.aboutMkp}</p></article>
@@ -93,6 +89,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
       })}
     </ul>
   </section>
+  <MenLikeUs />
   <section class="weekend" id="weekend" aria-labelledby="weekend-title">
     <div class="weekend-copy">
       <h2
@@ -272,6 +269,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
     </a>
   </nav>
   <p class="home-copyright">
-    © {new Date().getFullYear()} Mankind Project Hawaiʻi
+    © {new Date().getFullYear()} ManKind Project Hawaiʻi
   </p>
 </footer>
