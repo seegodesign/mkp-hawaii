@@ -18,7 +18,7 @@ interface Props {
 
 const { data } = Astro.props;
 const hasValuesHeading = Boolean(data.valuesHeading?.trim());
-const contactUrl = "https://hawaii.mkpusa.org/contact/";
+const contactUrl = "/contact/";
 const weekendUrl = "/weekend/";
 const valueIcons: Record<string, typeof UsersRound> = {
   "users-round": UsersRound,
@@ -51,8 +51,18 @@ const valueIcons: Record<string, typeof UsersRound> = {
   </Hero>
   <section class="home-about" aria-label="About the ManKind Project">
     <div class="home-about-inner">
-      <article><h2>What is MKP?</h2><p data-tina-field={tinaField(data, "aboutMkp")}>{data.aboutMkp}</p></article>
-      <article><h2>Why we exist</h2><p data-tina-field={tinaField(data, "whyWeExist")}>{data.whyWeExist}</p></article>
+      <article>
+        <h2>What is MKP?</h2>
+        <div data-tina-field={tinaField(data, "aboutMkp")}>
+          <TinaMarkdown content={data.aboutMkp} />
+        </div>
+      </article>
+      <article>
+        <h2>Why we exist</h2>
+        <div data-tina-field={tinaField(data, "whyWeExist")}>
+          <TinaMarkdown content={data.whyWeExist} />
+        </div>
+      </article>
     </div>
   </section>
   <section
@@ -106,15 +116,17 @@ const valueIcons: Record<string, typeof UsersRound> = {
         Learn About the Weekend <Icon name="arrow" />
       </a>
     </div>
-    <img
-      class="weekend-photo"
-      src={data.weekendImage || "/uploads/heros/nwta-hawaii.avif"}
-      alt="Men gathered on a green lawn overlooking the Hawaiʻi coastline during the New Warrior Training Adventure"
-      width="1672"
-      height="941"
-      loading="lazy"
-      data-tina-field={tinaField(data, "weekendImage")}
-    />
+    <div class="weekend-visual">
+      <img
+        class="weekend-photo"
+        src={data.weekendImage || "/uploads/heros/nwta-hawaii.avif"}
+        alt="Men gathered on a green lawn overlooking the Hawaiʻi coastline during the New Warrior Training Adventure"
+        width="1672"
+        height="941"
+        loading="lazy"
+        data-tina-field={tinaField(data, "weekendImage")}
+      />
+    </div>
   </section>
   <section class="events-section" id="events" aria-labelledby="events-title">
     <div class="home-section">
@@ -127,7 +139,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
           (event) =>
             event && (
               <article class="event-card" data-tina-field={tinaField(event)}>
-                <Icon name="calendar" class="event-icon" />
                 <h3>{event.title}</h3>
                 <p class="event-description">{event.description}</p>
                 <dl>
@@ -175,12 +186,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
         <h2 id="testimonials-title">Every man has a story.</h2>
         <p>Connection looks different for everyone. Hear what it can mean.</p>
       </div>
-      {!data.testimonialsApproved && (
-        <p class="placeholder-note">
-          Sample testimonials for layout preview. Quotes and videos will be
-          replaced with approved participant stories.
-        </p>
-      )}
       <div class="testimonial-grid">
         {data.testimonials?.map(
           (story) =>
@@ -252,23 +257,45 @@ const valueIcons: Record<string, typeof UsersRound> = {
       </div>
     </div>
   </section>
+  <section class="home-history" aria-labelledby="history-title">
+    <div class="home-history-inner">
+      <div>
+        <h2 id="history-title">Interested in the MKP story?</h2>
+        <p>Explore the people, stories, and milestones that shaped the ManKind Project.</p>
+      </div>
+      <a class="button" target="_blank" href="https://mankindproject.org/mkp-history-timeline/">
+        Explore our history <Icon name="arrow" />
+      </a>
+    </div>
+  </section>
 </main>
 <footer class="home-footer">
-  <div>
-    <h2>Keep in touch with MKP Hawaiʻi.</h2>
-    <p>Follow our community for stories, gatherings, and updates.</p>
-  </div>
-  <nav aria-label="Community links">
-    <a href="/circles/">Circles</a>
-    <a href="/faq/">FAQ</a>
-    <a target="_blank" href="https://www.instagram.com/mkphawaii/">
-      Instagram ↗
-    </a>
-    <a target="_blank" href="https://www.facebook.com/mkphawaii/">
-      Facebook ↗
-    </a>
-  </nav>
+  <img
+    class="home-footer-watermark"
+    src="/uploads/mkp-logo.webp"
+    alt=""
+    aria-hidden="true"
+    width="1200"
+    height="267"
+    loading="lazy"
+  />
   <p class="home-copyright">
     © {new Date().getFullYear()} ManKind Project Hawaiʻi
   </p>
+  <nav aria-label="Community links">
+    <a href="/circles/">Circles</a>
+    <a href="/faq/">FAQ</a>
+    <a class="footer-social" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/mkphawaii/" aria-label="ManKind Project Hawaiʻi on Instagram (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    </a>
+    <a class="footer-social" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/mkphawaii/" aria-label="ManKind Project Hawaiʻi on Facebook (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A25 25 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v9Z" />
+      </svg>
+    </a>
+  </nav>
 </footer>

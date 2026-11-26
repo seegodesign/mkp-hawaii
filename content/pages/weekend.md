@@ -10,7 +10,7 @@ description: |+
 heroImage: /uploads/heros/nwta-hawaii.avif
 connectionImage: /uploads/jorge-barros-Vyp3SyYBgKo-unsplash.jpg
 landscapeImage: /uploads/weekend/coast.webp
-contactUrl: https://hawaii.mkpusa.org/contact/
+contactUrl: /contact/
 registrationUrl: https://mkpconnect.org/civicrm/event/register?reset=1&id=95912&_gl=1*1iyryrs*_gcl_au*ODg0NjExNzc5LjE3OTAwNDc4Mzk.
 dates: March 12–14, 2027
 location: Wailuku, Hawaiʻi

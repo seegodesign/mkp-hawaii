@@ -31,7 +31,7 @@ const { data } = Astro.props;
       <h2 id="contact-title" data-tina-field={tinaField(data, 'contactHeading')}>{data.contactHeading}</h2>
       <div>
         <p data-tina-field={tinaField(data, 'contactDescription')}>{data.contactDescription}</p>
-        <a class="button involved-cta" href={data.contactUrl || 'https://hawaii.mkpusa.org/contact/'}>Talk with the Hawaiʻi team <span aria-hidden="true">↗</span></a>
+        <a class="button involved-cta" href={data.contactUrl || '/contact/'}>Talk with the Hawaiʻi team <span aria-hidden="true">→</span></a>
         <a class="faq-link" href="/faq/">Have questions? Read our FAQ <span aria-hidden="true">→</span></a>
       </div>
     </div>

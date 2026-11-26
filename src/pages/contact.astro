@@ -1,0 +1,27 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import ContactContent from '../components/ContactContent.astro';
+import { getContact } from '../lib/tina/data';
+import { islands } from '../lib/tina/islands';
+
+const { data } = await getContact();
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={data.page.description} />
+    <meta name="theme-color" content="#003e45" />
+    <meta property="og:title" content={data.page.title} />
+    <meta property="og:description" content={data.page.description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{data.page.title}</title>
+  </head>
+  <body>
+    <TinaIsland name="contact" wrapper={islands.contact.wrapper} primary>
+      <ContactContent data={data.page} />
+    </TinaIsland>
+  </body>
+</html>

@@ -5,6 +5,83 @@
 .circles-page {
   color: var(--ink);
 }
+.circles-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  min-height: 560px;
+  background: var(--cream);
+}
+.circles-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(250 249 245 / 0.98),
+    rgb(250 249 245 / 0.76) 34%,
+    rgb(250 249 245 / 0.15) 53%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+.circles-hero-copy {
+  align-self: center;
+  padding: clamp(48px, 6vw, 88px) clamp(32px, 5vw, 72px);
+  padding-left: max(40px, calc((100vw - 1200px) / 2));
+}
+.circles-hero h1 {
+  max-width: 560px;
+  color: var(--navy);
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.circles-hero-copy > p {
+  max-width: 440px;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+.circles-hero .yellow-rule {
+  margin-block: 24px;
+}
+.circles-hero .button {
+  margin-top: 32px;
+  padding: 16px 24px;
+  gap: 18px;
+  font-size: 1.125rem;
+}
+.circles-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 800px) {
+  .circles-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .circles-hero::after {
+    display: none;
+  }
+  .circles-hero-copy {
+    padding: 48px 24px;
+  }
+  .circles-hero-photo {
+    position: static;
+    z-index: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    object-position: right center;
+  }
+}
 .circles-page h2 {
   font-size: clamp(1.875rem, 3.4vw, 2.75rem);
   line-height: 1.12;
@@ -35,19 +112,24 @@
 }
 .circles-intro-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(40px, 7vw, 100px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 5vw, 72px);
+}
+.circles-intro-layout > h2 {
+  grid-column: 1 / -1;
+  max-width: 720px;
+  text-wrap: balance;
 }
 .circles-intro-copy {
-  max-width: 660px;
   color: var(--text-muted);
   font-size: 1.0625rem;
 }
+.circles-intro-copy h3 {
+  color: var(--ink);
+  text-wrap: balance;
+}
 .circles-intro-copy p + p {
   margin-top: 20px;
-}
-.circles-intro-copy strong {
-  color: var(--ink);
 }
 .circles-section-heading {
   max-width: 740px;
@@ -220,13 +302,13 @@
   grid-template-columns: 32px minmax(0, 1fr);
   align-content: start;
   gap: 20px;
-  border-top: 1px solid var(--white-31);
   padding-block: 28px 36px;
 }
 .circles-agreement-number {
   color: var(--gold-soft);
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .circles-agreement-list h3 {
@@ -235,32 +317,11 @@
   letter-spacing: -0.3px;
 }
 .circles-agreement-list p,
-.circles-agreements-boundaries p,
 .circles-agreement-resources > p {
   color: var(--mint);
 }
-.circles-agreement-list .circles-agreement-exception {
-  margin-top: 20px;
-  padding-left: 16px;
-  border-left: 2px solid var(--gold-soft);
-  font-size: 0.875rem;
-}
-.circles-agreements-boundaries {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 64px;
-  margin-top: 12px;
-  padding: 32px;
-  background: var(--navy-dark);
-  border-left: 3px solid var(--gold-soft);
-}
-.circles-agreements-boundaries h3 {
-  margin-bottom: 12px;
-  font-size: 1.125rem;
-}
 .circles-agreement-resources {
   margin-top: 32px;
-  border-bottom: 1px solid var(--white-31);
 }
 .circles-agreement-resources summary {
   display: flex;
@@ -275,12 +336,6 @@
 }
 .circles-agreement-resources summary::-webkit-details-marker {
   display: none;
-}
-.circles-agreement-resources summary::after {
-  content: "+";
-  color: var(--gold-soft);
-  font-size: 1.5rem;
-  font-weight: 400;
 }
 .circles-agreement-resources[open] summary::after {
   content: "−";
@@ -329,8 +384,7 @@
     gap: 40px;
   }
   .circles-agreements-heading,
-  .circles-agreement-list,
-  .circles-agreements-boundaries {
+  .circles-agreement-list {
     column-gap: 32px;
   }
   .circles-next {
@@ -348,8 +402,7 @@
   .circles-coordinators,
   .circles-meeting,
   .circles-agreements-heading,
-  .circles-agreement-list,
-  .circles-agreements-boundaries {
+  .circles-agreement-list {
     grid-template-columns: 1fr;
   }
   .circles-section {
@@ -374,10 +427,6 @@
   .circles-agreement-list li {
     gap: 12px;
     padding-block: 24px 28px;
-  }
-  .circles-agreements-boundaries {
-    gap: 28px;
-    padding: 24px;
   }
   .circles-agreement-resources ul {
     flex-direction: column;

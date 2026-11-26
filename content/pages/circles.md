@@ -1,9 +1,9 @@
 ---
 _template: circles
 title: Circles & I-Groups | ManKind Project Hawaiʻi
-heading: For centuries, men have gathered in circle.
-description: We've got work to do. Find the community coordinater nearst you to get involved.
-heroImage: /uploads/heros/campfire.avif
+heading: Find a circle near you
+description: Hawaii hosts MKP I-Groups across the islands
+heroImage: /uploads/heros/circles.avif
 howItWorks:
   - title: We meet weekly for a few hours
     description: Groups typically meet weekly or biweekly for 2 to 3 hours in a confidential, peer-led circle. Each group sets its own schedule and format.
@@ -41,9 +41,4 @@ coordinators:
     email: lloshwinnemkp@gmail.com
     phone: (206) 550-0249
     sourceUrl: https://hawaii.mkpusa.org/mkp-local/island-of-hawaii/
-agreements:
-  - title: Peer support, not therapy
-    description: I-Groups are not professional mental health care or group therapy. They do not replace clinical treatment for mental illness, active addiction, or crises.
-  - title: Clear shared agreements
-    description: Circles rely on confidentiality, non-violence, and drug- and alcohol-free meetings. Ask your coordinator about the group’s agreements before attending.
 ---

@@ -43,7 +43,7 @@
 }
 .nw-page section[id],
 .nw-page [id="registration-details"] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: calc(var(--weekend-header-height, 76px) + var(--weekend-subnav-height, 77px) + 24px);
 }
 .nw-container {
   width: min(1240px, calc(100% - 112px));
@@ -183,12 +183,12 @@
   margin-top: 29px;
 }
 nw-section-nav {
-  display: contents;
+  display: block;
+  position: sticky;
+  top: var(--weekend-header-height, 76px);
+  z-index: 10;
 }
 .nw-page-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   border-bottom: 1px solid var(--border-warm);
   background: var(--surface);
 }
@@ -223,6 +223,12 @@ nw-section-nav {
   position: relative;
   height: 545px;
   background: var(--text-soft);
+  -webkit-mask-image: url("/textures/rugged-photo-mask.svg");
+  mask-image: url("/textures/rugged-photo-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 .nw-recognition-photo > img {
   width: 100%;
@@ -333,13 +339,6 @@ nw-section-nav {
   margin-bottom: 30px;
   stroke-width: 1.2;
 }
-.nw-benefit-number {
-  position: absolute;
-  top: 0;
-  right: 20px;
-  color: var(--text-soft);
-  font-size: 0.5625rem;
-}
 .nw-benefits-grid h3 {
   font-size: 1.0625rem;
   max-width: 155px;
@@ -368,10 +367,22 @@ nw-section-nav {
 .nw-stories-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
+  padding-block: 12px;
+  align-items: start;
 }
 .nw-story {
-  background: var(--cream);
+  min-width: 0;
+  padding: 12px 12px 8px;
+  background: var(--white);
+  box-shadow: 0 2px 5px rgb(12 25 42 / 0.06), 0 9px 22px rgb(12 25 42 / 0.1);
+  transform: rotate(-1.4deg);
+}
+.nw-story:nth-child(3n + 2) {
+  transform: rotate(1.2deg);
+}
+.nw-story:nth-child(3n) {
+  transform: rotate(-0.7deg);
 }
 .nw-story-video {
   aspect-ratio: 1;
@@ -389,7 +400,8 @@ nw-section-nav {
   line-height: 1.45;
 }
 .nw-story-copy {
-  padding: 26px 26px 29px;
+  padding: 24px 14px 30px;
+  text-align: center;
 }
 .nw-logistics-grid {
   display: grid;
@@ -1110,7 +1122,7 @@ nw-section-nav {
     max-width: 170px;
   }
   .nw-stories-grid {
-    gap: 16px;
+    gap: 24px;
   }
   .nw-story-copy {
     padding: 18px;
@@ -1268,13 +1280,6 @@ nw-section-nav {
   }
   .nw-benefits-grid article:last-child > p {
     margin-top: 8px;
-  }
-  .nw-benefits-grid article:last-child > .nw-benefit-number {
-    top: 28px;
-    right: 0;
-  }
-  .nw-benefit-number {
-    right: 15px;
   }
   .nw-benefits-grid h3 {
     font-size: 1.0625rem;

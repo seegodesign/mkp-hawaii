@@ -23,3 +23,6 @@ export const getFaq = () => getPage('faq.md', 'PageFaq');
 export const getCircles = () => getPage('circles.md', 'PageCircles');
 
 export const getGetInvolved = () => getPage('get-involved.md', 'PageGetInvolved');
+
+export type ContactPage = PageOfType<'PageContact'>;
+export const getContact = () => getPage('contact.md', 'PageContact');

@@ -1,0 +1,9 @@
+Torn Paper 03 by roystonlodge
+Source: https://openclipart.org/detail/16902
+Original SVG: https://openclipart.org/download/16902
+License: CC0 1.0 (public domain)
+License information: https://openclipart.org/share
+
+Adaptation: original path2390 silhouette rotated 90 degrees and cropped
+to a vertical edge strip. Fill changed to white for CSS alpha masking.
+Interior texture omitted. The original torn outline is preserved.

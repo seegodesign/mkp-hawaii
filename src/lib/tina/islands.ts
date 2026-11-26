@@ -1,3 +1,5 @@
+import ContactContent from '../../components/ContactContent.astro';
+import { getContact } from './data';
 import CirclesContent from '../../components/CirclesContent.astro';
 import type { IslandRegistry } from '@tinacms/astro/experimental';
 import HomeContent from '../../components/HomeContent.astro';
@@ -8,6 +10,10 @@ import WeekendContent from '../../components/WeekendContent.astro';
 import GetInvolvedContent from '../../components/GetInvolvedContent.astro';
 
 export const islands: IslandRegistry = {
+  contact: {
+    fetch: () => getContact(), component: ContactContent, wrapper: { tag: 'div' },
+    propsFromData: (result) => ({ data: (result as Awaited<ReturnType<typeof getContact>>).data.page }),
+  },
   'get-involved': {
     fetch: () => getGetInvolved(), component: GetInvolvedContent, wrapper: { tag: 'div' },
     propsFromData: (result) => ({ data: (result as Awaited<ReturnType<typeof getGetInvolved>>).data.page }),

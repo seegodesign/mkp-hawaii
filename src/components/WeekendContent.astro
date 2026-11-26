@@ -11,7 +11,7 @@ interface Props {
 }
 const { data } = Astro.props;
 const benefitIcons = ["compass", "connection", "sun", "path", "people"];
-const contactUrl = data.contactUrl || "https://hawaii.mkpusa.org/contact/";
+const contactUrl = data.contactUrl || "/contact/";
 const registrationUrl = data.registrationUrl || contactUrl;
 ---
 
@@ -57,93 +57,11 @@ const registrationUrl = data.registrationUrl || contactUrl;
             <a href="#stories">The stories</a>
             <a href="#expect">The details</a>
             <a href="#questions">Your questions</a>
+            <a href="#upcoming">Pricing</a>
           </div>
         </div>
       </nav>
     </nw-section-nav>
-
-    <section
-      id="upcoming"
-      class="nw-container nw-upcoming"
-      aria-labelledby="upcoming-title"
-    >
-      <div class="nw-upcoming-heading">
-        <h2 id="upcoming-title">Your next adventure.</h2>
-        <p>Join us for the next New Warrior Training Adventure in Hawaiʻi.</p>
-      </div>
-      <div class="nw-next-weekend" id="registration-details">
-        <div class="nw-next-photo">
-          <img
-            src={data.heroImage}
-            alt="Men gathered together on a lawn overlooking the Hawaiʻi coast"
-            width="1208"
-            height="877"
-            loading="lazy"
-            data-tina-field={tinaField(data, "heroImage")}
-          />
-          <span class="nw-next-photo-label">
-            New Warrior Training Adventure
-          </span>
-          <div class="nw-next-photo-caption">
-            <span>Show up as you are.</span>
-            <strong>Discover what’s possible.</strong>
-          </div>
-        </div>
-        <div class="nw-next-booking">
-          <div class="nw-next-date">
-            <h3 data-tina-field={tinaField(data, "dates")}>{data.dates}</h3>
-            <div class="nw-next-location">
-              <WeekendIcon name="pin" />
-              <span data-tina-field={tinaField(data, "location")}>
-                {data.location}
-              </span>
-            </div>
-          </div>
-          <div class="nw-next-offer">
-            <div class="nw-next-price">
-              <span class="nw-next-original">
-                <span class="sr-only">Regular price </span>
-                <s>$895</s>
-              </span>
-              <strong data-tina-field={tinaField(data, "cost")}>
-                {data.cost}
-              </strong>
-              <span>per person</span>
-            </div>
-            <p
-              class="nw-next-saving"
-              data-tina-field={tinaField(data, "status")}
-            >
-              {data.status}
-            </p>
-            <ul class="nw-next-inclusions">
-              <li>
-                <WeekendIcon name="check" /> Includes integration training
-              </li>
-              <li>Includes nudity</li>
-            </ul>
-          </div>
-          <div class="nw-next-action">
-            <a
-              class="nw-button nw-button-yellow"
-              href={registrationUrl}
-              target={data.registrationUrl ? "_blank" : undefined}
-              rel={data.registrationUrl ? "noopener noreferrer" : undefined}
-            >
-              {data.registrationUrl
-                ? "Register for the Weekend"
-                : "Ask about registration"}{" "}
-              <WeekendIcon />
-            </a>
-            <p>
-              {data.registrationUrl
-                ? "Take the next step. Show up as you are."
-                : "Connect with the Hawaiʻi team to reserve your place."}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section
       id="explore"
@@ -224,7 +142,6 @@ const registrationUrl = data.registrationUrl || contactUrl;
         {data.benefits?.map((benefit, i) => (
           <article>
             <WeekendIcon name={benefitIcons[i]} />
-            <span class="nw-benefit-number">0{i + 1}</span>
             <h3>{benefit?.title}</h3>
             <p>{benefit?.description}</p>
           </article>
@@ -503,6 +420,89 @@ const registrationUrl = data.registrationUrl || contactUrl;
       </div>
     </section>
 
+    <section
+      id="upcoming"
+      class="nw-container nw-upcoming"
+      aria-labelledby="upcoming-title"
+    >
+      <div class="nw-upcoming-heading">
+        <h2 id="upcoming-title">Your next adventure.</h2>
+        <p>Join us for the next New Warrior Training Adventure in Hawaiʻi.</p>
+      </div>
+      <div class="nw-next-weekend" id="registration-details">
+        <div class="nw-next-photo">
+          <img
+            src={data.heroImage}
+            alt="Men gathered together on a lawn overlooking the Hawaiʻi coast"
+            width="1208"
+            height="877"
+            loading="lazy"
+            data-tina-field={tinaField(data, "heroImage")}
+          />
+          <span class="nw-next-photo-label">
+            New Warrior Training Adventure
+          </span>
+          <div class="nw-next-photo-caption">
+            <span>Show up as you are.</span>
+            <strong>Discover what’s possible.</strong>
+          </div>
+        </div>
+        <div class="nw-next-booking">
+          <div class="nw-next-date">
+            <h3 data-tina-field={tinaField(data, "dates")}>{data.dates}</h3>
+            <div class="nw-next-location">
+              <WeekendIcon name="pin" />
+              <span data-tina-field={tinaField(data, "location")}>
+                {data.location}
+              </span>
+            </div>
+          </div>
+          <div class="nw-next-offer">
+            <div class="nw-next-price">
+              <span class="nw-next-original">
+                <span class="sr-only">Regular price </span>
+                <s>$895</s>
+              </span>
+              <strong data-tina-field={tinaField(data, "cost")}>
+                {data.cost}
+              </strong>
+              <span>per person</span>
+            </div>
+            <p
+              class="nw-next-saving"
+              data-tina-field={tinaField(data, "status")}
+            >
+              {data.status}
+            </p>
+            <ul class="nw-next-inclusions">
+              <li>
+                <WeekendIcon name="check" /> Includes integration training
+              </li>
+              <li>Includes nudity</li>
+            </ul>
+          </div>
+          <div class="nw-next-action">
+            <a
+              class="nw-button nw-button-yellow"
+              href={registrationUrl}
+              target={data.registrationUrl ? "_blank" : undefined}
+              rel={data.registrationUrl ? "noopener noreferrer" : undefined}
+            >
+              {data.registrationUrl
+                ? "Register for the Weekend"
+                : "Ask about registration"}{" "}
+              <WeekendIcon />
+            </a>
+            <p>
+              {data.registrationUrl
+                ? "Take the next step. Show up as you are."
+                : "Connect with the Hawaiʻi team to reserve your place."}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="nw-container nw-referral" aria-labelledby="referral-title">
       <div>
         <h2 id="referral-title">
@@ -536,8 +536,24 @@ const registrationUrl = data.registrationUrl || contactUrl;
   class WeekendSectionNav extends HTMLElement {
     connectedCallback() {
       const controller = new AbortController();
+      const page = this.closest<HTMLElement>(".nw-page");
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const nav = this.querySelector<HTMLElement>("nav");
+      const updateOffsets = () => {
+        if (header)
+          page?.style.setProperty("--weekend-header-height", `${header.getBoundingClientRect().height}px`);
+        if (nav)
+          page?.style.setProperty("--weekend-subnav-height", `${nav.getBoundingClientRect().height}px`);
+      };
+      const sizeObserver = new ResizeObserver(() => {
+        updateOffsets();
+        scheduleUpdate();
+      });
+      if (header) sizeObserver.observe(header);
+      if (nav) sizeObserver.observe(nav);
       this.cleanup = () => {
         controller.abort();
+        sizeObserver.disconnect();
         cancelAnimationFrame(this.frame);
       };
       const links = Array.from(
@@ -585,6 +601,7 @@ const registrationUrl = data.registrationUrl || contactUrl;
         },
         { signal: controller.signal },
       );
+      updateOffsets();
       scheduleUpdate();
     }
 

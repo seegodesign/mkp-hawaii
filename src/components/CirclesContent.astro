@@ -1,5 +1,4 @@
 ---
-import Hero from "./Hero.astro";
 import { tinaField } from "@tinacms/astro";
 import type { CirclesPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
@@ -20,9 +19,7 @@ const agreementSources = {
 const circleAgreements = [
   {
     title: "Confidentiality",
-    text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work.",
-    exception:
-      'Exception: Mandatory reporting and "duty to warn" laws override confidentiality if there is abuse/neglect of a child or vulnerable person, or an immediate threat of harm to self or others.',
+    text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work."
   },
   {
     title: 'Participation & "I" Statements',
@@ -57,34 +54,34 @@ const circleAgreements = [
 
 <SiteHeader active="circles" />
 <main id="main-content" class="circles-page">
-  <Hero
-    titleId="circles-title"
-    parallax
-    heading={data.heading}
-    headingField={tinaField(data, "heading")}
-    image={{
-      src: data.heroImage,
-      alt: "Men standing together outdoors in Hawaiʻi",
-      width: 1800,
-      height: 1013,
-      field: tinaField(data, "heroImage"),
-    }}
-  >
-    <p
-      slot="description"
-      class="hero-description"
-      data-tina-field={tinaField(data, "description")}
-    >
-      {data.description}
-    </p>
-    <a class="button" href="#island-coordinators">
-      Connect on your island <span aria-hidden="true">↓</span>
-    </a>
-  </Hero>
+  <section class="circles-hero" aria-labelledby="circles-title">
+    <div class="circles-hero-copy">
+      <h1 id="circles-title" data-tina-field={tinaField(data, "heading")}>
+        {data.heading}
+      </h1>
+      <div class="yellow-rule" aria-hidden="true"></div>
+      <p data-tina-field={tinaField(data, "description")}>
+        {data.description}
+      </p>
+      <a class="button" href="#island-coordinators">
+        Connect on your island <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <img
+      class="circles-hero-photo"
+      src={data.heroImage}
+      alt="An overhead view of a group lying in concentric circles on sunlit grass"
+      width="1856"
+      height="883"
+      fetchpriority="high"
+      data-tina-field={tinaField(data, "heroImage")}
+    />
+  </section>
   <section class="circles-intro" aria-labelledby="tradition-title">
     <div class="circles-container circles-section circles-intro-layout">
       <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
       <div class="circles-intro-copy">
+        <h3>We're bringing it back.</h3>
         <p>
           For thousands of years, men have gathered in circles to share wisdom,
           face challenges, celebrate victories, and support one another through
@@ -98,6 +95,9 @@ const circleAgreements = [
           grow, live with integrity, and become better men, fathers, partners,
           and leaders.
         </p>
+      </div>
+      <div class="circles-intro-copy">
+        <h3>A place to show up as you are.</h3>
         <p>
           In a world that often expects men to figure everything out on their
           own, we offer a place where you can put down the armor, speak
@@ -111,9 +111,6 @@ const circleAgreements = [
         <p>
           You don't need to have it all figured out. You just need to show up as
           you are.
-        </p>
-        <p>
-          <strong>Find your circle. Find your brothers. Find yourself.</strong>
         </p>
       </div>
     </div>
@@ -160,9 +157,7 @@ const circleAgreements = [
   >
     <div class="circles-section-heading">
       <h2 id="meeting-title">
-        What goes on
-        <br />
-        during these meetings?
+        How we structure our circles
       </h2>
       <p>
         Meetings usually move through four structured rounds based on the
@@ -210,33 +205,12 @@ const circleAgreements = [
             <div>
               <h3>{agreement.title}</h3>
               <p>{agreement.text}</p>
-              {agreement.exception && (
-                <p class="circles-agreement-exception">
-                  {agreement.exception}
-                </p>
-              )}
             </div>
           </li>
         ))}
       </ol>
-      <div
-        class="circles-agreements-boundaries"
-        data-tina-field={tinaField(data, "agreements")}
-      >
-        {data.agreements?.map(
-          (item) =>
-            item && (
-              <article>
-                <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
-                <p data-tina-field={tinaField(item, "description")}>
-                  {item.description}
-                </p>
-              </article>
-            ),
-        )}
-      </div>
       <details class="circles-agreement-resources">
-        <summary>Read the full agreements &amp; support guidelines</summary>
+        <summary>Read the full agreements &amp; support &rAarr;</summary>
         <p>
           These principles draw on MKP group resources. Ask your coordinator
           about the specific agreements your circle follows.
@@ -259,15 +233,6 @@ const circleAgreements = [
       <p>
         You can reach out before completing any training. A coordinator can
         explain visitor options and help you explore where to begin.
-      </p>
-      <p>
-        <a href="https://mkpusa.org/mkp-i-group-lists/">
-          Browse MKP I-Group lists ↗
-        </a>{" "}
-        ·{" "}
-        <a href="https://hawaii.mkpusa.org/mens-groups/">
-          View Hawaiʻi group listings ↗
-        </a>
       </p>
     </div>
     <a class="button" href="#island-coordinators">

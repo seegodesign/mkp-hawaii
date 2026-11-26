@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev --background --host && tinacms dev --port 4002 --datalayer-port 9000",
-    "dev:stop": "astro dev stop",
+    "dev:stop": "node scripts/dev-stop.mjs",
     "dev:status": "astro dev status",
     "dev:logs": "astro dev logs",
     "check": "astro check",

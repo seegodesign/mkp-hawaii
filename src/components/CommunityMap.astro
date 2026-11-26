@@ -56,12 +56,25 @@ const islands = [
   class="community-map-section"
   aria-labelledby="community-map-title"
 >
+  <svg class="section-ocean" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="community-ocean" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#d5edf0" />
+        <stop offset="48%" stop-color="#b1d6e2" />
+        <stop offset="100%" stop-color="#83b3ca" />
+      </linearGradient>
+      <pattern id="community-ocean-grid" width="110" height="110" patternUnits="userSpaceOnUse">
+        <path d="M 110 0 H 0 V 110" fill="none" stroke="#f2faf8" stroke-width="0.8" stroke-opacity="0.45" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#community-ocean)" />
+    <rect width="100%" height="100%" fill="url(#community-ocean-grid)" />
+  </svg>
   <div class="circles-container circles-section">
     <div class="circles-section-heading">
-      <h2 id="community-map-title">Find the circle nearest you</h2>
+      <h2 id="community-map-title">Hawaii MKP Community Map</h2>
       <p>
-        Every connection starts with a conversation. Find your island and meet
-        the coordinator who can help you find your circle.
+        Find your island and meet the coordinator who can help you get involved and answer any questions you may have.
       </p>
     </div>
     <community-map>
@@ -74,6 +87,27 @@ const islands = [
           aria-label="Interactive map of the Hawaiian islands"
           aria-describedby="map-instruction"
         >
+          <defs>
+            <clipPath id="community-ocean-clip">
+              <rect width="111" height="70" />
+            </clipPath>
+          </defs>
+          <g class="map-ocean" aria-hidden="true" clip-path="url(#community-ocean-clip)">
+            {/* Illustrative coastal depth bands follow the actual island outlines. */}
+            {[7, 4.5, 2.3].map((width) => (
+              <g fill="none" stroke="#e5f5ed" stroke-width={width} stroke-opacity="0.25" stroke-linejoin="round">
+                {islands.map((island) => <path d={paths[island.path]} />)}
+              </g>
+            ))}
+            <g fill="none" stroke="#568f9f" stroke-width="0.1" stroke-opacity="0.35" stroke-linejoin="round">
+              {islands.map((island) => (
+                <>
+                  <path d={paths[island.path]} stroke-width="4.6" stroke="#568f9f" stroke-opacity="0.12" />
+                  <path d={paths[island.path]} stroke-width="4.3" stroke="#d4eeeb" stroke-opacity="0.75" />
+                </>
+              ))}
+            </g>
+          </g>
           {islands.map((island) => (
             <g
               class="map-island"
@@ -294,7 +328,17 @@ const islands = [
 
 <style>
   .community-map-section {
+    position: relative;
+    isolation: isolate;
     background: var(--sky);
+  }
+  .section-ocean {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
   community-map {
     display: block;
@@ -309,7 +353,7 @@ const islands = [
     max-width: 50rem;
     margin: 0 auto;
   }
-  svg {
+  .map-canvas > svg {
     display: block;
     width: 100%;
     height: auto;
@@ -318,6 +362,9 @@ const islands = [
   .map-island {
     cursor: pointer;
     outline: none;
+  }
+  .map-ocean {
+    pointer-events: none;
   }
   .map-hit {
     fill: transparent;
@@ -338,6 +385,10 @@ const islands = [
     font-family: inherit;
     font-size: 2.3px;
     font-weight: 700;
+    paint-order: stroke;
+    stroke: #e0f2ef;
+    stroke-width: 0.65px;
+    stroke-linejoin: round;
   }
   .map-island:hover path,
   .map-island[aria-expanded="true"] path {
@@ -409,7 +460,7 @@ const islands = [
     min-height: 44px;
     padding: 10px 22px;
     border: 1px solid var(--sage-muted);
-    border-radius: 30px;
+    border-radius: 0;
     color: var(--forest-light);
     background: transparent;
     font: inherit;
