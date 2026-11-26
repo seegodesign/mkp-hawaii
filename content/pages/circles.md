@@ -7,9 +7,9 @@ heroImage: /uploads/heros/circles.avif
 howItWorks:
   - title: We meet weekly for a few hours
     description: Groups typically meet weekly or biweekly for 2 to 3 hours in a confidential, peer-led circle. Each group sets its own schedule and format.
-  - title: We take the gold home with us
+  - title: We take the work home with us
     description: We practice active listening, speaking from our own experience with ‘I’ statements, setting boundaries, resolving conflict, and following through on commitments.
-  - title: A path into community
+  - title: Our community benefits
     description: "Most I-Groups are for men who have completed the New Warrior Training Adventure (NWTA), but each group decides to include uninitiated men or not. "
 rounds:
   - title: Lover round
