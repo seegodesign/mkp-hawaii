@@ -40,7 +40,28 @@ npm run check
 npm run build
 ```
 
-The Home, Weekend, FAQ, and Circles pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the standalone Node adapter. Deploy both `dist/client` and `dist/server`, and start the deployed app with `node dist/server/entry.mjs`. For another host, replace the adapter with that host's Astro adapter. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
+All six public pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the Cloudflare adapter and deploys to **Cloudflare Workers**. Static pages are prerendered in Node during the build; the preview endpoint runs in Workers. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
+
+## Cloudflare deployment
+
+Astro 7's Cloudflare adapter does not support Pages. Create a Worker connected to this Git repository under **Workers & Pages → Create application → Import a repository**. Keep the existing Pages deployment until the Worker has been verified.
+
+Configure Workers Builds with:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `mkp-hawaii` |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Deploy command | `npm run deploy` |
+
+Add `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` (as a secret), and `TINA_BRANCH` to the Worker's **build** variables/secrets. Variables previously added to Pages do not transfer to Workers. Set `TINA_BRANCH` to the Git branch connected to TinaCloud. Use Node 24 as specified by `.nvmrc`.
+
+`wrangler.jsonc` defines the Worker entrypoint, static assets, Node compatibility, and logging. There is no Pages output-directory setting or Node server start command. To deploy manually after configuring TinaCloud, run `npm run build` followed by `npm run deploy`.
+
+After deployment, allow the Worker's URL in TinaCloud and test all six public pages, `/admin/index.html`, and visual editing. Add the production domain to the Worker after verification, and allow that origin in TinaCloud too. Saved content must trigger Workers Builds through the connected Git repository.
+
+See the [Astro Cloudflare adapter guide](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) and [Cloudflare deployment guide](https://docs.astro.build/en/guides/deploy/cloudflare/).
 
 ## TinaCloud
 
