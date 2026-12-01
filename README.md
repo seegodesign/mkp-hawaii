@@ -79,7 +79,7 @@ See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more 
 
 ## Weekend page
 
-Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and Tailwind/CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
+Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
 Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details.
 

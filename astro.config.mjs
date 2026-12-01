@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
-import tailwindcss from '@tailwindcss/vite';
 import tina from '@tinacms/astro/integration';
 import { tinaAdminDevRedirect } from '@tinacms/astro/vite';
 import contentReload from './scripts/content-reload.mjs';
@@ -15,7 +14,7 @@ export default defineConfig({
   }),
   integrations: [tina()],
   vite: {
-    plugins: [tinaAdminDevRedirect(), tailwindcss(), contentReload()],
+    plugins: [tinaAdminDevRedirect(), contentReload()],
     ssr: { noExternal: ['@tinacms/astro', '@tinacms/bridge'] },
   },
 });
