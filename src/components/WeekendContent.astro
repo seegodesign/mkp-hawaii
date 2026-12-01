@@ -362,11 +362,6 @@ const registrationUrl = data.registrationUrl || contactUrl;
               </summary>
               <div class="nw-faq-answer">
                 <p>{faq?.answer}</p>
-                {faq?.confirmation && (
-                  <p class="nw-policy-note">
-                    To be confirmed: {faq.confirmation}
-                  </p>
-                )}
                 {faq?.question?.startsWith("Can I") && (
                   <a class="nw-text-link" href={contactUrl}>
                     Contact the Hawaiʻi team <WeekendIcon />

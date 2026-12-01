@@ -1,10 +1,15 @@
 ---
 import '../styles/globals.css';
 import '../styles/home.css';
-interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'get-involved' | 'contact'; }
-const { active = 'home' } = Astro.props;
-const involvedUrl = '/get-involved/';
-const circlesUrl = '/circles/';
+import { getNavigation } from '../lib/tina/custom-pages';
+import { safeLink } from '../lib/page-paths';
+import { tinaField } from '@tinacms/astro';
+interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'get-involved' | 'contact'; activePath?: string; }
+const { active = 'home', activePath } = Astro.props;
+const currentPath = activePath || (active === 'home' ? '/' : `/${active}/`);
+const navigation = await getNavigation();
+const headerLinks = (navigation.headerLinks || []).filter((link) => link && safeLink(link.url));
+const isActive = (url: string) => url.replace(/\/$/, '') === currentPath.replace(/\/$/, '');
 ---
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" id="home">
@@ -13,23 +18,17 @@ const circlesUrl = '/circles/';
       <img src="/uploads/mkp-logo.webp" alt="The ManKind Project USA" width="1200" height="267" />
       <span class="brand-location"><img src="/uploads/hawaii-vector.svg" alt="Hawaiʻi" width="111" height="66.2" /></span>
     </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a class:list={{ active: active === 'home' }} href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-      <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
-      <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>The Weekend</a>
-      <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
-      <a href="/contact/" class:list={{ active: active === 'contact' }} aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
-      <a class="button header-cta" href={involvedUrl} aria-current={active === 'get-involved' ? 'page' : undefined}>Get Involved</a>
+    <nav class="desktop-nav" aria-label="Main navigation" data-tina-field={tinaField(navigation, 'headerLinks')}>
+      {headerLinks.map((link) => link && (
+        <a href={safeLink(link.url)} class:list={{ active: isActive(link.url), button: link.button, 'header-cta': link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
+      ))}
     </nav>
     <details class="mobile-menu">
       <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile navigation">
-        <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-        <a href={circlesUrl} class:list={{ active: active === 'circles' }} aria-current={active === 'circles' ? 'page' : undefined}>Circles</a>
-        <a href="/weekend/" class:list={{ active: active === 'weekend' }} aria-current={active === 'weekend' ? 'page' : undefined}>The Weekend</a>
-        <a href="/faq/" class:list={{ active: active === 'faq' }} aria-current={active === 'faq' ? 'page' : undefined}>FAQ</a>
-        <a href="/contact/" aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
-        <a class="button" href={involvedUrl} aria-current={active === 'get-involved' ? 'page' : undefined}>Get Involved</a>
+      <nav aria-label="Mobile navigation" data-tina-field={tinaField(navigation, 'headerLinks')}>
+        {headerLinks.map((link) => link && (
+          <a href={safeLink(link.url)} class:list={{ active: isActive(link.url), button: link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
+        ))}
       </nav>
     </details>
   </div>
@@ -66,7 +65,7 @@ const circlesUrl = '/circles/';
 .brand img { width: 300px; height: auto; }
 .brand-location { border-left: 1px solid var(--sage); margin-left: 27px; padding: 4px 0 4px 24px; font-size: 1.625rem; font-weight: 700; }
 .brand .brand-location img { display: block; width: 3.5em; height: auto; }
-.desktop-nav { display: flex; align-items: center; gap: 22px; font-size: 1.125rem; font-weight: 700; }
+.desktop-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 22px; font-size: 1.125rem; font-weight: 700; }
 .desktop-nav > a { text-decoration: none; position: relative; white-space: nowrap; }
 .desktop-nav > a:not(.button) { padding: 14px 0 20px; }
 .desktop-nav > a:not(.button)::after { content: ''; position: absolute; height: 5px; bottom: 7px; left: 0; width: 100%; background: var(--yellow); transform: scaleX(0); transition: transform .2s; }
@@ -86,7 +85,7 @@ const circlesUrl = '/circles/';
   .desktop-nav { gap: 18px; font-size: 1rem; }
   .header-cta { font-size: 1.0625rem; padding: 9px 20px; }
 }
-@media (max-width: 1050px) {
+@media (max-width: 1200px) {
   .header-inner { height: 100px; padding: 10px 24px; }
   .brand img { width: 230px; }
   .brand-location { font-size: 1.375rem; }

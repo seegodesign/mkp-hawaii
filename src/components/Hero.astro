@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant?: 'default' | 'weekend' | 'faq';
+  variant?: 'default' | 'weekend' | 'faq' | 'circles';
   parallax?: boolean;
   titleId: string;
   heading: string;
@@ -14,11 +14,12 @@ interface Props {
   };
 }
 
-const { variant = 'default', parallax = false, titleId, heading, headingField, image } = Astro.props;
+const { variant = 'default', parallax = true, titleId, heading, headingField, image } = Astro.props;
 const classes = {
   default: { section: 'hero', photo: 'hero-photo', inner: 'hero-inner', copy: 'hero-copy' },
   weekend: { section: 'nw-hero', photo: 'nw-hero-photo', inner: 'nw-container nw-hero-layout', copy: 'nw-hero-copy' },
   faq: { section: 'faq-intro', photo: undefined, inner: 'faq-container', copy: undefined },
+  circles: { section: 'circles-hero', photo: 'circles-hero-photo', inner: 'circles-hero-inner', copy: 'circles-hero-copy' },
 }[variant];
 ---
 
@@ -46,6 +47,9 @@ const classes = {
 </section>
 
 <style>
+  [data-parallax] {
+    overflow: clip;
+  }
   [data-parallax] > img {
     transform: translateY(var(--hero-parallax, 0px));
   }
@@ -65,7 +69,7 @@ const classes = {
     let heroFrame = 0;
     const updateHero = () => {
       heroFrame = 0;
-      const distance = Math.max(0, Math.min(-hero.getBoundingClientRect().top, hero.offsetHeight));
+      const distance = Math.max(0, Math.min(window.scrollY, hero.offsetHeight));
       hero.style.setProperty("--hero-parallax", `${reducedMotion.matches ? 0 : distance * 0.35}px`);
     };
     const scheduleHero = () => {

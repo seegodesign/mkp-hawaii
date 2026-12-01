@@ -14,7 +14,7 @@ export default function contentReload() {
       /** @param {string} file */
       const reload = (file) => {
         const path = relative(contentDir, file);
-        if (isAbsolute(path) || path.startsWith('..') || !path.endsWith('.md')) return;
+        if (isAbsolute(path) || path.startsWith('..') || !(/\.(md|json)$/.test(path))) return;
 
         // Coalesce editor writes and give Tina's local index time to update.
         clearTimeout(timer);

@@ -10,7 +10,6 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  min-height: 560px;
   background: var(--cream);
 }
 .circles-hero::after {
@@ -20,12 +19,15 @@
   z-index: -1;
   background: linear-gradient(
     90deg,
-    rgb(250 249 245 / 0.98),
-    rgb(250 249 245 / 0.76) 34%,
-    rgb(250 249 245 / 0.15) 53%,
-    transparent 65%
+    rgb(250 249 245 / 1),
+    rgb(250 249 245 / 0.45) 54%,
+    rgb(250 249 245 / 0.35) 63%,
+    transparent 75%
   );
   pointer-events: none;
+}
+.circles-hero-inner {
+  display: contents;
 }
 .circles-hero-copy {
   align-self: center;
@@ -65,7 +67,7 @@
 @media (max-width: 800px) {
   .circles-hero {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
   }
   .circles-hero::after {
     display: none;
@@ -74,11 +76,12 @@
     padding: 48px 24px;
   }
   .circles-hero-photo {
+    order: 1;
     position: static;
     z-index: auto;
-    height: auto;
+    height: 100%;
     min-height: 0;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: auto;
     object-position: right center;
   }
 }

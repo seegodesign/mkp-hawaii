@@ -1,3 +1,5 @@
+import CustomPageContent from '../../components/CustomPageContent.astro';
+import { getCustomPage } from './custom-pages';
 import ContactContent from '../../components/ContactContent.astro';
 import { getContact } from './data';
 import CirclesContent from '../../components/CirclesContent.astro';
@@ -10,6 +12,11 @@ import WeekendContent from '../../components/WeekendContent.astro';
 import GetInvolvedContent from '../../components/GetInvolvedContent.astro';
 
 export const islands: IslandRegistry = {
+  'custom-page': {
+    fetch: (_request, params) => getCustomPage(params.get('relativePath') || ''),
+    component: CustomPageContent, wrapper: { tag: 'div' },
+    propsFromData: (result) => ({ data: (result as Awaited<ReturnType<typeof getCustomPage>>).data.customPage }),
+  },
   contact: {
     fetch: () => getContact(), component: ContactContent, wrapper: { tag: 'div' },
     propsFromData: (result) => ({ data: (result as Awaited<ReturnType<typeof getContact>>).data.page }),

@@ -519,12 +519,6 @@ nw-section-nav {
   color: var(--text-muted);
   line-height: 1.9;
 }
-.nw-page .nw-policy-note {
-  font-size: 0.8rem;
-  margin-top: 14px;
-  padding-left: 12px;
-  border-left: 2px solid var(--text-soft);
-}
 .nw-faq-answer .nw-text-link {
   margin-top: 15px;
 }
@@ -962,63 +956,6 @@ nw-section-nav {
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
-.nw-footer {
-  border-top: 1px solid var(--border-warm);
-  background: var(--sand);
-}
-.nw-footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 40px;
-  align-items: center;
-  padding-block: 45px;
-}
-.nw-footer-brand {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-}
-.nw-footer-brand img {
-  width: 180px;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-.nw-footer-brand > span {
-  border-left: 1px solid var(--sage-muted);
-  padding-left: 17px;
-  font-size: 1rem;
-  font-weight: 600;
-}
-.nw-footer-top > p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-.nw-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-.nw-footer nav > a {
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 550;
-}
-.nw-footer nav > a:hover {
-  text-decoration: underline;
-}
-.nw-footer-bottom {
-  border-top: 1px solid var(--border-warm);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 20px;
-  color: var(--text-muted);
-  font-size: 0.5625rem;
-}
-.nw-footer-bottom a {
-  text-decoration: none;
-}
 .nw-mobile-cta {
   display: none;
 }
@@ -1071,12 +1008,6 @@ nw-section-nav {
   }
   .nw-registration-details {
     padding: 40px 35px;
-  }
-  .nw-footer-top {
-    flex-wrap: wrap;
-  }
-  .nw-footer nav {
-    margin-left: auto;
   }
 }
 @media (max-width: 900px) {
@@ -1339,9 +1270,6 @@ nw-section-nav {
   .nw-faq-answer > p {
     font-size: 1rem;
   }
-  .nw-page .nw-policy-note {
-    font-size: 0.8rem;
-  }
   .nw-registration-card {
     grid-template-columns: 1fr;
   }
@@ -1424,28 +1352,6 @@ nw-section-nav {
   }
   .nw-share-control {
     max-width: 100%;
-  }
-  .nw-footer-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-    padding-block: 35px;
-  }
-  .nw-footer-brand img {
-    width: 180px;
-  }
-  .nw-footer nav {
-    margin-left: 0;
-    gap: 24px;
-  }
-  .nw-footer-top > p {
-    font-size: 1rem;
-  }
-  .nw-footer-bottom {
-    flex-direction: column;
-    gap: 9px;
-    padding-bottom: 105px;
-    font-size: 0.8rem;
   }
   .nw-mobile-cta {
     display: flex;

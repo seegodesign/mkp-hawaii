@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+import { customPages, navigation } from "./custom-pages";
 
 export default defineConfig({
   branch:
@@ -12,6 +13,8 @@ export default defineConfig({
   media: { tina: { mediaRoot: "uploads", publicFolder: "public" } },
   schema: {
     collections: [
+      customPages,
+      navigation,
       {
         name: "page",
         label: "Pages",
@@ -519,11 +522,6 @@ export default defineConfig({
                     name: "answer",
                     label: "Answer",
                     ui: { component: "textarea" },
-                  },
-                  {
-                    type: "string",
-                    name: "confirmation",
-                    label: "Policy confirmation note (clear after approval)",
                   },
                 ],
               },

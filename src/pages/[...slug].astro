@@ -1,0 +1,36 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import CustomPageContent from '../components/CustomPageContent.astro';
+import { getCustomPage, getCustomPagePaths } from '../lib/tina/custom-pages';
+import { islands } from '../lib/tina/islands';
+
+export async function getStaticPaths() {
+  return (await getCustomPagePaths()).map(({ slug, relativePath }) => ({
+    params: { slug }, props: { relativePath },
+  }));
+}
+
+interface Props { relativePath: string; }
+const { relativePath } = Astro.props;
+const { data } = await getCustomPage(relativePath);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={data.customPage.description} />
+    <meta name="theme-color" content="#003e45" />
+    <meta property="og:title" content={data.customPage.title} />
+    <meta property="og:description" content={data.customPage.description} />
+    <meta property="og:type" content="website" />
+    {data.customPage.heroImage && <meta property="og:image" content={new URL(data.customPage.heroImage, Astro.url).href} />}
+    <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{data.customPage.title}</title>
+  </head>
+  <body>
+    <TinaIsland name="custom-page" params={{ relativePath }} wrapper={islands['custom-page'].wrapper} primary>
+      <CustomPageContent data={data.customPage} />
+    </TinaIsland>
+  </body>
+</html>

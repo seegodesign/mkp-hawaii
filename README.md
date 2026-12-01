@@ -1,6 +1,6 @@
 # MKP Hawaii
 
-Astro with TinaCMS. All four pages live in `content/pages/*.md` under one **Pages** collection. Home, Circles, Weekend, and FAQ each have their own template and editing fields in `tina/config.ts`. The collection links each document to its existing page for visual editing; creating and deleting pages remain disabled because the site uses fixed routes.
+Astro with TinaCMS. The six core pages live in `content/pages/*.md` under the protected **Pages** collection, with their own templates and editing fields in `tina/config.ts`. Clients can create additional pages in **Custom Pages** using reusable sections, and manage header and footer links through **Navigation**. Each page supports visual editing.
 
 ## Local editing
 
@@ -19,7 +19,7 @@ The hero photograph is the provided project asset. The logo comes from [ManKind 
 
 `npm run dev` starts Astro in background mode and keeps Tina's local content server running in the terminal. Tina uses API port 4002 and datalayer port 9000 so it can run alongside projects using Tina's default ports. Wait for Tina's ready message before opening the editor. Run `npm run dev:stop` to stop both Astro and this project's Tina dev server. Stop Tina before running a local build, which uses the same ports.
 
-Keep the site open at the local URL printed by Astro while developing. Components, scripts, and styles use Astro's built-in hot module replacement. Saving, adding, or deleting Markdown under `content/` also refreshes open pages automatically, including content saved through TinaCMS. Content refreshes wait briefly for Tina's local index to update. Use the dev server for live updates; `npm run preview` serves a finished build.
+Keep the site open at the local URL printed by Astro while developing. Components, scripts, and styles use Astro's built-in hot module replacement. Saving, adding, or deleting Markdown or navigation JSON under `content/` also refreshes open pages automatically, including content saved through TinaCMS. Content refreshes wait briefly for Tina's local index to update. Use the dev server for live updates; `npm run preview` serves a finished build.
 
 ```sh
 npm run dev:status
@@ -36,11 +36,14 @@ npm run build:local
 # Check Astro and TypeScript source files.
 npm run check
 
+# Check custom page URL and CMS link validation.
+npm run test:pages
+
 # Production build, after configuring TinaCloud below.
 npm run build
 ```
 
-All six public pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the Cloudflare adapter and deploys to **Cloudflare Workers**. Static pages are prerendered in Node during the build; the preview endpoint runs in Workers. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
+The six core pages and all CMS-created custom pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the Cloudflare adapter and deploys to **Cloudflare Workers**. Static pages are prerendered in Node during the build; the preview endpoint runs in Workers. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
 
 ## Cloudflare deployment
 
@@ -78,7 +81,7 @@ See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more 
 
 Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and Tailwind/CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
-Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details. Clear individual FAQ confirmation notes after organizational review.
+Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details.
 
 Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape. FAQs use native HTML disclosure controls; page JavaScript handles sharing, alongside the existing Tina editor integration.
 
@@ -103,3 +106,15 @@ Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Pages �
 Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaiʻi island directories on November 22, 2026. Each card links to its source listing. Reconfirm these details with the community as roles change; update the coordinator fields in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaiʻi contact form and published area email.
 
 The page explains typical meeting frequency and duration, NWTA/PIT prerequisites and visitor options, structured rounds, confidentiality, non-violence, substance-free meetings, and the limits of peer support. Source links include MKP USA’s I-Group overview and lists, the I-Group manual, and MKP Western Australia’s limitations statement.
+
+## Creating pages in the CMS
+
+Open `/admin/index.html`, choose **Custom Pages**, and click **Create New**. Enter the page title and check **Filename**: `our-mission` creates `/our-mission/`. Use lowercase letters, numbers, and hyphens. Existing site URLs and system paths are reserved. The filename is the URL; changing the title later keeps the URL stable. Each filename must be unique. Nested folders are disabled for this collection.
+
+Add a search/sharing description, main heading, introduction, and an optional hero photograph. Use **Page sections** to add and reorder **Text**, **Image with text**, **Questions and answers**, and **Call to action** sections. Text and answers support rich text. Add descriptive alternative text for photographs. Save the page, then open it from the collection to edit with a live preview. New pages appear on the deployed site after the Git-triggered production build finishes; the production preview URL for a newly created page also needs that first build.
+
+Open **Navigation** in the CMS to add, remove, or reorder header and footer links. Use a path such as `/our-mission/` for a new page. Header links are shared by desktop and mobile navigation; enable **Display as a button** for a highlighted link. Navigation changes also publish through the normal build. Creating a page does not automatically add it to navigation. When deleting a custom page, remove any navigation links to it as well.
+
+The six existing pages remain in **Pages**, with creation and deletion disabled. Custom pages are stored in `content/custom-pages/*.md`; navigation is stored in `content/settings/navigation.json`. `src/pages/[...slug].astro` builds all custom page routes, including collections larger than one API response. The CMS validates filenames before saving, and the build independently rejects reserved or malformed URLs, including nested paths. Keep published filenames stable; a URL rename requires updating inbound links and adding a redirect in code.
+
+Custom pages use the existing Tina island preview endpoint. Navigation can be edited in its global form or selected through its links in a page preview. Deploy using the existing production build workflow (`npm run build`); local builds point at the local Tina server and must not be deployed. No new hosting services or credentials are needed.

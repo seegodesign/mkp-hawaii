@@ -78,24 +78,17 @@ logistics:
 faqs:
   - question: Is this some kind of cult?
     answer: It's a fair question when an experience is unfamiliar. NWTA is presented as a personal development weekend for men. Ask the team directly about leadership, expectations, fees, and any ongoing commitments. Take the time you need to make your own decision.
-    confirmation: Organizational practices and participant commitments need confirmation.
   - question: Will I have to share personal things?
     answer: Personal reflection and connection are part of the invitation. Before deciding, ask exactly what sharing is expected, how confidentiality works, and what choices you have to decline an activity or leave.
-    confirmation: Sharing, consent, and opt-out policies need confirmation.
   - question: Is this therapy?
     answer: This is described as an experiential personal development training. Don't assume it provides clinical mental health care or replaces therapy. If you have concerns about your wellbeing, discuss suitability with a qualified professional and the training team.
-    confirmation: Clinical scope and participant screening need confirmation.
   - question: What if I'm uncomfortable in groups?
     answer: You don't have to feel confident about a group experience to ask about it. A conversation beforehand can help you understand the format, group size, expectations, and available support.
-    confirmation: Group format and support arrangements need confirmation.
   - question: Is there a religious or spiritual component?
-    answer: Ask the team about any ceremonial, spiritual, or reflective elements, and whether anything is expected of you. Your beliefs and boundaries should be part of that conversation before you register.
-    confirmation: Program content and participation expectations need confirmation.
+    answer: No. MKP is a non-denominational organization. We unite men across faiths in the pursuit of greatness.
   - question: What if I have physical limitations?
     answer: Contact the team about your specific access needs before registering. Ask about terrain, accommodation, physical demands, medication arrangements, and possible adjustments so you can make an informed choice.
-    confirmation: Venue accessibility and accommodations need confirmation.
   - question: Can I speak with someone before signing up?
     answer: Start with the Hawaiʻi contact page and ask to speak with a man who has attended. Bring your questions, including the difficult ones. You can explore the idea without making a commitment.
-    confirmation: ""
 storiesHeading: Hear from men who have done the weekend
 ---

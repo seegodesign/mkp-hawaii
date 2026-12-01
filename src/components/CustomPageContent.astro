@@ -1,0 +1,54 @@
+---
+import { tinaField } from '@tinacms/astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { CustomPage } from '../lib/tina/custom-pages';
+import { safeLink } from '../lib/page-paths';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import '../styles/custom-page.css';
+
+interface Props { data: CustomPage; }
+const { data } = Astro.props;
+---
+<SiteHeader activePath={`/${data._sys.filename}/`} />
+<main id="main-content" class="custom-page">
+  <section class:list={['custom-hero', { 'custom-hero-with-image': data.heroImage }]} aria-labelledby="custom-page-title">
+    {data.heroImage && <img class="custom-hero-image" src={data.heroImage} alt={data.heroImageAlt || ''} fetchpriority="high" data-tina-field={tinaField(data, 'heroImage')} />}
+    <div class="custom-container custom-hero-copy">
+      <h1 id="custom-page-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
+      {data.introduction && <p data-tina-field={tinaField(data, 'introduction')}>{data.introduction}</p>}
+    </div>
+  </section>
+  <div data-tina-field={tinaField(data, 'sections')}>
+    {data.sections?.map((section) => section && (
+      <section class:list={['custom-section', { 'custom-cta': section.__typename === 'CustomPageSectionsCallToAction' }]} data-tina-field={tinaField(section)}>
+        <div class:list={['custom-container', {
+          'custom-image-text': section.__typename === 'CustomPageSectionsImageText',
+          'custom-image-right': section.__typename === 'CustomPageSectionsImageText' && section.imageSide === 'right',
+        }]}>
+          {section.__typename === 'CustomPageSectionsImageText' && section.image && (
+            <img class="custom-section-image" src={section.image} alt={section.imageAlt || ''} loading="lazy" data-tina-field={tinaField(section, 'image')} />
+          )}
+          <div class="custom-section-copy">
+            <h2 data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+            {'body' in section && <div class="custom-prose" data-tina-field={tinaField(section, 'body')}><TinaMarkdown content={section.body} /></div>}
+            {section.__typename === 'CustomPageSectionsFaq' && (
+              <div class="custom-faq" data-tina-field={tinaField(section, 'questions')}>
+                {section.questions?.map((item) => item && (
+                  <details>
+                    <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
+                    <div class="custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown content={item.answer} /></div>
+                  </details>
+                ))}
+              </div>
+            )}
+            {section.__typename === 'CustomPageSectionsCallToAction' && safeLink(section.url) && (
+              <a class="button" href={safeLink(section.url)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</main>
+<SiteFooter />

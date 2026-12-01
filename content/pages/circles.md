@@ -1,8 +1,8 @@
 ---
 _template: circles
 title: Circles & I-Groups | ManKind Project Hawaiʻi
-heading: Find a circle near you
-description: Hawaii hosts MKP I-Groups across the islands
+heading: Hawaii Men's Circles
+description: Men’s Circles are designed to provide you with regular support, accountability, and emotional growth to successfully navigate the challenges of your daily life.
 heroImage: /uploads/heros/circles.avif
 howItWorks:
   - title: We meet weekly for a few hours

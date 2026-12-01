@@ -3,6 +3,7 @@ import { tinaField } from "@tinacms/astro";
 import type { CirclesPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
+import Hero from "./Hero.astro";
 import CommunityMap from "./CommunityMap.astro";
 import "../styles/circles.css";
 interface Props {
@@ -54,29 +55,26 @@ const circleAgreements = [
 
 <SiteHeader active="circles" />
 <main id="main-content" class="circles-page">
-  <section class="circles-hero" aria-labelledby="circles-title">
-    <div class="circles-hero-copy">
-      <h1 id="circles-title" data-tina-field={tinaField(data, "heading")}>
-        {data.heading}
-      </h1>
-      <div class="yellow-rule" aria-hidden="true"></div>
-      <p data-tina-field={tinaField(data, "description")}>
-        {data.description}
-      </p>
-      <a class="button" href="#island-coordinators">
-        Connect on your island <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <img
-      class="circles-hero-photo"
-      src={data.heroImage}
-      alt="An overhead view of a group lying in concentric circles on sunlit grass"
-      width="1856"
-      height="883"
-      fetchpriority="high"
-      data-tina-field={tinaField(data, "heroImage")}
-    />
-  </section>
+  <Hero
+    variant="circles"
+    titleId="circles-title"
+    heading={data.heading}
+    headingField={tinaField(data, "heading")}
+    image={{
+      src: data.heroImage,
+      alt: "An overhead view of a group lying in concentric circles on sunlit grass",
+      width: 1856,
+      height: 883,
+      field: tinaField(data, "heroImage"),
+    }}
+  >
+    <p slot="description" data-tina-field={tinaField(data, "description")}>
+      {data.description}
+    </p>
+    <a class="button" href="#island-coordinators">
+      Connect on your island <span aria-hidden="true">↓</span>
+    </a>
+  </Hero>
   <section class="circles-intro" aria-labelledby="tradition-title">
     <div class="circles-container circles-section circles-intro-layout">
       <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
