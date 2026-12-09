@@ -1,10 +1,12 @@
 ---
-import { tinaField } from '@tinacms/astro';
-import type { FaqPage } from '../lib/tina/data';
-import SiteHeader from './SiteHeader.astro';
-import SiteFooter from './SiteFooter.astro';
+import { tinaField } from "@tinacms/astro";
+import type { FaqPage } from "../lib/tina/data";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
 
-interface Props { data: FaqPage; }
+interface Props {
+  data: FaqPage;
+}
 const { data } = Astro.props;
 const featuredQuestions = [0, 3, 11].flatMap((index) => {
   const question = data.questions?.[index];
@@ -13,132 +15,312 @@ const featuredQuestions = [0, 3, 11].flatMap((index) => {
 
 // Keep CMS answers plain text, with paragraphs and consecutive bullet lines.
 function answerBlocks(answer: string) {
-  const blocks: { type: 'paragraph' | 'list'; lines: string[] }[] = [];
-  for (const line of answer.split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
-    if (line.startsWith('- ')) {
+  const blocks: { type: "paragraph" | "list"; lines: string[] }[] = [];
+  for (const line of answer
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)) {
+    if (line.startsWith("- ")) {
       const previous = blocks.at(-1);
-      if (previous?.type === 'list') previous.lines.push(line.slice(2));
-      else blocks.push({ type: 'list', lines: [line.slice(2)] });
-    } else blocks.push({ type: 'paragraph', lines: [line] });
+      if (previous?.type === "list") previous.lines.push(line.slice(2));
+      else blocks.push({ type: "list", lines: [line.slice(2)] });
+    } else blocks.push({ type: "paragraph", lines: [line] });
   }
   return blocks;
 }
 ---
+
 <SiteHeader active="faq" />
 <main id="main-content">
   <section class="faq-hero" aria-labelledby="faq-title">
     <div class="faq-hero-inner">
       <div class="faq-hero-title">
-        <h1 id="faq-title" data-tina-field={tinaField(data, "heading")}>{data.heading}</h1>
-        <svg class="faq-hero-stroke" viewBox="0 0 400 30" aria-hidden="true"><path d="M4 19 63 10 156 7 252 9 391 3 396 13 294 19 187 18 90 24 8 27Z" fill="currentColor" /></svg>
+        <h1 id="faq-title" data-tina-field={tinaField(data, "heading")}>
+          {data.heading}
+        </h1>
+        <svg class="faq-hero-stroke" viewBox="0 0 400 30" aria-hidden="true">
+          <path
+            d="M4 19 63 10 156 7 252 9 391 3 396 13 294 19 187 18 90 24 8 27Z"
+            fill="currentColor"
+          />
+        </svg>
       </div>
       <div class="faq-hero-copy">
         <h2>No such thing as a bad question. We've got answers.</h2>
-        <p class="faq-description" data-tina-field={tinaField(data, "description")}>
+        <p
+          class="faq-description"
+          data-tina-field={tinaField(data, "description")}
+        >
           {data.description}
         </p>
-        <a class="faq-browse" href="#faq-questions">Explore the answers <span aria-hidden="true">↓</span></a>
+        <a class="text-link faq-browse" href="#faq-questions">
+          Explore the answers <span aria-hidden="true">↓</span>
+        </a>
       </div>
       <nav class="faq-featured" aria-label="Common questions">
         {featuredQuestions.map(({ index, question }, position) => (
           <a class="faq-featured-link" href={`#faq-question-${index}`}>
-            <span class="faq-featured-number" aria-hidden="true">0{position + 1}</span>
+            <span class="faq-featured-number" aria-hidden="true">
+              0{position + 1}
+            </span>
             <span>{question}</span>
-            <span class="faq-featured-arrow" aria-hidden="true">↗</span>
+            <span class="faq-featured-arrow" aria-hidden="true">
+              ↗
+            </span>
           </a>
         ))}
       </nav>
     </div>
   </section>
-  <section id="faq-questions" class="faq-container faq-questions" aria-label="Frequently asked questions" data-tina-field={tinaField(data, 'questions')}>
-    {data.questions?.map((item, index) => item && (
-      <details class="faq-item" id={`faq-question-${index}`}>
-        <summary><h2 data-tina-field={tinaField(item, 'question')}>{item.question}</h2><span class="faq-toggle" aria-hidden="true"></span></summary>
-        <div class="faq-answer" data-tina-field={tinaField(item, 'answer')}>
-          {answerBlocks(item.answer).map(block => block.type === 'list'
-            ? <ul>{block.lines.map(line => <li>{line}</li>)}</ul>
-            : <p>{block.lines[0]}</p>)}
-        </div>
-      </details>
-    ))}
+  <section
+    id="faq-questions"
+    class="container container--reading faq-questions"
+    aria-label="Frequently asked questions"
+    data-tina-field={tinaField(data, "questions")}
+  >
+    {data.questions?.map(
+      (item, index) =>
+        item && (
+          <details class="faq-item disclosure" id={`faq-question-${index}`}>
+            <summary>
+              <h2 data-tina-field={tinaField(item, "question")}>
+                {item.question}
+              </h2>
+            </summary>
+            <div
+              class="disclosure-body faq-answer"
+              data-tina-field={tinaField(item, "answer")}
+            >
+              {answerBlocks(item.answer).map((block) =>
+                block.type === "list" ? (
+                  <ul>
+                    {block.lines.map((line) => (
+                      <li>{line}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{block.lines[0]}</p>
+                ),
+              )}
+            </div>
+          </details>
+        ),
+    )}
   </section>
   <section class="faq-contact" aria-labelledby="faq-contact-title">
-    <div class="faq-container">
+    <div class="container container--reading">
       <h2 id="faq-contact-title">Still have a question?</h2>
-      <p>Connect with our Hawaiʻi community. We’re here to listen and help you explore.</p>
-      <a class="button" href="/contact/">Let’s talk <span aria-hidden="true">→</span></a>
+      <p>
+        Connect with our Hawaii community. We’re here to listen and help you
+        explore.
+      </p>
+      <a class="button" href="/contact/">
+        Let’s talk <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </main>
 <SiteFooter />
 
 <style>
-  .faq-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
-  .faq-hero { background: var(--cream); color: var(--navy); }
-  .faq-hero-inner { width: min(1200px, calc(100% - 80px)); margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px 80px; padding-block: 88px 48px; }
-  .faq-hero-title { min-width: 0; }
-  .faq-hero h1 { font-size: clamp(6rem, 16vw, 14rem); line-height: 0.85; font-weight: 850; letter-spacing: -0.08em; }
-  .faq-hero-stroke { display: block; width: 86%; height: auto; margin-top: 24px; color: var(--yellow); transform: rotate(-2deg); }
-  .faq-hero h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.06; font-weight: 750; letter-spacing: -0.045em; }
-  .faq-description { margin-top: 24px; max-width: 540px; font-size: 1.125rem; line-height: 1.7; color: var(--text); }
-  .faq-browse { display: inline-flex; gap: 24px; align-items: center; min-height: 48px; margin-top: 24px; font-weight: 750; text-underline-offset: 6px; }
-  .faq-browse:hover { color: var(--teal-bright); }
-  .faq-featured { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--sage-muted); }
-  .faq-featured-link { display: grid; grid-template-columns: 24px 1fr 20px; align-items: start; gap: 16px; padding: 28px 24px; font-size: 1.0625rem; font-weight: 650; line-height: 1.45; text-decoration: none; }
-  .faq-featured-link:first-child { padding-left: 0; }
-  .faq-featured-link:last-child { padding-right: 0; }
-  .faq-featured-link + .faq-featured-link { border-left: 1px solid var(--sage-muted); }
-  .faq-featured-number { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); padding-top: 4px; }
-  .faq-featured-arrow { font-size: 1.5rem; line-height: 1; }
-  .faq-featured-link:hover { background: var(--yellow); }
-  .faq-item { scroll-margin-top: 110px; }
-  .faq-questions { padding-block: 56px 72px; scroll-margin-top: 130px; }
-  .faq-item { border-bottom: 1px solid var(--border); }
-  .faq-item:first-child { border-top: 1px solid var(--border); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 4px; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--navy); background: var(--cream); }
-  h2 { font-size: 1.3125rem; line-height: 1.45; font-weight: 700; }
-  .faq-toggle { position: relative; flex: 0 0 24px; height: 24px; color: var(--navy); }
-  .faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; background: currentColor; top: 11px; left: 4px; width: 16px; height: 2px; }
-  .faq-toggle::after { transform: rotate(90deg); }
-  details[open] .faq-toggle::after { display: none; }
-  .faq-answer { padding: 0 48px 30px 4px; font-size: 1.0625rem; line-height: 1.8; color: var(--text); overflow-wrap: anywhere; }
-  .faq-answer p + p, .faq-answer ul + p { margin-top: 16px; }
-  .faq-answer ul { padding-left: 24px; margin-block: 16px; }
-  .faq-answer li + li { margin-top: 6px; }
-  .faq-contact { background: var(--surface); padding-block: 56px; }
-  .faq-contact h2 { font-size: clamp(1.75rem, 4vw, 2.375rem); letter-spacing: -1px; }
-  .faq-contact p { margin-top: 16px; max-width: 560px; font-size: 1.125rem; line-height: 1.7; color: var(--text); }
-  .faq-contact .button { margin-top: 24px; font-size: 1.25rem; }
+  .faq-hero {
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .faq-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-16) var(--space-20);
+    padding-block: 88px var(--space-12);
+    max-width: var(--layout-wide);
+    margin: 0 auto;
+  }
+  .faq-hero-title {
+    min-width: 0;
+  }
+  .faq-hero h1 {
+    font-size: var(--text-display-faq);
+    line-height: 0.85;
+    font-weight: 700;
+    letter-spacing: -0.08em;
+  }
+  .faq-hero-stroke {
+    display: block;
+    width: 86%;
+    height: auto;
+    margin-top: var(--space-6);
+    color: var(--yellow);
+    transform: rotate(-2deg);
+  }
+  .faq-hero h2 {
+    font-size: var(--text-hero);
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  .faq-description {
+    margin-top: var(--space-6);
+    max-width: 540px;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .faq-browse {
+    margin-top: var(--space-6);
+  }
+  .faq-browse:hover {
+    color: var(--teal-bright);
+  }
+  .faq-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--sage-muted);
+  }
+  .faq-featured-link {
+    display: grid;
+    grid-template-columns: 24px 1fr 20px;
+    align-items: start;
+    gap: var(--space-4);
+    padding: 28px var(--space-6);
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .faq-featured-link:first-child {
+    padding-left: 0;
+  }
+  .faq-featured-link:last-child {
+    padding-right: 0;
+  }
+  .faq-featured-link + .faq-featured-link {
+    border-left: 1px solid var(--sage-muted);
+  }
+  .faq-featured-number {
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-top: var(--space-1);
+  }
+  .faq-featured-arrow {
+    font-size: var(--text-title);
+    line-height: 1;
+  }
+  .faq-featured-link:hover {
+    background: var(--yellow);
+  }
+  .faq-item {
+    scroll-margin-top: 110px;
+  }
+  .faq-questions {
+    padding-block: 56px 72px;
+    scroll-margin-top: 130px;
+  }
+
+  h2 {
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    font-weight: 700;
+  }
+
+  .disclosure > summary h2 {
+    font-size: inherit;
+  }
+  .faq-answer p + p,
+  .faq-answer ul + p {
+    margin-top: var(--space-4);
+  }
+  .faq-answer ul {
+    padding-left: var(--space-6);
+    margin-block: var(--space-4);
+  }
+  .faq-answer li + li {
+    margin-top: 6px;
+  }
+  .faq-contact {
+    background: var(--surface);
+    padding-block: 56px;
+  }
+  .faq-contact h2 {
+    font-size: var(--text-section);
+    letter-spacing: -1px;
+  }
+  .faq-contact p {
+    margin-top: var(--space-4);
+    max-width: 560px;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .faq-contact .button {
+    margin-top: var(--space-6);
+  }
   @media (max-width: 800px) {
-    .faq-hero-inner { width: calc(100% - 48px); gap: 40px 32px; padding-block: 56px 24px; }
-    .faq-hero h1 { font-size: clamp(5rem, 17vw, 9rem); }
-    .faq-hero h2 { font-size: 2rem; }
-    .faq-featured { grid-template-columns: 1fr; }
-    .faq-featured-link, .faq-featured-link:first-child, .faq-featured-link:last-child { padding: 20px 4px; }
-    .faq-featured-link + .faq-featured-link { border-left: 0; border-top: 1px solid var(--border); }
+    .faq-hero-inner {
+      gap: var(--space-10) var(--space-8);
+      padding-block: 56px var(--space-6);
+    }
+    .faq-hero h1 {
+      font-size: var(--text-display-faq);
+    }
+    .faq-hero h2 {
+      font-size: var(--text-hero);
+    }
+    .faq-featured {
+      grid-template-columns: 1fr;
+    }
+    .faq-featured-link,
+    .faq-featured-link:first-child,
+    .faq-featured-link:last-child {
+      padding: var(--space-5) var(--space-1);
+    }
+    .faq-featured-link + .faq-featured-link {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
   }
   @media (max-width: 560px) {
-    .faq-hero-inner { grid-template-columns: 1fr; gap: 32px; }
-    .faq-hero h1 { font-size: clamp(6rem, 32vw, 10rem); }
-    .faq-hero-stroke { width: 65%; margin-top: 16px; }
-    .faq-hero h2 { font-size: 2.25rem; }
-    .faq-description { font-size: 1.0625rem; }
-    .faq-questions { padding-block: 32px 48px; }
-    summary { padding-block: 22px; gap: 16px; }
-    h2 { font-size: 1.125rem; }
-    .faq-answer { padding-right: 4px; font-size: 1rem; }
+    .faq-hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+    .faq-hero h1 {
+      font-size: var(--text-display-faq);
+    }
+    .faq-hero-stroke {
+      width: 65%;
+      margin-top: var(--space-4);
+    }
+    .faq-hero h2 {
+      font-size: var(--text-hero);
+    }
+    .faq-description {
+      font-size: var(--text-body);
+    }
+    .faq-questions {
+      padding-block: var(--space-8) var(--space-12);
+    }
+
+    h2 {
+      font-size: var(--text-body);
+    }
+    .faq-answer {
+      padding-right: var(--space-1);
+    }
   }
 </style>
 
 <script>
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.faq-featured-link')) {
-    link.addEventListener('click', () => {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    ".faq-featured-link",
+  )) {
+    link.addEventListener("click", () => {
       const question = document.getElementById(link.hash.slice(1));
       if (question instanceof HTMLDetailsElement) {
         question.open = true;
-        question.querySelector('summary')?.focus({ preventScroll: true });
+        question.querySelector("summary")?.focus({ preventScroll: true });
       }
     });
   }

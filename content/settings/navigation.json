@@ -1,17 +1,39 @@
 {
   "headerLinks": [
-    { "label": "Home", "url": "/" },
-    { "label": "Circles", "url": "/circles/" },
-    { "label": "The Weekend", "url": "/weekend/" },
-    { "label": "FAQ", "url": "/faq/" },
-    { "label": "Get Involved", "url": "/contact/", "button": true }
+    {
+      "label": "Circles",
+      "url": "/circles/"
+    },
+    {
+      "label": "The Weekend",
+      "url": "/weekend/"
+    },
+    {
+      "label": "FAQ",
+      "url": "/faq/"
+    },
+    {
+      "label": "Get Involved",
+      "url": "/contact/",
+      "button": true
+    }
   ],
   "footerLinks": [
-    { "label": "Home", "url": "/" },
-    { "label": "Circles", "url": "/circles/" },
-    { "label": "Weekend", "url": "/weekend/" },
-    { "label": "FAQ", "url": "/faq/" },
-    { "label": "Contact", "url": "/contact/" },
-    { "label": "Get Involved", "url": "/get-involved/" }
+    {
+      "label": "Circles",
+      "url": "/circles/"
+    },
+    {
+      "label": "Weekend",
+      "url": "/weekend/"
+    },
+    {
+      "label": "FAQ",
+      "url": "/faq/"
+    },
+    {
+      "label": "Contact & Get Involved",
+      "url": "/contact/"
+    }
   ]
 }

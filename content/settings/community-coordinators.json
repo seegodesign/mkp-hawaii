@@ -1,0 +1,32 @@
+{
+  "coordinators": [
+    {
+      "island": "Kauai",
+      "name": "Adam Marchacos",
+      "email": "adammarchacos@gmail.com",
+      "phone": "(808) 977-2334",
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/kauai/"
+    },
+    {
+      "island": "Maui",
+      "name": "Steven Kimmelman",
+      "email": "steven.kimmelman@gmail.com",
+      "phone": "(707) 888-3111",
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/maui/"
+    },
+    {
+      "island": "Oʻahu",
+      "name": "Wayne Bow",
+      "email": "waynebow@mkp.org",
+      "phone": "(808) 282-2230",
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/oahu/"
+    },
+    {
+      "island": "Big Island · Hawaii",
+      "name": "Llosh Winne",
+      "email": "lloshwinnemkp@gmail.com",
+      "phone": "(206) 550-0249",
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/island-of-hawaii/"
+    }
+  ]
+}

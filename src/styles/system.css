@@ -1,0 +1,304 @@
+@font-face {
+  font-family: Lato;
+  src: url("/fonts/lato-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url("/fonts/lato-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  font-family: var(--font-body);
+  color: var(--color-text-heading);
+  background: var(--color-surface-page);
+  font-synthesis: none;
+  line-height: var(--leading-body);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1, h2, h3 { line-height: var(--leading-heading); }
+a { color: inherit; text-underline-offset: 0.25em; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 5px;
+}
+/* A two-color ring stays visible against both light and dark surfaces. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  box-shadow: 0 0 0 2px var(--white);
+}
+.yellow-rule {
+  height: 8px;
+  width: 68px;
+  background: var(--yellow);
+  margin: 20px 0 12px;
+}
+/* One control system; nw-button remains an alias for existing CMS templates. */
+.button, .nw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  max-width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border: 0;
+  border-radius: 0;
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  font-family: var(--font-body);
+  font-size: var(--button-font-size, var(--text-body));
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background var(--motion-fast), transform var(--motion-fast);
+}
+.button:hover, .nw-button:hover { background: var(--yellow-light); transform: translateY(-2px); }
+.button svg, .nw-button svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.button-navy { background: var(--color-action-secondary); color: var(--white); }
+.button-navy:hover { background: var(--teal-bright); }
+.button:disabled, .nw-button:disabled, .button[aria-disabled="true"], .nw-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+/* Shared disclosure anatomy, with native keyboard and open/closed behavior. */
+.disclosure { border-bottom: 1px solid var(--border); }
+.disclosure:first-child { border-top: 1px solid var(--border); }
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 3rem;
+  padding-block: var(--space-6);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::after {
+  content: '+';
+  flex: 0 0 1.5rem;
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+.disclosure[open] > summary::after { content: '−'; }
+.disclosure > summary:hover { color: var(--teal-bright); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .nw-button { transition: none; }
+  .button:hover, .nw-button:hover { transform: none; }
+}
+
+.text-link, .nw-text-link {
+  display: block;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  font-size: var(--link-font-size, var(--text-small));
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.text-link:hover, .nw-text-link:hover { text-decoration-thickness: 2px; }
+.text-link svg, .nw-text-link svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+
+/* Layout roles are shared by every page and the site footer. */
+.container {
+  width: min(var(--container-width, var(--layout-wide)), calc(100% - var(--layout-gutter) * 2));
+  margin-inline: auto;
+}
+.container--reading { --container-width: var(--layout-reading); }
+.home-section { padding-block: var(--section-space); }
+
+/* Cards share geometry; modifiers express their content and surface roles. */
+.card {
+  min-width: 0;
+  padding: var(--card-padding, var(--space-8));
+  border-radius: 0;
+  background: var(--card-surface, var(--color-surface-page));
+  color: var(--card-text, var(--color-text-heading));
+}
+.card--rule {
+  --card-padding: var(--space-6) 0 0;
+  --card-surface: transparent;
+  border-top: 1px solid var(--border);
+}
+.card--accent { border-top: 4px solid var(--navy); }
+.card--inverse {
+  --card-surface: var(--color-surface-inverse);
+  --card-text: var(--color-text-inverse);
+}
+.card--paper { --card-surface: transparent; }
+.card--photo { --card-padding: var(--space-3) var(--space-3) var(--space-2); }
+.card--media { --card-padding: 0; overflow: hidden; }
+.disclosure-body {
+  padding-bottom: var(--space-6);
+  color: var(--color-text-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+.card--action {
+  --card-padding: var(--space-6);
+  --card-surface: var(--cream-5);
+  --card-text: var(--color-text-inverse);
+  display: block;
+  border: 1px solid var(--white-38);
+  text-decoration: none;
+  transition: background var(--motion-fast);
+}
+.card--action:hover { background: var(--shadow-navy-44); }
+@media (prefers-reduced-motion: reduce) {
+  .card--action { transition: none; }
+}
+
+/* Shared icon-and-text lists, used on Home and Circles. */
+.icon-text-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--layout-wide);
+  margin: 0 auto;
+  padding: var(--space-8) var(--layout-gutter);
+  list-style: none;
+}
+.icon-text-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 1.5rem;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  text-align: center;
+}
+.icon-text-list li h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.3;
+}
+.icon-text-list p {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.icon-text-list li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 3px;
+  width: 1px;
+  background: var(--sage);
+}
+.icon-text-list svg {
+  width: 90px;
+  height: 52px;
+  color: var(--navy);
+}
+@media (max-width: 1100px) {
+  .icon-text-list li {
+    font-size: var(--text-body);
+  }
+}
+@media (max-width: 900px) {
+  .icon-text-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 0;
+    padding: var(--space-6) var(--layout-gutter);
+  }
+  .icon-text-list li:nth-child(3)::before {
+    display: none;
+  }
+  .icon-text-list li {
+    font-size: var(--text-small);
+  }
+  .icon-text-list svg {
+    width: 73px;
+    height: 48px;
+  }
+}
+@media (max-width: 700px) {
+  .icon-text-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: var(--space-3) var(--space-6);
+  }
+  .icon-text-list li {
+    padding: var(--space-6) var(--space-1);
+    font-size: var(--text-lead);
+    gap: var(--space-3);
+  }
+  .icon-text-list li + li::before {
+    display: none;
+  }
+  .icon-text-list li:nth-child(3)::before {
+    display: none;
+  }
+  .icon-text-list li + li {
+    border-top: 1px solid var(--border-warm);
+  }
+}
+
+/* Shared introduction below the Home and Weekend heroes. */
+.intro-columns {
+  position: relative;
+  background: var(--color-surface-page);
+}
+.intro-columns::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 calc(100% - 1px);
+  height: var(--seam-depth);
+  background: var(--white);
+  mask: url("/textures/paper-tear-horizontal.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.intro-columns-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+  padding-block: var(--section-space);
+}
+.intro-columns article h2 {
+  color: var(--navy);
+  font-size: var(--text-section);
+  margin-bottom: var(--space-5);
+}
+.intro-columns article p {
+  color: var(--forest-light);
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+.intro-columns article p + p {
+  margin-top: var(--space-4);
+}
+.intro-columns article p strong {
+  color: var(--color-text-emphasis);
+  font-size: inherit;
+}
+@media (max-width: 700px) {
+  .intro-columns-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: var(--section-space);
+  }
+}

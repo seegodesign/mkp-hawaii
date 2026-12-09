@@ -1,6 +1,6 @@
 # MKP Hawaii
 
-Astro with TinaCMS. The six core pages live in `content/pages/*.md` under the protected **Pages** collection, with their own templates and editing fields in `tina/config.ts`. Clients can create additional pages in **Custom Pages** using reusable sections, and manage header and footer links through **Navigation**. Each page supports visual editing.
+Astro with TinaCMS. The five core pages live in `content/pages/*.md` under the protected **Pages** collection, with their own templates and editing fields in `tina/config.ts`. Clients can create additional pages in **Custom Pages** using reusable sections, and manage header and footer links through **Navigation**. Each page supports visual editing.
 
 ## Local editing
 
@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, weekend copy and image, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
+Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, Men’s Circles and weekend copy and images, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
 
-The homepage uses clearly marked placeholder event details and sample testimonials until confirmed content is available. Circles opens `/circles/`, Weekend and the homepage training button open `/weekend/`, and Get Involved links to the existing Hawaii contact page. Both pages use unconfirmed event placeholders.
+The homepage uses clearly marked placeholder event details and sample testimonials until confirmed content is available. Circles opens `/circles/`, Weekend and the homepage training button open `/weekend/`, and Get Involved opens the combined Contact & Get Involved page at `/contact/`. Both pages use unconfirmed event placeholders.
 
 The hero photograph is the provided project asset. The logo comes from [ManKind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
 
@@ -43,7 +43,7 @@ npm run test:pages
 npm run build
 ```
 
-The six core pages and all CMS-created custom pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the Cloudflare adapter and deploys to **Cloudflare Workers**. Static pages are prerendered in Node during the build; the preview endpoint runs in Workers. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
+The five core pages and all CMS-created custom pages are prerendered. Tina's live preview uses a server endpoint, so the project includes the Cloudflare adapter and deploys to **Cloudflare Workers**. Static pages are prerendered in Node during the build; the preview endpoint runs in Workers. Local builds generate a client that talks to localhost and are for validation only; deploy the production build.
 
 ## Cloudflare deployment
 
@@ -62,7 +62,7 @@ Add `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` (as a secret), and `TINA_BRANCH` to th
 
 `wrangler.jsonc` defines the Worker entrypoint, static assets, Node compatibility, and logging. There is no Pages output-directory setting or Node server start command. To deploy manually after configuring TinaCloud, run `npm run build` followed by `npm run deploy`.
 
-After deployment, allow the Worker's URL in TinaCloud and test all six public pages, `/admin/index.html`, and visual editing. Add the production domain to the Worker after verification, and allow that origin in TinaCloud too. Saved content must trigger Workers Builds through the connected Git repository.
+After deployment, allow the Worker's URL in TinaCloud and test all five public pages, `/admin/index.html`, and visual editing. Add the production domain to the Worker after verification, and allow that origin in TinaCloud too. Saved content must trigger Workers Builds through the connected Git repository.
 
 See the [Astro Cloudflare adapter guide](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) and [Cloudflare deployment guide](https://docs.astro.build/en/guides/deploy/cloudflare/).
 
@@ -79,13 +79,15 @@ See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more 
 
 ## Weekend page
 
-Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, recognition statements, benefits, participant stories, practical information, FAQs, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
+Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, two-column introduction (about the weekend and weekends in Hawaii/around the world), What to expect highlights (duration, leadership and staff, investment), participant stories, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
+
+The event strip after **What to expect** uses the existing weekend dates, location, cost, registration status, and booking URL. Its enrollment team uses **Weekend contacts**, displaying first names with clickable email and phone links.
 
 Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details.
 
-Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape. FAQs use native HTML disclosure controls; page JavaScript handles sharing, alongside the existing Tina editor integration.
+Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape.
 
-The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaiʻi NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Pages → Weekend → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
+The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaii NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Pages → Weekend → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
 
 ## Home page community content
 
@@ -101,11 +103,15 @@ The page is seeded with the supplied MKP Hawaii overview and all 19 answers from
 
 ## Circles page
 
-Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Pages → Circles** to edit the introduction, how I-Groups work, meeting rounds, island coordinators, and boundaries. Content lives in `content/pages/circles.md`; live editing uses the Circles Tina island.
+Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Pages → Circles** to edit the hero, how circles work (including icons and Open Circle / I-Group descriptions), and Open Circle listings. Content lives in `content/pages/circles.md`; live editing uses the Circles Tina island.
 
-Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaiʻi island directories on November 22, 2026. Each card links to its source listing. Reconfirm these details with the community as roles change; update the coordinator fields in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaiʻi contact form and published area email.
+Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaii island directories on November 22, 2026. Public source listings remain in the shared CMS records; Circles hides these links. Reconfirm these details with the community as roles change; update **Community Coordinators** in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaii contact form and published area email.
 
-The page explains typical meeting frequency and duration, NWTA/PIT prerequisites and visitor options, structured rounds, confidentiality, non-violence, substance-free meetings, and the limits of peer support. Source links include MKP USA’s I-Group overview and lists, the I-Group manual, and MKP Western Australia’s limitations statement.
+The **Open Circles section** fields control the introduction, Hawaii and national group listings (host, day, schedule, format, registration notes, and registration URL), and national directory description/link. The initial Hawaii online listing and registration URL were supplied by the site owner; the every-four-weeks Sunday schedule, 6:30–8:30 am HT, also appears in [MKP USA’s directory](https://mkpusa.org/mens-group/). The national online group meets Tuesdays, 7:30–9 pm Eastern Time, with advance registration recommended; its direct registration URL was also supplied by the site owner. Keep schedules current and include the time zone. Open Circle listings are separate from the island directory’s unconfirmed circle counts.
+
+The island directory replaces the interactive map. Each entry in the shared **Community Coordinators** collection has optional **Active circle count** and **General circle locations** fields. Leave both blank until confirmed: an absent count stays hidden, and absent locations show “Contact the island coordinator for current circle locations.” Enter locations as place names; the page supplies “Active circles in …”. Count circles separately from locations, and use zero only when confirmed. These fields and coordinator details support Tina click-to-edit and live previews.
+
+The page explains typical meeting frequency and duration and the difference between Open Circles and I-Groups. Open Circles welcome men without prior training; I-Group membership and visitor agreements vary. This distinction follows [MKP USA’s men’s group overview](https://mkpusa.org/mens-group/) and the [MKP men’s group / I-Group toolkit](https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf).
 
 ## Creating pages in the CMS
 
@@ -115,6 +121,26 @@ Add a search/sharing description, main heading, introduction, and an optional he
 
 Open **Navigation** in the CMS to add, remove, or reorder header and footer links. Use a path such as `/our-mission/` for a new page. Header links are shared by desktop and mobile navigation; enable **Display as a button** for a highlighted link. Navigation changes also publish through the normal build. Creating a page does not automatically add it to navigation. When deleting a custom page, remove any navigation links to it as well.
 
-The six existing pages remain in **Pages**, with creation and deletion disabled. Custom pages are stored in `content/custom-pages/*.md`; navigation is stored in `content/settings/navigation.json`. `src/pages/[...slug].astro` builds all custom page routes, including collections larger than one API response. The CMS validates filenames before saving, and the build independently rejects reserved or malformed URLs, including nested paths. Keep published filenames stable; a URL rename requires updating inbound links and adding a redirect in code.
+The five existing pages remain in **Pages**, with creation and deletion disabled. Custom pages are stored in `content/custom-pages/*.md`; navigation is stored in `content/settings/navigation.json`. `src/pages/[...slug].astro` builds all custom page routes, including collections larger than one API response. The CMS validates filenames before saving, and the build independently rejects reserved or malformed URLs, including nested paths. Keep published filenames stable; a URL rename requires updating inbound links and adding a redirect in code.
 
 Custom pages use the existing Tina island preview endpoint. Navigation can be edited in its global form or selected through its links in a page preview. Deploy using the existing production build workflow (`npm run build`); local builds point at the local Tina server and must not be deployed. No new hosting services or credentials are needed.
+
+## Shared design rules
+
+`src/styles/globals.css` defines the palette, semantic color roles, type scale, spacing scale, and layout tokens. `src/styles/system.css` defines Lato fonts, base styles, keyboard focus, buttons, text links, and FAQ disclosures. The shared header imports both; homepage CSS contains only homepage presentation. Use Lato's supplied 400 and 700 weights.
+
+Use `--text-body` for regular copy, `--text-lead` for introductions, `--text-caption` for secondary labels (14px minimum), `--text-section` for section headings, and `--text-hero` for page titles. The FAQ title is an intentional display exception. Use `--space-*` for repeated spacing and `--section-space` for section padding. Wide sections use `--layout-wide`; long answers use `--layout-reading`. Both use `--layout-gutter`, which switches from 40px to 24px at 700px. Content layouts generally stack at 700px; keep specialized hero and navigation breakpoints where their content requires them.
+
+Use `.button` for primary actions, `.button.button-navy` for secondary actions, and `.text-link` for underlined actions. `.nw-button` and `.nw-text-link` are compatibility aliases using the same shared definitions. Change a button label size through `--button-font-size` rather than redefining its padding or interaction states. Set native `disabled` on disabled buttons; an anchor with `aria-disabled` also needs its navigation prevented by the caller. Use `<details class="disclosure"><summary>Question</summary>…</details>` for FAQs; the shared CSS supplies the open/closed indicator. Keep Tina field annotations on the editable question and answer.
+
+Use semantic text colors, especially `--color-text-emphasis` for gold-colored copy; decorative `--gold` is too light for body text on white. Keep square corners and avoid eyebrow headings. `Icon` and `WeekendIcon` use the installed Lucide library with a 24px grid and 2px stroke. Photographs, paper seams, and special display compositions remain page-specific.
+
+After UI changes, use `npm run check`, relevant existing tests, and the running dev server to review desktop/mobile layouts and keyboard states. Do not rebuild or stop/restart development after routine edits. Follow the build policy in `AGENTS.md`; defer builds that would interrupt the running dev stack until explicitly requested. Local builds are for validation and must not be deployed.
+
+## Contact & Get Involved
+
+`/contact/` combines the team email and ways to join a circle, explore the weekend, or volunteer. Edit **Pages → Contact & Get Involved** for the introduction, contact copy, email address, and community paths. The former `/get-involved/` URL permanently redirects to `/contact/`; keep its slug reserved. Navigation has one entry for the combined page. The removed “A little curious?” strip remains absent.
+
+## Shared community coordinators
+
+Edit **Community Coordinators** in TinaCMS to manage the island contacts used on both Circles and Contact. The single protected settings document is `content/settings/community-coordinators.json`; coordinator records no longer live in `content/pages/circles.md`. Names, islands, email addresses, phone numbers, public source links, and optional circle counts/locations are shared. `CommunityCoordinators.astro` renders the directory on both pages and registers its shared query with Tina for click-to-edit and live previews. Future pages can reuse the component or `getCommunityCoordinators()` from `src/lib/tina/community-coordinators.ts`. Production saves publish through the existing Git-triggered build.

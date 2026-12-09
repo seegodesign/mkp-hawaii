@@ -1,10 +1,10 @@
 ---
 import '../styles/globals.css';
-import '../styles/home.css';
+import '../styles/system.css';
 import { getNavigation } from '../lib/tina/custom-pages';
 import { safeLink } from '../lib/page-paths';
 import { tinaField } from '@tinacms/astro';
-interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'get-involved' | 'contact'; activePath?: string; }
+interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'contact'; activePath?: string; }
 const { active = 'home', activePath } = Astro.props;
 const currentPath = activePath || (active === 'home' ? '/' : `/${active}/`);
 const navigation = await getNavigation();
@@ -14,9 +14,9 @@ const isActive = (url: string) => url.replace(/\/$/, '') === currentPath.replace
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" id="home">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="ManKind Project Hawaiʻi home">
+    <a class="brand" href="/" aria-label="ManKind Project Hawaii home">
       <img src="/uploads/mkp-logo.webp" alt="The ManKind Project USA" width="1200" height="267" />
-      <span class="brand-location"><img src="/uploads/hawaii-vector.svg" alt="Hawaiʻi" width="111" height="66.2" /></span>
+      <span class="brand-location"><img src="/uploads/hawaii-vector.svg" alt="Hawaii" width="111" height="66.2" /></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation" data-tina-field={tinaField(navigation, 'headerLinks')}>
       {headerLinks.map((link) => link && (
@@ -57,56 +57,53 @@ const isActive = (url: string) => url.replace(/\/$/, '') === currentPath.replace
 </script>
 
 <style>
-.skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px 20px; background: var(--yellow); transform: translateY(-180%); }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; padding: var(--space-3) var(--space-5); background: var(--yellow); transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: sticky; top: 0; z-index: 15; background: var(--white); color: var(--ink-deep); }
-.header-inner { max-width: 1440px; height: 110px; padding: 10px 32px 10px 50px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.header-inner { max-width: var(--layout-chrome); height: 110px; padding: 10px var(--space-8) 10px 50px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
 .brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand img { width: 300px; height: auto; }
-.brand-location { border-left: 1px solid var(--sage); margin-left: 27px; padding: 4px 0 4px 24px; font-size: 1.625rem; font-weight: 700; }
+.brand-location { border-left: 1px solid var(--sage); margin-left: 27px; padding: var(--space-1) 0 var(--space-1) var(--space-6); font-size: var(--text-title); font-weight: 700; }
 .brand .brand-location img { display: block; width: 3.5em; height: auto; }
-.desktop-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 22px; font-size: 1.125rem; font-weight: 700; }
+.desktop-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 22px; font-size: var(--text-body); font-weight: 700; }
 .desktop-nav > a { text-decoration: none; position: relative; white-space: nowrap; }
-.desktop-nav > a:not(.button) { padding: 14px 0 20px; }
+.desktop-nav > a:not(.button) { padding: 14px 0 var(--space-5); }
 .desktop-nav > a:not(.button)::after { content: ''; position: absolute; height: 5px; bottom: 7px; left: 0; width: 100%; background: var(--yellow); transform: scaleX(0); transition: transform .2s; }
 .desktop-nav > a.active::after, .desktop-nav > a:hover::after { transform: scaleX(1); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 36px; min-height: 56px; border-radius: 0; background: var(--yellow); color: var(--ink-deep); text-decoration: none; font-weight: 800; font-size: 1.625rem; line-height: 1.2; transition: background .2s, transform .2s; }
-.button:hover { background: var(--yellow-light); transform: translateY(-2px); }
-.header-cta { font-size: 1.25rem; min-height: 42px; padding: 1rem 2rem; }
+.header-cta { --button-font-size: var(--text-small); }
 .mobile-menu { display: none; }
-.header-inner { transition: height .28s ease; }
+.header-inner { transition: height .28s ease; max-width: var(--layout-chrome); }
 .brand { transform-origin: left center; transition: transform .28s ease; }
 .site-header.is-compact .header-inner { height: 76px; }
 .site-header.is-compact .brand { transform: scale(.86); }
 @media (max-width: 1100px) {
-  .header-inner { padding: 10px 30px; gap: 20px; }
+  .header-inner { padding: 10px 30px; gap: var(--space-5); max-width: var(--layout-chrome); }
   .brand img { width: 250px; }
-  .brand-location { font-size: 1.4375rem; margin-left: 20px; padding-left: 20px; }
-  .desktop-nav { gap: 18px; font-size: 1rem; }
-  .header-cta { font-size: 1.0625rem; padding: 9px 20px; }
+  .brand-location { font-size: var(--text-title); margin-left: var(--space-5); padding-left: var(--space-5); }
+  .desktop-nav { gap: 18px; font-size: var(--text-small); }
 }
 @media (max-width: 1200px) {
-  .header-inner { height: 100px; padding: 10px 24px; }
+  .header-inner { height: 100px; padding: 10px var(--space-6); max-width: var(--layout-chrome); }
   .brand img { width: 230px; }
-  .brand-location { font-size: 1.375rem; }
+  .brand-location { font-size: var(--text-title); }
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
-  .mobile-menu summary { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px; list-style: none; }
+  .mobile-menu summary { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: var(--space-3); list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
   .mobile-menu summary span { width: 25px; height: 2px; background: currentColor; }
-  .mobile-menu nav { position: absolute; z-index: 5; top: 100%; right: 0; left: 0; background: var(--white); display: flex; flex-direction: column; align-items: stretch; padding: 18px 24px 26px; gap: 8px; box-shadow: 0 10px 20px var(--ink-deep-20); }
-  .mobile-menu nav a { padding: 12px; text-decoration: none; font-size: 1.125rem; font-weight: 700; }
-  .mobile-menu nav .button { margin-top: 8px; align-self: flex-start; padding: 12px 28px; }
+  .mobile-menu nav { position: absolute; z-index: 5; top: 100%; right: 0; left: 0; background: var(--white); display: flex; flex-direction: column; align-items: stretch; padding: 18px var(--space-6) 26px; gap: var(--space-2); box-shadow: 0 10px 20px var(--ink-deep-20); }
+  .mobile-menu nav a:not(.button) { padding: var(--space-3); text-decoration: none; font-size: var(--text-body); font-weight: 700; }
+  .mobile-menu nav .button { margin-top: var(--space-2); align-self: flex-start; }
 }
 @media (max-width: 560px) {
-  .header-inner { height: 96px; padding: 10px 16px; gap: 10px; }
+  .header-inner { height: 96px; padding: 10px var(--space-4); gap: 10px; max-width: var(--layout-chrome); }
   .brand img { width: 192px; }
-  .brand-location { font-size: 1.125rem; margin-left: 13px; padding-left: 13px; }
-  .mobile-menu summary { padding: 10px 4px; }
+  .brand-location { font-size: var(--text-body); margin-left: 13px; padding-left: 13px; }
+  .mobile-menu summary { padding: 10px var(--space-1); }
 }
 @media (max-width: 359px) {
   .brand img { width: 160px; }
-  .brand-location { font-size: 1rem; margin-left: 10px; padding-left: 10px; }
+  .brand-location { font-size: var(--text-small); margin-left: 10px; padding-left: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .button, .desktop-nav > a::after, .header-inner, .brand { transition: none; } .button:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .desktop-nav > a::after, .header-inner, .brand { transition: none; } }
 </style>

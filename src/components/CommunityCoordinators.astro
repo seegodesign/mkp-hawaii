@@ -1,0 +1,118 @@
+---
+import { tinaField } from "@tinacms/astro";
+import { getCommunityCoordinators } from "../lib/tina/community-coordinators";
+import { safeLink } from "../lib/page-paths";
+import Icon from "./Icon.astro";
+import IslandOutline from "./IslandOutline.astro";
+
+interface Props { showSourceLinks?: boolean; }
+const { showSourceLinks = true } = Astro.props;
+const directory = await getCommunityCoordinators();
+---
+<ul class="circles-directory" role="list" data-tina-field={tinaField(directory, "coordinators")}>
+  {directory.coordinators?.map((coordinator) => {
+    if (!coordinator) return null;
+    const count = coordinator.circleCount;
+    const hasCount = typeof count === "number" && Number.isInteger(count) && count >= 0;
+    const locations = coordinator.locations?.trim();
+    const email = safeLink(`mailto:${coordinator.email}?subject=${encodeURIComponent(`Men’s circles on ${coordinator.island}`)}`);
+    const phone = safeLink(`tel:${coordinator.phone.replace(/[^+\d]/g, "")}`);
+    const source = safeLink(coordinator.sourceUrl);
+    return (
+      <li class="circles-directory-row" data-tina-field={tinaField(coordinator)}>
+        <div class="circles-directory-map">
+          <IslandOutline island={coordinator.island} unframed />
+        </div>
+        <div class="circles-directory-island">
+          <h3 data-tina-field={tinaField(coordinator, "island")}>{coordinator.island}</h3>
+          {hasCount && (
+            <p class="circles-count" data-tina-field={tinaField(coordinator, "circleCount")}>
+              {count} active {count === 1 ? "circle" : "circles"}
+            </p>
+          )}
+        </div>
+        <div class="circles-directory-details">
+          <p data-tina-field={tinaField(coordinator, "locations")}>
+            {locations
+              ? `Active circles in ${locations.replace(/[.。]+$/, "")}.`
+              : "Contact the island coordinator for current circle locations."}
+          </p>
+          <p class="circles-coordinator-name">
+            Coordinator: <span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span>
+          </p>
+          <div class="circles-directory-links">
+            <a class="text-link" href={email} data-tina-field={tinaField(coordinator, "email")}>
+              Contact the {coordinator.island} coordinator <Icon name="arrow" />
+            </a>
+            <a href={phone} data-tina-field={tinaField(coordinator, "phone")}>{coordinator.phone}</a>
+            {showSourceLinks && source && <a href={source} data-tina-field={tinaField(coordinator, "sourceUrl")}>Island listing <span aria-hidden="true">↗</span></a>}
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+.circles-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16) var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.circles-directory-row {
+  display: grid;
+  grid-template-columns: var(--space-24) minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.circles-directory-map {
+  display: grid;
+  place-items: center;
+}
+.circles-directory-island h3 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.3;
+  color: var(--color-text-heading);
+}
+.circles-count {
+  margin-top: var(--space-3);
+  color: var(--color-text-emphasis);
+}
+.circles-directory-details {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.circles-coordinator-name {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+.circles-directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-4);
+  overflow-wrap: anywhere;
+}
+.circles-directory p, .circles-directory a {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .circles-directory {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  .circles-directory-row {
+    --island-map-size: var(--space-16);
+    grid-template-columns: var(--island-map-size) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+</style>

@@ -1,5 +1,7 @@
 import { defineConfig } from "tinacms";
 import { customPages, navigation } from "./custom-pages";
+import { communityCoordinators } from "./community-coordinators";
+import { linkError } from "../src/lib/page-paths";
 
 export default defineConfig({
   branch:
@@ -15,6 +17,7 @@ export default defineConfig({
     collections: [
       customPages,
       navigation,
+      communityCoordinators,
       {
         name: "page",
         label: "Pages",
@@ -29,7 +32,6 @@ export default defineConfig({
               weekend: "/weekend/",
               faq: "/faq/",
               contact: "/contact/",
-              "get-involved": "/get-involved/",
             };
             return routes[document._sys.filename];
           },
@@ -117,6 +119,15 @@ export default defineConfig({
                   },
                 ],
               },
+              { type: "string", name: "circlesHeading", label: "Men’s Circles heading" },
+              {
+                type: "string",
+                name: "circlesDescription",
+                label: "Men’s Circles description",
+                ui: { component: "textarea" },
+              },
+              { type: "image", name: "circlesImage", label: "Men’s Circles image" },
+              { type: "string", name: "circlesImageAlt", label: "Men’s Circles image description" },
               {
                 type: "string",
                 name: "weekendHeading",
@@ -256,9 +267,20 @@ export default defineConfig({
               {
                 type: "object",
                 name: "howItWorks",
-                label: "How I-Groups work",
+                label: "How circles work",
                 list: true,
                 fields: [
+                  {
+                    type: "string",
+                    name: "icon",
+                    label: "Icon",
+                    options: [
+                      { value: "calendar", label: "Calendar" },
+                      { value: "practice", label: "Practice / care" },
+                      { value: "open", label: "Open door" },
+                      { value: "group", label: "Group" },
+                    ],
+                  },
                   {
                     type: "string",
                     name: "title",
@@ -276,66 +298,30 @@ export default defineConfig({
               },
               {
                 type: "object",
-                name: "rounds",
-                label: "Meeting rounds",
-                list: true,
+                name: "openCircles",
+                label: "Open Circles section",
                 fields: [
+                  { type: "string", name: "heading", label: "Heading", required: true },
+                  { type: "string", name: "description", label: "Introduction", required: true, ui: { component: "textarea" } },
                   {
-                    type: "string",
-                    name: "title",
-                    label: "Heading",
-                    required: true,
+                    type: "object",
+                    name: "groups",
+                    label: "Hawaii and national open circles",
+                    list: true,
+                    ui: { itemProps: (item) => ({ label: item.name || "Open circle" }) },
+                    fields: [
+                      { type: "string", name: "name", label: "Group name", required: true },
+                      { type: "string", name: "host", label: "Host description", required: true },
+                      { type: "string", name: "day", label: "Day label", required: true },
+                      { type: "string", name: "schedule", label: "Schedule (include time zone)", required: true },
+                      { type: "string", name: "format", label: "Meeting format", required: true },
+                      { type: "string", name: "notes", label: "Registration notes", ui: { component: "textarea" } },
+                      { type: "string", name: "registrationUrl", label: "Registration URL", required: true, ui: { validate: (value) => linkError(value) } },
+                    ],
                   },
-                  {
-                    type: "string",
-                    name: "description",
-                    label: "Description",
-                    required: true,
-                    ui: { component: "textarea" },
-                  },
-                ],
-              },
-              {
-                type: "object",
-                name: "coordinators",
-                label: "Island coordinators",
-                list: true,
-                ui: {
-                  itemProps: (item) => ({
-                    label: item.island || "Island coordinator",
-                  }),
-                },
-                fields: [
-                  {
-                    type: "string",
-                    name: "island",
-                    label: "Island",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "name",
-                    label: "Coordinator name",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "email",
-                    label: "Email address",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "phone",
-                    label: "Phone number",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "sourceUrl",
-                    label: "Public coordinator listing URL",
-                    required: true,
-                  },
+                  { type: "string", name: "nationalHeading", label: "National heading", required: true },
+                  { type: "string", name: "nationalDescription", label: "National description", required: true, ui: { component: "textarea" } },
+                  { type: "string", name: "nationalUrl", label: "National directory URL", required: true, ui: { validate: (value) => linkError(value) } },
                 ],
               },
             ],
@@ -370,16 +356,14 @@ export default defineConfig({
                 required: true,
               },
               {
-                type: "image",
-                name: "connectionImage",
-                label: "Connection photograph",
-                required: true,
+                type: "rich-text",
+                name: "aboutWeekend",
+                label: "About the weekend",
               },
               {
-                type: "image",
-                name: "landscapeImage",
-                label: "Landscape photograph",
-                required: true,
+                type: "rich-text",
+                name: "weekendsInHawaii",
+                label: "Weekends in Hawaii and around the world",
               },
               {
                 type: "string",
@@ -425,39 +409,6 @@ export default defineConfig({
               },
               {
                 type: "string",
-                name: "practicalLogistics",
-                label: "Logistics highlights",
-                list: true,
-              },
-              {
-                type: "string",
-                name: "practicalCosts",
-                label: "Cost highlights",
-                list: true,
-              },
-              {
-                type: "string",
-                name: "recognition",
-                label: "Recognition statements",
-                list: true,
-              },
-              {
-                type: "object",
-                name: "benefits",
-                label: "Possible benefits",
-                list: true,
-                fields: [
-                  { type: "string", name: "title", label: "Heading" },
-                  {
-                    type: "string",
-                    name: "description",
-                    label: "Description",
-                    ui: { component: "textarea" },
-                  },
-                ],
-              },
-              {
-                type: "string",
                 name: "storiesHeading",
                 label: "Stories section heading",
                 required: true,
@@ -496,6 +447,18 @@ export default defineConfig({
                 ],
               },
               {
+                type: "string",
+                name: "practicalLogistics",
+                label: "Logistics highlights",
+                list: true,
+              },
+              {
+                type: "string",
+                name: "practicalCosts",
+                label: "Cost highlights",
+                list: true,
+              },
+              {
                 type: "object",
                 name: "logistics",
                 label: "What to expect",
@@ -510,26 +473,11 @@ export default defineConfig({
                   },
                 ],
               },
-              {
-                type: "object",
-                name: "faqs",
-                label: "Frequently asked questions",
-                list: true,
-                fields: [
-                  { type: "string", name: "question", label: "Question" },
-                  {
-                    type: "string",
-                    name: "answer",
-                    label: "Answer",
-                    ui: { component: "textarea" },
-                  },
-                ],
-              },
             ],
           },
           {
             name: "contact",
-            label: "Contact",
+            label: "Contact & Get Involved",
             fields: [
               {
                 type: "string",
@@ -568,6 +516,48 @@ export default defineConfig({
                 label: "Email section description",
                 required: true,
                 ui: { component: "textarea" },
+              },
+              {
+                type: "string",
+                name: "pathsHeading",
+                label: "Community paths heading",
+                required: true,
+              },
+              {
+                type: "object",
+                name: "paths",
+                label: "Ways to get involved",
+                list: true,
+                ui: {
+                  itemProps: (item) => ({ label: item.title || "New path" }),
+                },
+                fields: [
+                  {
+                    type: "string",
+                    name: "title",
+                    label: "Heading",
+                    required: true,
+                  },
+                  {
+                    type: "string",
+                    name: "description",
+                    label: "Description",
+                    ui: { component: "textarea" },
+                  },
+                  {
+                    type: "string",
+                    name: "label",
+                    label: "Link label",
+                    required: true,
+                  },
+                  {
+                    type: "string",
+                    name: "url",
+                    label: "Link URL",
+                    required: true,
+                    ui: { validate: (value) => linkError(value) },
+                  },
+                ],
               },
             ],
           },
@@ -622,85 +612,6 @@ export default defineConfig({
                   },
                 ],
               },
-            ],
-          },
-          {
-            name: "getInvolved",
-            label: "Get Involved",
-            fields: [
-              {
-                type: "string",
-                name: "title",
-                label: "Page title",
-                isTitle: true,
-                required: true,
-              },
-              {
-                type: "string",
-                name: "heading",
-                label: "Heading",
-                required: true,
-              },
-              {
-                type: "string",
-                name: "description",
-                label: "Introduction / search description",
-                ui: { component: "textarea" },
-              },
-              {
-                type: "string",
-                name: "pathsHeading",
-                label: "Community paths heading",
-                required: true,
-              },
-              {
-                type: "object",
-                name: "paths",
-                label: "Ways to get involved",
-                list: true,
-                ui: {
-                  itemProps: (item) => ({ label: item.title || "New path" }),
-                },
-                fields: [
-                  {
-                    type: "string",
-                    name: "title",
-                    label: "Heading",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "description",
-                    label: "Description",
-                    ui: { component: "textarea" },
-                  },
-                  {
-                    type: "string",
-                    name: "label",
-                    label: "Link label",
-                    required: true,
-                  },
-                  {
-                    type: "string",
-                    name: "url",
-                    label: "Link URL",
-                    required: true,
-                  },
-                ],
-              },
-              {
-                type: "string",
-                name: "contactHeading",
-                label: "Contact heading",
-                required: true,
-              },
-              {
-                type: "string",
-                name: "contactDescription",
-                label: "Contact description",
-                ui: { component: "textarea" },
-              },
-              { type: "string", name: "contactUrl", label: "Contact URL" },
             ],
           },
         ],

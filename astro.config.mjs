@@ -8,6 +8,9 @@ import contentReload from './scripts/content-reload.mjs';
 // https://astro.build/config
 export default defineConfig({
   session: false,
+  redirects: {
+    "/get-involved/": { destination: "/contact/", status: 301 },
+  },
   adapter: cloudflare({
     imageService: 'compile',
     prerenderEnvironment: 'node',

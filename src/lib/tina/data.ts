@@ -6,7 +6,6 @@ type PageOfType<T extends PageQuery['page']['__typename']> = Extract<PageQuery['
 export type HomePage = PageOfType<'PageHome'>;
 export type CirclesPage = PageOfType<'PageCircles'>;
 export type WeekendPage = PageOfType<'PageWeekend'>;
-export type GetInvolvedPage = PageOfType<'PageGetInvolved'>;
 export type FaqPage = PageOfType<'PageFaq'>;
 
 async function getPage<T extends PageQuery['page']['__typename']>(relativePath: string, template: T) {
@@ -22,7 +21,6 @@ export const getWeekend = () => getPage('weekend.md', 'PageWeekend');
 export const getFaq = () => getPage('faq.md', 'PageFaq');
 export const getCircles = () => getPage('circles.md', 'PageCircles');
 
-export const getGetInvolved = () => getPage('get-involved.md', 'PageGetInvolved');
 
 export type ContactPage = PageOfType<'PageContact'>;
 export const getContact = () => getPage('contact.md', 'PageContact');

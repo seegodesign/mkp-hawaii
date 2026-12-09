@@ -1,6 +1,7 @@
 ---
 interface Props {
   island?: string | null;
+  unframed?: boolean;
 }
 
 // Island coastlines extracted from the site's existing /uploads/hawaii-vector.svg.
@@ -30,7 +31,7 @@ const outline = outlines[key.includes("hawaii") || key.includes("big island") ? 
 ---
 
 {outline && (
-  <span class="island-outline" aria-hidden="true">
+  <span class:list={["island-outline", { "island-outline--unframed": Astro.props.unframed }]} aria-hidden="true">
     <svg viewBox={outline.viewBox} fill="none" focusable="false">
       <path d={outline.path} vector-effect="non-scaling-stroke" />
     </svg>
@@ -44,10 +45,25 @@ const outline = outlines[key.includes("hawaii") || key.includes("big island") ? 
     width: 96px;
     height: 96px;
     flex-shrink: 0;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--surface);
     color: var(--teal);
     border: 1px solid var(--border);
+  }
+  .island-outline--unframed {
+    width: var(--island-map-size, var(--space-24));
+    height: var(--island-map-size, var(--space-24));
+    border: 0;
+    background: transparent;
+    color: var(--color-text-heading);
+  }
+  .island-outline--unframed svg {
+    width: 100%;
+    height: 100%;
+  }
+  .island-outline--unframed path {
+    fill: currentColor;
+    stroke: none;
   }
   svg {
     width: 68px;

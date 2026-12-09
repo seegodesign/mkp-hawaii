@@ -1,6 +1,5 @@
 ---
 import Hero from "./Hero.astro";
-import MenLikeUs from "./MenLikeUs.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { tinaField } from "@tinacms/astro";
 import type { HomePage } from '../lib/tina/data';
@@ -46,12 +45,12 @@ const valueIcons: Record<string, typeof UsersRound> = {
     <div slot="description" class="hero-description" data-tina-field={tinaField(data, "body")}>
       <TinaMarkdown content={data.body} />
     </div>
-    <a class="button" href="/get-involved/">
+    <a class="button" href="/contact/">
       Get Involved <Icon name="arrow" />
     </a>
   </Hero>
-  <section class="home-about" aria-label="About the ManKind Project">
-    <div class="home-about-inner">
+  <section class="intro-columns" aria-label="About the ManKind Project">
+    <div class="container intro-columns-inner">
       <article>
         <h2>What is MKP?</h2>
         <div data-tina-field={tinaField(data, "aboutMkp")}>
@@ -80,7 +79,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
         {data.valuesHeading}
       </h2>
     )}
-    <ul data-tina-field={tinaField(data, "valueItems")}>
+    <ul class="icon-text-list" data-tina-field={tinaField(data, "valueItems")}>
       {data.valueItems?.map((value) => {
         if (!value) return null;
         const ValueIcon = valueIcons[value.icon || "users-round"] || UsersRound;
@@ -100,9 +99,33 @@ const valueIcons: Record<string, typeof UsersRound> = {
       })}
     </ul>
   </section>
-  <MenLikeUs />
-  <section class="weekend" id="weekend" aria-labelledby="weekend-title">
-    <div class="weekend-copy">
+  <section class="offering offering--circles" id="circles" aria-labelledby="circles-title">
+    <div class="offering-copy">
+      <h2 id="circles-title" data-tina-field={tinaField(data, "circlesHeading")}>
+        {data.circlesHeading}
+      </h2>
+      <div class="yellow-rule"></div>
+      <p data-tina-field={tinaField(data, "circlesDescription")}>
+        {data.circlesDescription}
+      </p>
+      <a class="button button-navy" href="/circles/">
+        Explore Men’s Circles <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="offering-visual">
+      <img
+        class="offering-photo"
+        src={data.circlesImage || "/uploads/heros/circles.avif"}
+        alt={data.circlesImageAlt || "An overhead view of a group lying in concentric circles on sunlit grass"}
+        width="1672"
+        height="941"
+        loading="lazy"
+        data-tina-field={tinaField(data, "circlesImage")}
+      />
+    </div>
+  </section>
+  <section class="offering weekend" id="weekend" aria-labelledby="weekend-title">
+    <div class="offering-copy">
       <h2
         id="weekend-title"
         data-tina-field={tinaField(data, "weekendHeading")}
@@ -117,11 +140,11 @@ const valueIcons: Record<string, typeof UsersRound> = {
         Learn About the Weekend <Icon name="arrow" />
       </a>
     </div>
-    <div class="weekend-visual">
+    <div class="offering-visual">
       <img
-        class="weekend-photo"
+        class="offering-photo"
         src={data.weekendImage || "/uploads/heros/nwta-hawaii.avif"}
-        alt="Men gathered on a green lawn overlooking the Hawaiʻi coastline during the New Warrior Training Adventure"
+        alt="Men gathered on a green lawn overlooking the Hawaii coastline during the New Warrior Training Adventure"
         width="1672"
         height="941"
         loading="lazy"
@@ -130,16 +153,16 @@ const valueIcons: Record<string, typeof UsersRound> = {
     </div>
   </section>
   <section class="events-section" id="events" aria-labelledby="events-title">
-    <div class="home-section">
+    <div class="container home-section">
       <div class="section-intro">
-        <h2 id="events-title">Upcoming events</h2>
+        <h2 id="events-title">Upcoming events across Hawaii</h2>
         <p>Find a place to connect, grow, and take your next step.</p>
       </div>
       <div class="event-grid">
         {data.events?.map(
           (event) =>
             event && (
-              <article class="event-card" data-tina-field={tinaField(event)}>
+              <article class="card card--paper event-card" data-tina-field={tinaField(event)}>
                 <h3>{event.title}</h3>
                 <p class="event-description">{event.description}</p>
                 <dl>
@@ -162,7 +185,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
                     <dd>{event.contactName}</dd>
                   </div>
                 </dl>
-                <a class="event-contact" href={event.contactUrl || contactUrl}>
+                <a class="text-link event-contact" href={event.contactUrl || contactUrl}>
                   Ask about this event <Icon name="arrow" />
                 </a>
               </article>
@@ -172,7 +195,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
       {!data.events?.length && (
         <p>
           New gatherings are being planned.{" "}
-          <a href={contactUrl}>Contact the Hawaiʻi team for upcoming dates.</a>
+          <a href={contactUrl}>Contact the Hawaii team for upcoming dates.</a>
         </p>
       )}
     </div>
@@ -182,7 +205,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
     id="testimonials"
     aria-labelledby="testimonials-title"
   >
-    <div class="home-section">
+    <div class="container home-section">
       <div class="section-intro">
         <h2 id="testimonials-title">Every man has a story.</h2>
         <p>Connection looks different for everyone. Hear what it can mean.</p>
@@ -192,7 +215,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
           (story) =>
             story && (
               <figure
-                class="testimonial-card"
+                class="card testimonial-card"
                 data-tina-field={tinaField(story)}
               >
                 <span class="quote-mark" aria-hidden="true">
@@ -215,7 +238,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
         {data.videos?.map(
           (video) =>
             video && (
-              <article class="video-card" data-tina-field={tinaField(video)}>
+              <article class="card card--media video-card" data-tina-field={tinaField(video)}>
                 {video.url ? (
                   <a
                     class="video-preview"
@@ -256,17 +279,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
             ),
         )}
       </div>
-    </div>
-  </section>
-  <section class="home-history" aria-labelledby="history-title">
-    <div class="home-history-inner">
-      <div>
-        <h2 id="history-title">Interested in the MKP story?</h2>
-        <p>Explore the people, stories, and milestones that shaped the ManKind Project.</p>
-      </div>
-      <a class="button" target="_blank" href="https://mankindproject.org/mkp-history-timeline/">
-        Explore our history <Icon name="arrow" />
-      </a>
     </div>
   </section>
 </main>

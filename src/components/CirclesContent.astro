@@ -4,53 +4,17 @@ import type { CirclesPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 import Hero from "./Hero.astro";
-import CommunityMap from "./CommunityMap.astro";
+import { CalendarDays, HandHeart, DoorOpen, UsersRound } from "@lucide/astro";
+import Icon from "./Icon.astro";
+import CommunityCoordinators from "./CommunityCoordinators.astro";
+import { safeLink } from "../lib/page-paths";
 import "../styles/circles.css";
 interface Props {
   data: CirclesPage;
 }
 const { data } = Astro.props;
-const agreementSources = {
-  open: "https://newengland.mkpusa.org/open-circle-agreements/",
-  guide:
-    "https://mkpconnect.org/sites/default/files/Participant_Guide_to_MKP_USA_Online_Open_Mens_Groups.pdf",
-  toolkit:
-    "https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf",
-};
-const circleAgreements = [
-  {
-    title: "Confidentiality",
-    text: "What is shared in the circle stays in the circle. Outside the group, you only speak about your own personal experience and learnings—never another man's identity, words, or work."
-  },
-  {
-    title: 'Participation & "I" Statements',
-    text: 'Speak openly and truthfully from your own perspective using "I" statements rather than "you," "we," or "he" statements. Every man retains the right to pass, say "no," or call "stop" at any time, and unsolicited advice is avoided unless explicitly asked for.',
-  },
-  {
-    title: "Safety",
-    text: "Each man is responsible for his own physical and psychological safety, as well as the safety of others in the room.",
-  },
-  {
-    title: "Non-Violence",
-    text: "Violence—whether physical, verbal, emotional, or spiritual—is not tolerated. You acknowledge that your words and actions impact others and take responsibility for them.",
-  },
-  {
-    title: "No Drugs or Alcohol",
-    text: "Do not attend meetings under the influence of alcohol or recreational drugs. If you break this agreement, you agree to disclose it to the group and accept how the group chooses to handle it.",
-  },
-  {
-    title: "Punctuality",
-    text: "Groups start and end on time. If you arrive late, you enter without disrupting the flow of the circle (or follow the group's late-entry rule).",
-  },
-  {
-    title: "Ethical Relationships (No Solicitation)",
-    text: "Circles are not networking or business groups. Do not solicit business, promote personal agendas, or push religious or political beliefs during the meeting.",
-  },
-  {
-    title: "Ask Permission",
-    text: "Always ask before physically touching or facilitating/processing another man. Every participant has the right to decline unwanted physical contact or feedback.",
-  },
-];
+const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpen, group: UsersRound };
+
 ---
 
 <SiteHeader active="circles" />
@@ -62,9 +26,9 @@ const circleAgreements = [
     headingField={tinaField(data, "heading")}
     image={{
       src: data.heroImage,
-      alt: "An overhead view of a group lying in concentric circles on sunlit grass",
-      width: 1856,
-      height: 883,
+      alt: "Men standing in a circle with their arms around one another in a Hawaiian field at sunset",
+      width: 1672,
+      height: 941,
       field: tinaField(data, "heroImage"),
     }}
   >
@@ -76,7 +40,7 @@ const circleAgreements = [
     </a>
   </Hero>
   <section class="circles-intro" aria-labelledby="tradition-title">
-    <div class="circles-container circles-section circles-intro-layout">
+    <div class="container circles-section circles-intro-layout">
       <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
       <div class="circles-intro-copy">
         <h3>We're bringing it back.</h3>
@@ -86,9 +50,8 @@ const circleAgreements = [
           life's transitions. Somewhere along the way, many of us lost touch
           with this tradition.
         </p>
-        <p>We're bringing it back.</p>
         <p>
-          Our men's circles, also known as Integration Groups (I-Groups), bring
+          Our men's circles, including Open Circles and Integration Groups (I-Groups), bring
           together everyday men from all walks of life who share a desire to
           grow, live with integrity, and become better men, fathers, partners,
           and leaders.
@@ -113,129 +76,75 @@ const circleAgreements = [
       </div>
     </div>
   </section>
-  <section
-    class="circles-container circles-section"
-    aria-labelledby="how-title"
-  >
-    <div class="circles-section-heading">
-      <h2 id="how-title">How MKP circles work:</h2>
-      <p>
-        An I-Group (short for integration group) is a peer-facilitated support
-        circle where men meet regularly—typically weekly or biweekly for two to
-        three hours—to practice accountability, emotional literacy, conflict
-        resolution, and personal growth.
-      </p>
-    </div>
-    <div class="circles-basics" data-tina-field={tinaField(data, "howItWorks")}>
-      {data.howItWorks?.map(
-        (item, index) =>
-          item && (
-            <article>
-              <span class="circles-number" aria-hidden="true">
-                0{index + 1}
-              </span>
-              <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
-              <p data-tina-field={tinaField(item, "description")}>
-                {item.description}
-              </p>
-            </article>
-          ),
-      )}
-    </div>
-    <p class="circles-source">
-      Part of MKP’s worldwide network of roughly 1,000 groups serving around
-      10,000 men.{" "}
-      <a href="https://mkpusa.org/i-groups/">About MKP I-Groups ↗</a>
-    </p>
-  </section>
-  <CommunityMap coordinators={data.coordinators} />
-  <section
-    class="circles-container circles-section circles-meeting"
-    aria-labelledby="meeting-title"
-  >
-    <div class="circles-section-heading">
-      <h2 id="meeting-title">
-        How we structure our circles
-      </h2>
-      <p>
-        Meetings usually move through four structured rounds based on the
-        archetypes of the Lover, Warrior, Magician, and King. The exact flow
-        varies by group.
-      </p>
-      <a
-        class="circles-text-link"
-        target="_blank"
-        href="https://mkpconnect.org/sites/default/files/2011PrimaryIntegrationTrainingandI-GroupManual.pdf"
-      >
-        Explore the I-Group manual (PDF) ↗
-      </a>
-    </div>
-    <ol class="circles-rounds" data-tina-field={tinaField(data, "rounds")}>
-      {data.rounds?.map(
-        (item) =>
-          item && (
-            <li>
-              <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
-              <p data-tina-field={tinaField(item, "description")}>
-                {item.description}
-              </p>
-            </li>
-          ),
-      )}
-    </ol>
-  </section>
-  <section class="circles-boundaries" aria-labelledby="boundaries-title">
-    <div class="circles-container circles-section">
-      <div class="circles-agreements-heading">
-        <h2 id="boundaries-title">Shared agreements &amp; clear boundaries</h2>
-        <p>
-          Trust takes practice. These agreements help us listen honestly,
-          respect each other’s choices, and take responsibility for how we
-          show up in the circle.
-        </p>
-      </div>
-      <ol class="circles-agreement-list" role="list">
-        {circleAgreements.map((agreement, index) => (
-          <li>
-            <span class="circles-agreement-number" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <h3>{agreement.title}</h3>
-              <p>{agreement.text}</p>
-            </div>
+  <section class="circles-format" aria-label="How our circles work">
+    <ul class="icon-text-list" data-tina-field={tinaField(data, "howItWorks")}>
+      {data.howItWorks?.map((item) => {
+        if (!item) return null;
+        const CircleIcon = circleIcons[item.icon as keyof typeof circleIcons] || UsersRound;
+        return (
+          <li data-tina-field={tinaField(item)}>
+            <CircleIcon aria-hidden="true" focusable="false" size={24} stroke-width={2} data-tina-field={tinaField(item, "icon")} />
+            <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+            <p data-tina-field={tinaField(item, "description")}>{item.description}</p>
           </li>
-        ))}
-      </ol>
-      <details class="circles-agreement-resources">
-        <summary>Read the full agreements &amp; support &rAarr;</summary>
-        <p>
-          These principles draw on MKP group resources. Ask your coordinator
-          about the specific agreements your circle follows.
-        </p>
-        <ul role="list">
-          <li><a href={agreementSources.open}>Open circle agreements ↗</a></li>
-          <li><a href={agreementSources.guide}>Online group participant guide (PDF) ↗</a></li>
-          <li><a href={agreementSources.toolkit}>Men’s group &amp; I-Group toolkit (PDF) ↗</a></li>
-          <li><a href="https://mkpwa.org.au/i-groups/">I-Group support and limitations ↗</a></li>
-        </ul>
-      </details>
-    </div>
+        );
+      })}
+    </ul>
   </section>
-  <section
-    class="circles-container circles-section circles-next"
-    aria-labelledby="new-title"
-  >
-    <div>
-      <h2 id="new-title">Start with a conversation.</h2>
-      <p>
-        You can reach out before completing any training. A coordinator can
-        explain visitor options and help you explore where to begin.
-      </p>
+  {data.openCircles && (
+    <section class="circles-open" aria-labelledby="open-circles-title">
+      <div class="container circles-section">
+        <div class="circles-open-heading">
+          <h2 id="open-circles-title" data-tina-field={tinaField(data.openCircles, "heading")}>
+            {data.openCircles.heading}
+          </h2>
+          <p data-tina-field={tinaField(data.openCircles, "description")}>{data.openCircles.description}</p>
+        </div>
+        <ul class="circles-open-groups" role="list" data-tina-field={tinaField(data.openCircles, "groups")}>
+          {data.openCircles.groups?.map((group) => {
+            if (!group) return null;
+            const registrationUrl = safeLink(group.registrationUrl);
+            return (
+              <li class="circles-open-group" data-tina-field={tinaField(group)}>
+                <span class="circles-open-day" data-tina-field={tinaField(group, "day")}>{group.day}</span>
+                <div class="circles-open-details">
+                  <h3 data-tina-field={tinaField(group, "name")}>{group.name}</h3>
+                  <p class="circles-open-host" data-tina-field={tinaField(group, "host")}>{group.host}</p>
+                  <p data-tina-field={tinaField(group, "schedule")}>{group.schedule}</p>
+                  <p class="circles-open-format" data-tina-field={tinaField(group, "format")}>{group.format}</p>
+                  {group.notes && <p class="circles-open-notes" data-tina-field={tinaField(group, "notes")}>{group.notes}</p>}
+                </div>
+                {registrationUrl && (
+                  <a class="button" href={registrationUrl} data-tina-field={tinaField(group, "registrationUrl")} aria-label={`Register for ${group.name}`}>
+                    Register <Icon name="arrow" />
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div class="circles-open-national">
+          <div>
+            <h3 data-tina-field={tinaField(data.openCircles, "nationalHeading")}>{data.openCircles.nationalHeading}</h3>
+            <p data-tina-field={tinaField(data.openCircles, "nationalDescription")}>{data.openCircles.nationalDescription}</p>
+          </div>
+          {safeLink(data.openCircles.nationalUrl) && (
+            <a class="text-link" href={safeLink(data.openCircles.nationalUrl)} data-tina-field={tinaField(data.openCircles, "nationalUrl")}>
+              Explore national open circles <Icon name="arrow" />
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+  <section id="island-coordinators" class="circles-islands" aria-labelledby="islands-title">
+    <div class="container circles-section">
+      <div class="circles-directory-heading">
+        <h2 id="islands-title">Find a circle on your island</h2>
+        <p>Connect with your island coordinator for current circles and ways to join.</p>
+      </div>
+      <CommunityCoordinators showSourceLinks={false} />
     </div>
-    <a class="button" href="#island-coordinators">
-      Find your coordinator <span aria-hidden="true">↑</span>
-    </a>
   </section>
 </main>
 <SiteFooter />

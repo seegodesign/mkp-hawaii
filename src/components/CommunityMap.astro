@@ -1,8 +1,8 @@
 ---
-import type { CirclesPage } from '../lib/tina/data';
+import type { CommunityCoordinatorDirectory } from '../lib/tina/community-coordinators';
 import mapSvg from "../../public/uploads/hawaii-vector.svg?raw";
 interface Props {
-  coordinators: CirclesPage["coordinators"];
+  coordinators: CommunityCoordinatorDirectory["coordinators"];
 }
 const { coordinators } = Astro.props;
 const paths = [...mapSvg.matchAll(/<path d="([^"]+)"/g)].map(
@@ -14,18 +14,18 @@ const normalize = (value: string) =>
     .replace(/[\u0300-\u036fʻ’']/g, "")
     .toLowerCase();
 const islands = [
-  { name: "Niʻihau", key: "niihau", path: 6, x: 8, y: 23, hit: [4, 12, 9, 9] },
-  { name: "Kauaʻi", key: "kauai", path: 3, x: 19, y: 7, hit: [13, 8, 12, 10] },
+  { name: "Niihau", key: "niihau", path: 6, x: 8, y: 23, hit: [4, 12, 9, 9] },
+  { name: "Kauai", key: "kauai", path: 3, x: 19, y: 7, hit: [13, 8, 12, 10] },
   { name: "Oʻahu", key: "oahu", path: 1, x: 44, y: 14, hit: [37, 15, 16, 12] },
   {
-    name: "Molokaʻi",
+    name: "Molokai",
     key: "molokai",
     path: 4,
     x: 61,
     y: 22,
     hit: [55, 23, 12, 6],
   },
-  { name: "Lānaʻi", key: "lanai", path: 5, x: 58, y: 38, hit: [58, 29, 7, 6] },
+  { name: "Lānai", key: "lanai", path: 5, x: 58, y: 38, hit: [58, 29, 7, 6] },
   { name: "Maui", key: "maui", path: 2, x: 76, y: 28, hit: [66, 28, 14, 8] },
   {
     name: "Kahoʻolawe",
@@ -36,7 +36,7 @@ const islands = [
     hit: [65, 36, 6, 5],
   },
   {
-    name: "Hawaiʻi",
+    name: "Hawaii",
     key: "hawaii",
     path: 0,
     x: 90,
@@ -66,7 +66,7 @@ const islands = [
     </defs>
     <rect width="100%" height="100%" fill="url(#community-ocean)" />
   </svg>
-  <div class="circles-container circles-section">
+  <div class="container circles-section">
     <div class="circles-section-heading">
       <h2 id="community-map-title">Hawaii MKP Community Map</h2>
       <p>
@@ -130,7 +130,7 @@ const islands = [
         </svg>
         {islands.map(({ key, name, coordinator }) => (
           <div
-            class="map-contact"
+            class="card map-contact"
             id={`map-contact-${key}`}
             role="region"
             aria-label={`${name} community contact`}
@@ -147,7 +147,7 @@ const islands = [
             <p class="map-contact-role">
               {coordinator
                 ? "Community coordinator"
-                : "Connect with the Hawaiʻi team"}
+                : "Connect with the Hawaii team"}
             </p>
             {coordinator ? (
               <>
@@ -189,7 +189,7 @@ const islands = [
       </div>
       <noscript>
         <p>
-          Enable JavaScript to explore the map, or contact the Hawaiʻi team
+          Enable JavaScript to explore the map, or contact the Hawaii team
           below.
         </p>
       </noscript>
@@ -337,7 +337,7 @@ const islands = [
   }
   .map-canvas {
     position: relative;
-    margin-block: 12px;
+    margin-block: var(--space-3);
     max-width: 50rem;
     margin: 0 auto;
   }
@@ -392,39 +392,36 @@ const islands = [
     position: absolute;
     z-index: 2;
     width: min(310px, calc(100% - 24px));
-    padding: 24px;
-    background: var(--white);
     border-top: 3px solid var(--teal);
     box-shadow: 0 10px 36px var(--shadow-teal-15);
     overflow-wrap: anywhere;
+    --card-padding: var(--space-6);
   }
   .map-contact[hidden] {
     display: none;
   }
   .map-contact-island {
-    font-size: 1.25rem;
+    font-size: var(--text-lead);
     font-weight: 700;
-    padding-right: 20px;
+    padding-right: var(--space-5);
   }
   .map-contact-role {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
+    font-size: var(--text-caption);
     color: var(--text-muted);
-    margin: 12px 0 5px;
+    margin: var(--space-3) 0 5px;
   }
   .map-contact h3 {
-    font-size: 1.125rem;
-    margin-bottom: 12px;
+    font-size: var(--text-body);
+    margin-bottom: var(--space-3);
   }
   .map-contact a {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-caption);
     margin-top: 10px;
     color: var(--forest-light);
   }
   .map-contact > p:not([class]) {
-    font-size: 0.875rem;
+    font-size: var(--text-caption);
   }
   .map-close {
     position: absolute;
@@ -435,7 +432,7 @@ const islands = [
     border: 0;
     background: transparent;
     color: var(--text-muted);
-    font-size: 1.5rem;
+    font-size: var(--text-title);
     cursor: pointer;
   }
   .map-island-list {
@@ -464,17 +461,18 @@ const islands = [
     outline: 2px solid var(--gold-dark);
     outline-offset: 4px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     .map-contact {
       position: relative;
       left: auto !important;
       top: auto !important;
       width: 100%;
-      margin-top: 16px;
+      margin-top: var(--space-4);
+      --card-padding: var(--space-6);
     }
     .map-island-list {
-      margin-top: 24px;
-      gap: 8px;
+      margin-top: var(--space-6);
+      gap: var(--space-2);
     }
     .map-island-list button {
       padding-inline: 18px;

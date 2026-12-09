@@ -17,8 +17,8 @@ interface Props {
 const { variant = 'default', parallax = true, titleId, heading, headingField, image } = Astro.props;
 const classes = {
   default: { section: 'hero', photo: 'hero-photo', inner: 'hero-inner', copy: 'hero-copy' },
-  weekend: { section: 'nw-hero', photo: 'nw-hero-photo', inner: 'nw-container nw-hero-layout', copy: 'nw-hero-copy' },
-  faq: { section: 'faq-intro', photo: undefined, inner: 'faq-container', copy: undefined },
+  weekend: { section: 'nw-hero', photo: 'nw-hero-photo', inner: 'container nw-hero-layout', copy: 'nw-hero-copy' },
+  faq: { section: 'faq-intro', photo: undefined, inner: 'container container--reading', copy: undefined },
   circles: { section: 'circles-hero', photo: 'circles-hero-photo', inner: 'circles-hero-inner', copy: 'circles-hero-copy' },
 }[variant];
 ---
@@ -53,12 +53,11 @@ const classes = {
   [data-parallax] > img {
     transform: translateY(var(--hero-parallax, 0px));
   }
-  .faq-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
   .faq-intro { background: var(--navy); color: var(--white); padding-block: 72px; }
-  .faq-intro h1 { font-size: clamp(2.375rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -2px; }
-  .faq-intro .yellow-rule { margin-block: 24px; }
+  .faq-intro h1 { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -2px; }
+  .faq-intro .yellow-rule { margin-block: var(--space-6); }
   @media (max-width: 560px) {
-    .faq-intro { padding-block: 48px; }
+    .faq-intro { padding-block: var(--space-12); }
     .faq-intro h1 { letter-spacing: -1px; }
   }
 </style>

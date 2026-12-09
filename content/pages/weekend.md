@@ -1,6 +1,6 @@
 ---
 _template: weekend
-title: The Weekend · New Warrior Training Adventure | ManKind Project Hawaiʻi
+title: The Weekend · New Warrior Training Adventure | ManKind Project Hawaii
 heading: New Warrior Training Adventure
 description: |+
   The NWTA is a life affirming personal development event.  It’s the most widely recognized modern initiation experience for men in the world.
@@ -8,12 +8,16 @@ description: |+
   The training is led by men with extensive experience in men’s transformational work, and is staffed largely by volunteers from the Hawaii MKP community. We hold these weekends on Oahu, Maui, the Island of Hawaii and Kauai.
 
 heroImage: /uploads/heros/nwta-hawaii.avif
-connectionImage: /uploads/jorge-barros-Vyp3SyYBgKo-unsplash.jpg
-landscapeImage: /uploads/weekend/coast.webp
+aboutWeekend: |
+  The New Warrior Training Adventure (NWTA) is a **48-hour experiential weekend for men**. Away from everyday routines, you have space to reflect on what matters, explore old patterns, and consider how you want to show up in your life and relationships.
+weekendsInHawaii: |
+  Hawaii weekends are held on **Oahu, Maui, the Island of Hawaii, and Kauai**, led by experienced men and staffed largely by volunteers from the local MKP community. [Explore upcoming Hawaii weekends](#upcoming).
+
+  The NWTA is also offered by ManKind Project communities around the world. [Find a weekend beyond Hawaii](https://mkpusa.org/new-warrior-training-adventure/).
 contactUrl: /contact/
 registrationUrl: https://mkpconnect.org/civicrm/event/register?reset=1&id=95912&_gl=1*1iyryrs*_gcl_au*ODg0NjExNzc5LjE3OTAwNDc4Mzk.
 dates: March 12–14, 2027
-location: Wailuku, Hawaiʻi
+location: Wailuku, Hawaii
 cost: $795
 status: Early bird · Save $100 until January 29
 weekendContacts:
@@ -30,6 +34,13 @@ weekendContacts:
     location: Los Angeles
     phone: 973-902-2601
     email: jmdoronila@ucla.edu
+stories:
+  - title: Steve discovers how we show up
+    vimeoId: "1144403915"
+  - title: Matt finds his power
+    vimeoId: "1144403906"
+  - title: Michael learns to connect
+    vimeoId: "1144403910"
 practicalLogistics:
   - "Duration: 48 hours, Friday evening to Sunday afternoon."
   - "Location: Camp facility with group accommodations."
@@ -38,57 +49,12 @@ practicalCosts:
   - Prices vary by location; the average is $995 US.
   - Includes accommodations, meals, and materials.
   - Financial assistance and payment plans are often available.
-recognition:
-  - You feel like you're carrying everything alone.
-  - You're successful on paper, but something feels missing.
-  - Your relationships aren't where you want them to be.
-  - You're tired of repeating the same patterns.
-  - You sense there's more to life but aren't sure how to get there.
-benefits:
-  - title: A clearer sense of you.
-    description: Space to explore who you are and what really matters to you.
-  - title: More honest relationships.
-    description: A new starting point for deeper, more meaningful connection.
-  - title: Courage for the hard stuff.
-    description: A willingness to face the conversations you've been avoiding.
-  - title: Purpose you can act on.
-    description: A stronger sense of direction and responsibility for your choices.
-  - title: Men in your corner.
-    description: Connection with a community you can continue to get to know.
-stories:
-  - title: Steve discovers how we show up
-    vimeoId: "1144403915"
-  - title: Matt finds his power
-    vimeoId: "1144403906"
-  - title: Michael learns to connect
-    vimeoId: "1144403910"
 logistics:
-  - title: Time to step away
-    description: An immersive weekend. Exact arrival and departure times, plus the schedule overview, are to be confirmed.
-  - title: A place in Hawaiʻi
-    description: Venue, sleeping arrangements, accessibility, and transportation details are to be confirmed.
-  - title: The everyday essentials
-    description: Meal arrangements, dietary options, and a packing list will be added once confirmed. Ask the team about your needs before booking.
-  - title: A personal challenge
-    description: Personal exploration can feel emotionally demanding. Ask about the physical requirements and support available to decide whether this is right for you.
-  - title: Cost & financial assistance
-    description: The fee, what's included, payment terms, refund policy, and any financial assistance are to be confirmed by the Hawaiʻi team.
-  - title: Your boundaries matter
-    description: Before registering, request the team's written information on confidentiality, consent, opting out, participant safety, and how concerns are handled. Policies require confirmation.
-faqs:
-  - question: Is this some kind of cult?
-    answer: It's a fair question when an experience is unfamiliar. NWTA is presented as a personal development weekend for men. Ask the team directly about leadership, expectations, fees, and any ongoing commitments. Take the time you need to make your own decision.
-  - question: Will I have to share personal things?
-    answer: Personal reflection and connection are part of the invitation. Before deciding, ask exactly what sharing is expected, how confidentiality works, and what choices you have to decline an activity or leave.
-  - question: Is this therapy?
-    answer: This is described as an experiential personal development training. Don't assume it provides clinical mental health care or replaces therapy. If you have concerns about your wellbeing, discuss suitability with a qualified professional and the training team.
-  - question: What if I'm uncomfortable in groups?
-    answer: You don't have to feel confident about a group experience to ask about it. A conversation beforehand can help you understand the format, group size, expectations, and available support.
-  - question: Is there a religious or spiritual component?
-    answer: No. MKP is a non-denominational organization. We unite men across faiths in the pursuit of greatness.
-  - question: What if I have physical limitations?
-    answer: Contact the team about your specific access needs before registering. Ask about terrain, accommodation, physical demands, medication arrangements, and possible adjustments so you can make an informed choice.
-  - question: Can I speak with someone before signing up?
-    answer: Start with the Hawaiʻi contact page and ask to speak with a man who has attended. Bring your questions, including the difficult ones. You can explore the idea without making a commitment.
+  - title: Duration
+    description: A 48-hour experience, from Friday evening through Sunday afternoon.
+  - title: Leadership and staff
+    description: Led by an internationally certified leader team with extensive experience in men’s transformational work, and staffed largely by volunteers from the Hawaii MKP community.
+  - title: Investment
+    description: Includes accommodations, meals, materials, and follow-up integration training. Financial assistance and payment plans are often available.
 storiesHeading: Hear from men who have done the weekend
 ---

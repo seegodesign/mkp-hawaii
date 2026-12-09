@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
+    "@lucide/astro": "^1.85.0",
     "@tinacms/astro": "^0.8.0",
     "astro": "^7.4.13",
     "tinacms": "^3.15.2"

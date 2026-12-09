@@ -1,6 +1,6 @@
 ---
 _template: faq
-title: Frequently Asked Questions | MKP Hawaiʻi
+title: Frequently Asked Questions | MKP Hawaii
 heading: FAQ
 description: Get to know MKP Hawaii, our men’s circles, and the New Warrior Training Adventure. There’s room for curiosity, skepticism, and honest questions.
 questions:

@@ -14,7 +14,7 @@ const { data } = Astro.props;
 <main id="main-content" class="custom-page">
   <section class:list={['custom-hero', { 'custom-hero-with-image': data.heroImage }]} aria-labelledby="custom-page-title">
     {data.heroImage && <img class="custom-hero-image" src={data.heroImage} alt={data.heroImageAlt || ''} fetchpriority="high" data-tina-field={tinaField(data, 'heroImage')} />}
-    <div class="custom-container custom-hero-copy">
+    <div class="container custom-hero-copy">
       <h1 id="custom-page-title" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>
       {data.introduction && <p data-tina-field={tinaField(data, 'introduction')}>{data.introduction}</p>}
     </div>
@@ -22,7 +22,7 @@ const { data } = Astro.props;
   <div data-tina-field={tinaField(data, 'sections')}>
     {data.sections?.map((section) => section && (
       <section class:list={['custom-section', { 'custom-cta': section.__typename === 'CustomPageSectionsCallToAction' }]} data-tina-field={tinaField(section)}>
-        <div class:list={['custom-container', {
+        <div class:list={['container', {
           'custom-image-text': section.__typename === 'CustomPageSectionsImageText',
           'custom-image-right': section.__typename === 'CustomPageSectionsImageText' && section.imageSide === 'right',
         }]}>
@@ -35,15 +35,15 @@ const { data } = Astro.props;
             {section.__typename === 'CustomPageSectionsFaq' && (
               <div class="custom-faq" data-tina-field={tinaField(section, 'questions')}>
                 {section.questions?.map((item) => item && (
-                  <details>
+                  <details class="disclosure">
                     <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
-                    <div class="custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown content={item.answer} /></div>
+                    <div class="disclosure-body custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown content={item.answer} /></div>
                   </details>
                 ))}
               </div>
             )}
             {section.__typename === 'CustomPageSectionsCallToAction' && safeLink(section.url) && (
-              <a class="button" href={safeLink(section.url)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
+              <a class="button button-navy" href={safeLink(section.url)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
             )}
           </div>
         </div>
