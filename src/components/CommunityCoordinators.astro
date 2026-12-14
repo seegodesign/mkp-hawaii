@@ -1,12 +1,13 @@
 ---
+import { externalLinkAttributes } from '../lib/link-attributes';
 import { tinaField } from "@tinacms/astro";
 import { getCommunityCoordinators } from "../lib/tina/community-coordinators";
 import { safeLink } from "../lib/page-paths";
 import Icon from "./Icon.astro";
 import IslandOutline from "./IslandOutline.astro";
 
-interface Props { showSourceLinks?: boolean; }
-const { showSourceLinks = true } = Astro.props;
+interface Props { showSourceLinks?: boolean; showCircleListings?: boolean; }
+const { showSourceLinks = true, showCircleListings = false } = Astro.props;
 const directory = await getCommunityCoordinators();
 ---
 <ul class="circles-directory" role="list" data-tina-field={tinaField(directory, "coordinators")}>
@@ -25,18 +26,38 @@ const directory = await getCommunityCoordinators();
         </div>
         <div class="circles-directory-island">
           <h3 data-tina-field={tinaField(coordinator, "island")}>{coordinator.island}</h3>
-          {hasCount && (
-            <p class="circles-count" data-tina-field={tinaField(coordinator, "circleCount")}>
-              {count} active {count === 1 ? "circle" : "circles"}
+          <div class="circles-count">
+            {hasCount && (
+              <p data-tina-field={tinaField(coordinator, "circleCount")}>
+                {count} active {count === 1 ? "circle" : "circles"}
+              </p>
+            )}
+            <p data-tina-field={tinaField(coordinator, "locations")}>
+              {locations
+                ? `Active ${count === 1 ? "circle" : "circles"} in ${locations.replace(/[.。]+$/, "")}.`
+                : "Contact the island coordinator for current circle locations."}
             </p>
-          )}
+          </div>
         </div>
         <div class="circles-directory-details">
-          <p data-tina-field={tinaField(coordinator, "locations")}>
-            {locations
-              ? `Active circles in ${locations.replace(/[.。]+$/, "")}.`
-              : "Contact the island coordinator for current circle locations."}
-          </p>
+          {showCircleListings && Boolean(coordinator.circles?.length) && (
+            <div class="circles-named-groups">
+              {coordinator.circles?.some((circle) => circle && !circle.scheduleConfirmed) && (
+                <p class="circles-schedule-note">Unconfirmed schedules from the previous site. Contact the coordinator before attending.</p>
+              )}
+              <ul role="list" data-tina-field={tinaField(coordinator, "circles")}>
+                {coordinator.circles?.map((circle) => circle && (
+                  <li data-tina-field={tinaField(circle)}>
+                    <h4 data-tina-field={tinaField(circle, "name")}>{circle.name}</h4>
+                    <p data-tina-field={tinaField(circle, "location")}>{circle.location}</p>
+                    <p data-tina-field={tinaField(circle, "schedule")}>
+                      {!circle.scheduleConfirmed && "Previously listed: "}{circle.schedule}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p class="circles-coordinator-name">
             Coordinator: <span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span>
           </p>
@@ -45,7 +66,7 @@ const directory = await getCommunityCoordinators();
               Contact the {coordinator.island} coordinator <Icon name="arrow" />
             </a>
             <a href={phone} data-tina-field={tinaField(coordinator, "phone")}>{coordinator.phone}</a>
-            {showSourceLinks && source && <a href={source} data-tina-field={tinaField(coordinator, "sourceUrl")}>Island listing <span aria-hidden="true">↗</span></a>}
+            {showSourceLinks && source && <a href={source} {...externalLinkAttributes(source, Astro.url.origin)} data-tina-field={tinaField(coordinator, "sourceUrl")}>Island listing <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
       </li>
@@ -92,11 +113,28 @@ const directory = await getCommunityCoordinators();
   margin-top: var(--space-4);
   color: var(--color-text-muted);
 }
+.circles-named-groups ul {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.circles-named-groups li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.circles-named-groups h4 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-body);
+  color: var(--color-text-heading);
+}
+.circles-directory .circles-schedule-note {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
 .circles-directory-links {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
   margin-top: var(--space-4);
   overflow-wrap: anywhere;
 }

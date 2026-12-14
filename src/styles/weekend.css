@@ -39,6 +39,16 @@
   padding-block: var(--section-space);
 }
 
+.nw-invitation #invitation-title {
+  grid-column: 1 / -1;
+  color: var(--color-text-heading);
+  text-align: center;
+}
+.nw-invitation article h3 {
+  color: var(--color-action-secondary);
+  margin-bottom: var(--space-5);
+}
+
 .nw-hero {
   min-height: 80vh;
   color: var(--white);

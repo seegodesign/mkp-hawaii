@@ -66,6 +66,7 @@ Astro handles component/style hot reload. `scripts/content-reload.mjs` watches M
 - Tina's live-preview resolver reserves the field name `values`; the homepage uses `valueItems` instead.
 - Custom page filenames define stable, single-segment URLs. Keep the reserved routes in `src/lib/page-paths.ts` in sync when adding core routes. Preserve validation in both the CMS and build, and use `safeLink` when rendering CMS-managed links.
 - Creating a custom page does not add it to navigation. Update navigation separately; remove links when deleting a page. URL changes require updating inbound links and adding redirects.
+- External HTTP(S) links must open in a new tab/window with `target="_blank"` and `rel="noopener noreferrer"`. Use `externalLinkAttributes` from `src/lib/link-attributes.ts` for dynamic URLs; keep internal, fragment, `mailto:`, and `tel:` links in their current context. Pass `MarkdownLink.astro` as the `a` override to `TinaMarkdown` so CMS rich-text links follow the same rule.
 - Preserve accessible headings, image alternatives, keyboard controls, focus states, and native FAQ disclosure behavior.
 - Some event details and testimonials are placeholders. Do not invent confirmed logistics or approved testimonials; see `README.md` for publication requirements.
 

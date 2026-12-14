@@ -113,6 +113,8 @@ The island directory replaces the interactive map. Each entry in the shared **Co
 
 The page explains typical meeting frequency and duration and the difference between Open Circles and I-Groups. Open Circles welcome men without prior training; I-Group membership and visitor agreements vary. This distinction follows [MKP USA’s men’s group overview](https://mkpusa.org/mens-group/) and the [MKP men’s group / I-Group toolkit](https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf).
 
+The Circles island directory also shows **Named circles and schedules**, editable under **Community Coordinators**. Six named I-Groups and their schedules were transcribed from the site owner's screenshot of the previous directory on December 12, 2026. These historical listings do not establish current active-circle counts. Their schedules are marked unconfirmed until **Schedule confirmed as current** is enabled after coordinator confirmation. Times are shown in Hawaii Standard Time. The screenshot lists three named Maui groups; the separately confirmed total of four and Upcountry location remain intact. The Contact page keeps the shorter coordinator directory without named schedules.
+
 ## Creating pages in the CMS
 
 Open `/admin/index.html`, choose **Custom Pages**, and click **Create New**. Enter the page title and check **Filename**: `our-mission` creates `/our-mission/`. Use lowercase letters, numbers, and hyphens. Existing site URLs and system paths are reserved. The filename is the URL; changing the title later keeps the URL stable. Each filename must be unique. Nested folders are disabled for this collection.

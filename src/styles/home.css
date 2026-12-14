@@ -124,6 +124,12 @@
 .offering-copy .button-navy {
   margin-top: 28px;
 }
+.weekend .offering-copy {
+  padding-block: calc(var(--section-space) * 1.2);
+}
+.weekend .offering-photo {
+  aspect-ratio: calc(1.7 / 1.2);
+}
 
 .offering-visual {
   --paper-edge: url("/textures/paper-tear.svg");
@@ -408,6 +414,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
+  background-color: var(--yellow-lighter);
   border: 1px solid var(--border-warm);
   box-shadow:
     0 2px 4px var(--shadow-forest-8),
@@ -429,14 +436,6 @@
     --card-padding: var(--space-6);
     transform: rotate(calc(var(--testimonial-tilt) / 2));
   }
-}
-.quote-mark {
-  display: block;
-  font-size: var(--text-quote-mark);
-  height: 48px;
-  line-height: 1;
-  color: var(--navy);
-  font-family: Georgia, serif;
 }
 .testimonial-card blockquote {
   margin: var(--space-3) 0 var(--space-6);
@@ -528,34 +527,90 @@
 }
 
 
-/* The two primary offerings share one composition, mirrored on desktop. */
-.offering--circles {
-  background: var(--color-surface-soft);
+/* A stack of photo prints sits against the navy circles section. */
+.home-circles {
+  padding-block: var(--section-space);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  scroll-margin-top: var(--space-6);
 }
-@media (min-width: 701px) {
-  .offering--circles .offering-copy {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-  }
-  .offering--circles .offering-visual {
-    --paper-edge: url("/textures/paper-tear-flipped.svg");
-    grid-column: 1;
-    grid-row: 1;
-    margin-right: -1px;
-  }
-  .offering--circles + .weekend .offering-visual {
-    margin-left: -1px;
-  }
-  .offering--circles .offering-photo,
-  .offering--circles .offering-visual::before {
-    mask-position: right top, left top;
-  }
-  .offering--circles .offering-visual::before {
-    inset: 0 -7px -22px 0;
-  }
+.home-circles-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas: "photo copy";
+  align-items: center;
+  gap: clamp(var(--space-8), 6vw, var(--space-24));
+}
+.home-circles-copy {
+  grid-area: copy;
+}
+.home-circles-copy h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-heading);
+}
+.home-circles-copy p {
+  max-width: 38ch;
+  margin-top: var(--space-6);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-inverse-muted);
+}
+.home-circles-copy .button {
+  margin-top: var(--space-8);
+}
+.home-circles-visual {
+  grid-area: photo;
+  position: relative;
+  isolation: isolate;
+  margin: var(--space-4);
+  transform: rotate(2deg);
+}
+.home-circles-visual::before,
+.home-circles-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: var(--space-3) solid var(--color-surface-page);
+  border-bottom-width: var(--space-8);
+  background: var(--color-surface-page) center / cover no-repeat;
+  box-shadow: 0 var(--space-2) var(--space-6) var(--shadow-navy-44);
+  pointer-events: none;
+}
+.home-circles-visual::before {
+  background-image: url("/uploads/weekend/coast.webp");
+  transform: translate(var(--space-2), var(--space-2)) rotate(-7deg);
+}
+.home-circles-visual::after {
+  background-image: url("/uploads/weekend/connection.webp");
+  transform: translate(calc(-1 * var(--space-2)), var(--space-1)) rotate(-3deg);
+}
+.home-circles-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border: var(--space-3) solid var(--color-surface-page);
+  border-bottom-width: var(--space-8);
+  background: var(--color-surface-page);
+  box-shadow:
+    0 var(--space-1) var(--space-2) var(--shadow-navy-44),
+    0 var(--space-4) var(--space-10) var(--shadow-navy-44);
 }
 @media (max-width: 700px) {
+  .home-circles-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "copy" "photo";
+    gap: var(--space-8);
+  }
+  .home-circles-copy p {
+    max-width: none;
+  }
+  .home-circles-photo {
+    aspect-ratio: 3 / 2;
+  }
   .offering {
     grid-template-columns: 1fr;
   }

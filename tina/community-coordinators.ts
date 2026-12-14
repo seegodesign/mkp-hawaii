@@ -45,6 +45,22 @@ export const communityCoordinators: Collection = {
           ui: { component: "textarea" },
         },
         {
+          type: "object",
+          name: "circles",
+          label: "Named circles and schedules",
+          list: true,
+          ui: { itemProps: (item) => ({ label: item.name || "Circle" }) },
+          fields: [
+            { type: "string", name: "name", label: "Circle name", required: true },
+            { type: "string", name: "location", label: "City or area", required: true },
+            { type: "string", name: "schedule", label: "Schedule (include time zone)", required: true },
+            {
+              type: "boolean", name: "scheduleConfirmed", label: "Schedule confirmed as current",
+              description: "Leave unchecked for listings from the previous site until the coordinator confirms them.",
+            },
+          ],
+        },
+        {
           type: "string",
           name: "name",
           label: "Coordinator name",

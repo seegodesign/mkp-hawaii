@@ -2,6 +2,8 @@
   "coordinators": [
     {
       "island": "Kauai",
+      "circleCount": 1,
+      "locations": "Kapaa",
       "name": "Adam Marchacos",
       "email": "adammarchacos@gmail.com",
       "phone": "(808) 977-2334",
@@ -9,24 +11,68 @@
     },
     {
       "island": "Maui",
+      "circleCount": 4,
+      "locations": "Kihei, Wailuku, Haiku, and Upcountry",
       "name": "Steven Kimmelman",
       "email": "steven.kimmelman@gmail.com",
       "phone": "(707) 888-3111",
-      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/maui/"
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/maui/",
+      "circles": [
+        {
+          "name": "HAPI Maui I Group",
+          "location": "Wailuku",
+          "schedule": "Wednesdays · Weekly · 6:30 pm HST",
+          "scheduleConfirmed": false
+        },
+        {
+          "name": "Kihei Kings",
+          "location": "Kihei",
+          "schedule": "Wednesdays · Weekly · 6–8:30 pm HST",
+          "scheduleConfirmed": false
+        },
+        {
+          "name": "Maui Kane I Group",
+          "location": "Haiku",
+          "schedule": "Mondays · Monthly · 6:30–9 pm HST",
+          "scheduleConfirmed": false
+        }
+      ]
     },
     {
       "island": "Oʻahu",
       "name": "Wayne Bow",
       "email": "waynebow@mkp.org",
       "phone": "(808) 282-2230",
-      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/oahu/"
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/oahu/",
+      "circles": [
+        {
+          "name": "Oahu - Crossroads Knights I-Group",
+          "location": "Oahu",
+          "schedule": "Thursdays · Weekly · 6:30–8:30 pm HST",
+          "scheduleConfirmed": false
+        }
+      ]
     },
     {
       "island": "Big Island · Hawaii",
       "name": "Llosh Winne",
       "email": "lloshwinnemkp@gmail.com",
       "phone": "(206) 550-0249",
-      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/island-of-hawaii/"
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/island-of-hawaii/",
+      "circles": [
+        {
+          "name": "Downtown Kona I-Group",
+          "location": "Kailua-Kona",
+          "schedule": "Tuesdays · Biweekly · 6:15 pm HST",
+          "scheduleConfirmed": false
+        },
+        {
+          "name": "Lower Puna - Kumukahi I-Group",
+          "location": "Pahoa",
+          "schedule": "Tuesdays · Weekly · 6–9 pm HST",
+          "scheduleConfirmed": false
+        }
+      ]
     }
   ]
 }

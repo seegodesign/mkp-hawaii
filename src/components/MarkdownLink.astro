@@ -1,0 +1,7 @@
+---
+import { safeLink } from '../lib/page-paths';
+import { externalLinkAttributes } from '../lib/link-attributes';
+interface Props { url?: string; }
+const href = safeLink(Astro.props.url);
+---
+<a href={href} {...externalLinkAttributes(href, Astro.url.origin)}><slot /></a>

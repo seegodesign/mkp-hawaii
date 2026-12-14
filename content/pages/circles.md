@@ -3,7 +3,7 @@ _template: circles
 title: Circles & I-Groups | ManKind Project Hawaii
 heading: Hawaii Men's Circles
 description: Men’s Circles are designed to provide you with regular support, accountability, and emotional growth to successfully navigate the challenges of your daily life.
-heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
+heroImage: /uploads/mens-circle.png
 howItWorks:
   - title: We meet regularly
     icon: calendar

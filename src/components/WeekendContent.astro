@@ -1,4 +1,6 @@
 ---
+import MarkdownLink from './MarkdownLink.astro';
+import { externalLinkAttributes } from '../lib/link-attributes';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { tinaField } from "@tinacms/astro";
@@ -50,18 +52,19 @@ const registrationUrl = data.registrationUrl || contactUrl;
       </a>
     </Hero>
 
-    <section id="explore" class="intro-columns" aria-label="About the New Warrior Training Adventure">
+    <section id="explore" class="intro-columns nw-invitation" aria-labelledby="invitation-title">
       <div class="container intro-columns-inner">
+        <h2 id="invitation-title">The Invitation</h2>
         <article>
-          <h2>About the weekend</h2>
+          <h3>About the weekend</h3>
           <div data-tina-field={tinaField(data, "aboutWeekend")}>
-            <TinaMarkdown content={data.aboutWeekend} />
+            <TinaMarkdown components={{ a: MarkdownLink }} content={data.aboutWeekend} />
           </div>
         </article>
         <article>
-          <h2>Weekends in Hawaii</h2>
+          <h3>Weekends in Hawaii</h3>
           <div data-tina-field={tinaField(data, "weekendsInHawaii")}>
-            <TinaMarkdown content={data.weekendsInHawaii} />
+            <TinaMarkdown components={{ a: MarkdownLink }} content={data.weekendsInHawaii} />
           </div>
         </article>
       </div>
@@ -109,9 +112,7 @@ const registrationUrl = data.registrationUrl || contactUrl;
           </div>
           <a
             class="button button-navy"
-            href={registrationUrl}
-            target={data.registrationUrl ? "_blank" : undefined}
-            rel={data.registrationUrl ? "noopener noreferrer" : undefined}
+            href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
             data-tina-field={tinaField(data, "registrationUrl")}
           >
             {data.registrationUrl ? "Enroll in the weekend" : "Ask about enrollment"}
@@ -280,9 +281,7 @@ const registrationUrl = data.registrationUrl || contactUrl;
           <div class="nw-next-action">
             <a
               class="nw-button nw-button-yellow"
-              href={registrationUrl}
-              target={data.registrationUrl ? "_blank" : undefined}
-              rel={data.registrationUrl ? "noopener noreferrer" : undefined}
+              href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
             >
               {data.registrationUrl
                 ? "Register for the Weekend"
@@ -302,7 +301,7 @@ const registrationUrl = data.registrationUrl || contactUrl;
   </main>
   <SiteFooter />
   <div class="nw-mobile-cta" aria-label="Take the next step">
-    <a href={contactUrl}>
+    <a href={contactUrl} {...externalLinkAttributes(contactUrl, Astro.url.origin)}>
       Let's talk <span aria-hidden="true">↗</span>
     </a>
     <a class="nw-button nw-button-yellow" href="#upcoming">

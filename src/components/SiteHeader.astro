@@ -1,4 +1,5 @@
 ---
+import { externalLinkAttributes } from '../lib/link-attributes';
 import '../styles/globals.css';
 import '../styles/system.css';
 import { getNavigation } from '../lib/tina/custom-pages';
@@ -20,14 +21,14 @@ const isActive = (url: string) => url.replace(/\/$/, '') === currentPath.replace
     </a>
     <nav class="desktop-nav" aria-label="Main navigation" data-tina-field={tinaField(navigation, 'headerLinks')}>
       {headerLinks.map((link) => link && (
-        <a href={safeLink(link.url)} class:list={{ active: isActive(link.url), button: link.button, 'header-cta': link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
+        <a href={safeLink(link.url)} {...externalLinkAttributes(safeLink(link.url), Astro.url.origin)} class:list={{ active: isActive(link.url), button: link.button, 'header-cta': link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
       ))}
     </nav>
     <details class="mobile-menu">
       <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
       <nav aria-label="Mobile navigation" data-tina-field={tinaField(navigation, 'headerLinks')}>
         {headerLinks.map((link) => link && (
-          <a href={safeLink(link.url)} class:list={{ active: isActive(link.url), button: link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
+          <a href={safeLink(link.url)} {...externalLinkAttributes(safeLink(link.url), Astro.url.origin)} class:list={{ active: isActive(link.url), button: link.button }} aria-current={isActive(link.url) ? 'page' : undefined} data-tina-field={tinaField(link, 'label')}>{link.label}</a>
         ))}
       </nav>
     </details>

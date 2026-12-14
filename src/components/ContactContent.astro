@@ -1,4 +1,5 @@
 ---
+import { externalLinkAttributes } from '../lib/link-attributes';
 import { tinaField } from "@tinacms/astro";
 import { safeLink } from "../lib/page-paths";
 import type { ContactPage } from "../lib/tina/data";
@@ -69,7 +70,7 @@ const { data } = Astro.props;
           <article class="contact-path" data-tina-field={tinaField(path)}>
             <h3 data-tina-field={tinaField(path, "title")}>{path.title}</h3>
             <p data-tina-field={tinaField(path, "description")}>{path.description}</p>
-            <a class="text-link" href={safeLink(path.url)} data-tina-field={tinaField(path, "label")}>
+            <a class="text-link" href={safeLink(path.url)} {...externalLinkAttributes(safeLink(path.url), Astro.url.origin)} data-tina-field={tinaField(path, "label")}>
               {path.label} <span aria-hidden="true">→</span>
             </a>
           </article>

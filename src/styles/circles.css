@@ -7,15 +7,24 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  background: var(--cream);
+  background: var(--color-surface-inverse);
+}
+.circles-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 1;
+  height: calc(var(--seam-depth) + 1px);
+  background: var(--color-surface-page);
+  mask: url("/textures/paper-tear-horizontal.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 .circles-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--bg-scrim-left-light);
-  transform: scaleX(-1);
+  background: var(--bg-scrim-right);
   pointer-events: none;
 }
 .circles-hero-inner {
@@ -29,14 +38,14 @@
 }
 .circles-hero h1 {
   max-width: 560px;
-  color: var(--navy);
+  color: var(--color-text-inverse);
   font-size: var(--text-hero);
   line-height: 1.06;
   text-wrap: balance;
 }
 .circles-hero-copy > p {
   max-width: 440px;
-  color: var(--text);
+  color: var(--color-text-inverse-muted);
   font-size: var(--text-lead);
 }
 .circles-hero .yellow-rule {
@@ -170,29 +179,23 @@
   font-size: var(--text-lead);
 }
 .circles-open-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
   list-style: none;
   padding: 0;
   margin: 0;
 }
 .circles-open-group {
   display: grid;
-  grid-template-columns: var(--space-24) minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  justify-items: start;
   gap: var(--space-8);
   padding: var(--space-8);
   border-inline-start: var(--space-1) solid var(--color-action-secondary);
   background: var(--color-surface-page);
-}
-.circles-open-group + .circles-open-group {
-  margin-top: var(--space-6);
-}
-.circles-open-day {
-  padding: var(--space-4);
-  background: var(--color-action-primary);
-  color: var(--color-action-primary-text);
-  font-size: var(--text-title);
-  font-weight: 700;
-  text-align: center;
 }
 .circles-open-details {
   min-width: 0;
@@ -278,6 +281,9 @@
   .circles-open-heading {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+  .circles-open-groups {
+    grid-template-columns: 1fr;
   }
   .circles-open-group {
     grid-template-columns: minmax(0, 1fr);

@@ -1,4 +1,6 @@
 ---
+import MarkdownLink from './MarkdownLink.astro';
+import { externalLinkAttributes } from '../lib/link-attributes';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { tinaField } from "@tinacms/astro";
@@ -43,7 +45,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
     }}
   >
     <div slot="description" class="hero-description" data-tina-field={tinaField(data, "body")}>
-      <TinaMarkdown content={data.body} />
+      <TinaMarkdown components={{ a: MarkdownLink }} content={data.body} />
     </div>
     <a class="button" href="/contact/">
       Get Involved <Icon name="arrow" />
@@ -54,13 +56,13 @@ const valueIcons: Record<string, typeof UsersRound> = {
       <article>
         <h2>What is MKP?</h2>
         <div data-tina-field={tinaField(data, "aboutMkp")}>
-          <TinaMarkdown content={data.aboutMkp} />
+          <TinaMarkdown components={{ a: MarkdownLink }} content={data.aboutMkp} />
         </div>
       </article>
       <article>
         <h2>Why we exist</h2>
         <div data-tina-field={tinaField(data, "whyWeExist")}>
-          <TinaMarkdown content={data.whyWeExist} />
+          <TinaMarkdown components={{ a: MarkdownLink }} content={data.whyWeExist} />
         </div>
       </article>
     </div>
@@ -99,29 +101,30 @@ const valueIcons: Record<string, typeof UsersRound> = {
       })}
     </ul>
   </section>
-  <section class="offering offering--circles" id="circles" aria-labelledby="circles-title">
-    <div class="offering-copy">
-      <h2 id="circles-title" data-tina-field={tinaField(data, "circlesHeading")}>
-        {data.circlesHeading}
-      </h2>
-      <div class="yellow-rule"></div>
-      <p data-tina-field={tinaField(data, "circlesDescription")}>
-        {data.circlesDescription}
-      </p>
-      <a class="button button-navy" href="/circles/">
-        Explore Men’s Circles <Icon name="arrow" />
-      </a>
-    </div>
-    <div class="offering-visual">
-      <img
-        class="offering-photo"
-        src={data.circlesImage || "/uploads/heros/circles.avif"}
-        alt={data.circlesImageAlt || "An overhead view of a group lying in concentric circles on sunlit grass"}
-        width="1672"
-        height="941"
-        loading="lazy"
-        data-tina-field={tinaField(data, "circlesImage")}
-      />
+  <section class="home-circles" id="circles" aria-labelledby="circles-title">
+    <div class="container home-circles-inner">
+      <div class="home-circles-copy">
+        <h2 id="circles-title" data-tina-field={tinaField(data, "circlesHeading")}>
+          {data.circlesHeading}
+        </h2>
+        <p data-tina-field={tinaField(data, "circlesDescription")}>
+          {data.circlesDescription}
+        </p>
+        <a class="button" href="/circles/">
+          Explore Men’s Circles <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="home-circles-visual">
+        <img
+          class="home-circles-photo"
+          src={data.circlesImage || "/uploads/heros/circles.avif"}
+          alt={data.circlesImageAlt || "An overhead view of a group lying in concentric circles on sunlit grass"}
+          width="1672"
+          height="941"
+          loading="lazy"
+          data-tina-field={tinaField(data, "circlesImage")}
+        />
+      </div>
     </div>
   </section>
   <section class="offering weekend" id="weekend" aria-labelledby="weekend-title">
@@ -185,7 +188,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
                     <dd>{event.contactName}</dd>
                   </div>
                 </dl>
-                <a class="text-link event-contact" href={event.contactUrl || contactUrl}>
+                <a class="text-link event-contact" href={event.contactUrl || contactUrl} {...externalLinkAttributes(event.contactUrl || contactUrl, Astro.url.origin)}>
                   Ask about this event <Icon name="arrow" />
                 </a>
               </article>
@@ -218,9 +221,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
                 class="card testimonial-card"
                 data-tina-field={tinaField(story)}
               >
-                <span class="quote-mark" aria-hidden="true">
-                  “
-                </span>
                 <blockquote>
                   <p>“{story.quote}”</p>
                 </blockquote>
@@ -242,7 +242,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
                 {video.url ? (
                   <a
                     class="video-preview"
-                    href={video.url}
+                    href={video.url} {...externalLinkAttributes(video.url, Astro.url.origin)}
                     aria-label={`Watch ${video.title}`}
                   >
                     {video.poster && (

@@ -1,4 +1,6 @@
 ---
+import MarkdownLink from './MarkdownLink.astro';
+import { externalLinkAttributes } from '../lib/link-attributes';
 import { tinaField } from '@tinacms/astro';
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import type { CustomPage } from '../lib/tina/custom-pages';
@@ -31,19 +33,19 @@ const { data } = Astro.props;
           )}
           <div class="custom-section-copy">
             <h2 data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
-            {'body' in section && <div class="custom-prose" data-tina-field={tinaField(section, 'body')}><TinaMarkdown content={section.body} /></div>}
+            {'body' in section && <div class="custom-prose" data-tina-field={tinaField(section, 'body')}><TinaMarkdown components={{ a: MarkdownLink }} content={section.body} /></div>}
             {section.__typename === 'CustomPageSectionsFaq' && (
               <div class="custom-faq" data-tina-field={tinaField(section, 'questions')}>
                 {section.questions?.map((item) => item && (
                   <details class="disclosure">
                     <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
-                    <div class="disclosure-body custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown content={item.answer} /></div>
+                    <div class="disclosure-body custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown components={{ a: MarkdownLink }} content={item.answer} /></div>
                   </details>
                 ))}
               </div>
             )}
             {section.__typename === 'CustomPageSectionsCallToAction' && safeLink(section.url) && (
-              <a class="button button-navy" href={safeLink(section.url)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
+              <a class="button button-navy" href={safeLink(section.url)} {...externalLinkAttributes(safeLink(section.url), Astro.url.origin)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
             )}
           </div>
         </div>
