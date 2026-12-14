@@ -3,11 +3,19 @@
     {
       "island": "Kauai",
       "circleCount": 1,
-      "locations": "Kapaa",
+      "locations": "Kapa'a",
       "name": "Adam Marchacos",
       "email": "adammarchacos@gmail.com",
       "phone": "(808) 977-2334",
-      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/kauai/"
+      "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/kauai/",
+      "circles": [
+        {
+          "name": "Banyan Brothers",
+          "location": "Kapa'a",
+          "schedule": "Contact the coordinator for the current schedule.",
+          "scheduleConfirmed": false
+        }
+      ]
     },
     {
       "island": "Maui",

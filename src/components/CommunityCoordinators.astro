@@ -26,44 +26,25 @@ const directory = await getCommunityCoordinators();
         </div>
         <div class="circles-directory-island">
           <h3 data-tina-field={tinaField(coordinator, "island")}>{coordinator.island}</h3>
-          <div class="circles-count">
-            {hasCount && (
-              <p data-tina-field={tinaField(coordinator, "circleCount")}>
-                {count} active {count === 1 ? "circle" : "circles"}
-              </p>
-            )}
-            <p data-tina-field={tinaField(coordinator, "locations")}>
-              {locations
-                ? `Active ${count === 1 ? "circle" : "circles"} in ${locations.replace(/[.。]+$/, "")}.`
-                : "Contact the island coordinator for current circle locations."}
-            </p>
-          </div>
         </div>
         <div class="circles-directory-details">
           {showCircleListings && Boolean(coordinator.circles?.length) && (
             <div class="circles-named-groups">
-              {coordinator.circles?.some((circle) => circle && !circle.scheduleConfirmed) && (
-                <p class="circles-schedule-note">Unconfirmed schedules from the previous site. Contact the coordinator before attending.</p>
-              )}
               <ul role="list" data-tina-field={tinaField(coordinator, "circles")}>
                 {coordinator.circles?.map((circle) => circle && (
                   <li data-tina-field={tinaField(circle)}>
-                    <h4 data-tina-field={tinaField(circle, "name")}>{circle.name}</h4>
-                    <p data-tina-field={tinaField(circle, "location")}>{circle.location}</p>
+                    <h4 data-tina-field={tinaField(circle, "name")}>{circle.name} ({circle.location})</h4>
                     <p data-tina-field={tinaField(circle, "schedule")}>
-                      {!circle.scheduleConfirmed && "Previously listed: "}{circle.schedule}
+                      {circle.schedule}
                     </p>
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          <p class="circles-coordinator-name">
-            Coordinator: <span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span>
-          </p>
           <div class="circles-directory-links">
             <a class="text-link" href={email} data-tina-field={tinaField(coordinator, "email")}>
-              Contact the {coordinator.island} coordinator <Icon name="arrow" />
+              <span>Contact <span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span></span> <Icon name="arrow" />
             </a>
             <a href={phone} data-tina-field={tinaField(coordinator, "phone")}>{coordinator.phone}</a>
             {showSourceLinks && source && <a href={source} {...externalLinkAttributes(source, Astro.url.origin)} data-tina-field={tinaField(coordinator, "sourceUrl")}>Island listing <span aria-hidden="true">↗</span></a>}
@@ -101,17 +82,9 @@ const directory = await getCommunityCoordinators();
   line-height: 1.3;
   color: var(--color-text-heading);
 }
-.circles-count {
-  margin-top: var(--space-3);
-  color: var(--color-text-emphasis);
-}
 .circles-directory-details {
   grid-column: 1 / -1;
   min-width: 0;
-}
-.circles-coordinator-name {
-  margin-top: var(--space-4);
-  color: var(--color-text-muted);
 }
 .circles-named-groups ul {
   list-style: none;
@@ -126,10 +99,6 @@ const directory = await getCommunityCoordinators();
   margin: 0 0 var(--space-1);
   font-size: var(--text-body);
   color: var(--color-text-heading);
-}
-.circles-directory .circles-schedule-note {
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
 }
 .circles-directory-links {
   display: flex;

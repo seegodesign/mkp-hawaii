@@ -1,9 +1,17 @@
 ---
+<<<<<<< HEAD
 title: 'ManKind Project Hawaii | Brotherhood, Growth & Connection'
 heading: You don't have to figure it out alone!
 heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
 aboutMkp: |
   The ManKind Project is **men’s community for the 21st Century**. MKP is a nonprofit training and education organization with three decades of proven success hosting **life-changing experiential personal development programs** for men. MKP supports a global network of peer-facilitated men’s groups and supports men in leading lives of **integrity, authenticity, and service**.
+=======
+title: 'ManKind Project Hawaiʻi | Brotherhood, Growth & Connection'
+heading: You don't have to figure it out alone dude!
+heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
+aboutMkp: |
+  The ManKind Project is **men’s community for the 21st Century**. MKP USA is a nonprofit training and education organization with three decades of proven success hosting **life-changing experiential personal development programs** for men. MKP supports a global network of peer-facilitated men’s groups and supports men in leading lives of **integrity, authenticity, and service**.
+>>>>>>> 16030ec342a2f1250b8dbf223315dcd3e2448c5f
 whyWeExist: |
   We believe that **emotionally mature, powerful, compassionate, and purpose-driven men** will help heal some of our society’s deepest wounds. We support the powerful brilliance of men and we are willing to look at, and **take full responsibility** for, the pain we are also capable of creating – and suffering. We care deeply about **men, our families, communities, and the planet**.
 valuesHeading: ''
@@ -33,7 +41,11 @@ events:
     time: Time to be confirmed · HST
     location: Hawaii · venue to be confirmed
     description: 'A weekend of personal growth, honest conversation, and connection with other men.'
+<<<<<<< HEAD
     contactName: Hawaii team · individual contact to be confirmed
+=======
+    contactName: Hawaiʻi team · individual contact to be confirmed
+>>>>>>> 16030ec342a2f1250b8dbf223315dcd3e2448c5f
     contactUrl: /contact/
   - title: Community Connection Circle
     date: Date to be confirmed
