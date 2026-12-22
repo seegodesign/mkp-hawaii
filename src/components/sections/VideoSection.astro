@@ -1,0 +1,43 @@
+---
+import { tinaField } from '@tinacms/astro';
+import { Play } from '@lucide/astro';
+import type { SectionOf } from '../../lib/sections';
+import SectionFrame from './SectionFrame.astro';
+interface Props { section: SectionOf<'Video'>; headingId: string; }
+const { section, headingId } = Astro.props;
+const videoId = /^\d+$/.test(section.vimeoId || '') ? section.vimeoId : undefined;
+---
+<SectionFrame section={section} headingId={headingId}>
+  <h2 id={headingId} data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+  {section.introduction && <p class="section-introduction" data-tina-field={tinaField(section, 'introduction')}>{section.introduction}</p>}
+  {videoId && <section-video class="section-video" data-tina-field={tinaField(section, 'vimeoId')}>
+    <a class="section-video-start" href={`https://vimeo.com/${videoId}`} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${section.heading}`}>
+      {section.poster && <img src={section.poster} alt="" width="1280" height="720" loading="lazy" data-tina-field={tinaField(section, 'poster')} />}
+      <span class="section-video-play"><Play size={24} stroke-width={2} aria-hidden="true" /> Watch video</span>
+    </a>
+    <template>
+      <iframe src={`https://player.vimeo.com/video/${videoId}?dnt=1&autoplay=1`} title={section.heading} width="1280" height="720" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" tabindex="0" />
+    </template>
+  </section-video>}
+</SectionFrame>
+
+<script>
+  class SectionVideo extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', this.play);
+    }
+    disconnectedCallback() {
+      this.removeEventListener('click', this.play);
+    }
+    private play = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target instanceof Element ? event.target.closest('a.section-video-start') : null;
+      const template = this.querySelector('template');
+      if (!trigger || !template) return;
+      event.preventDefault();
+      this.replaceChildren(template.content.cloneNode(true));
+      this.querySelector('iframe')?.focus();
+    };
+  }
+  if (!customElements.get('section-video')) customElements.define('section-video', SectionVideo);
+</script>

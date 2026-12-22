@@ -1,0 +1,24 @@
+---
+import { tinaField } from '@tinacms/astro';
+import { sectionAppearance, type PageSection } from '../../lib/sections';
+
+interface Props {
+  section: Exclude<PageSection, { __typename: 'PageContactSectionsConnection' }>;
+  headingId: string;
+  sectionId?: string;
+  className?: string;
+  innerClass?: string;
+  variant?: 'default' | 'contact-coordinators';
+}
+const { section, headingId, sectionId, className, innerClass, variant = 'default' } = Astro.props;
+---
+<section
+  id={sectionId}
+  class:list={[variant === 'contact-coordinators' ? 'contact-coordinators' : 'custom-section', className, sectionAppearance(section)]}
+  aria-labelledby={headingId}
+  data-tina-field={tinaField(section)}
+>
+  <div class:list={['container', innerClass]}>
+    <slot />
+  </div>
+</section>

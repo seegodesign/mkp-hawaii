@@ -3,6 +3,7 @@ import MarkdownLink from './MarkdownLink.astro';
 import { externalLinkAttributes } from '../lib/link-attributes';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import { sectionElementId } from "../lib/section-ids";
 import { tinaField } from "@tinacms/astro";
 import type { WeekendPage } from '../lib/tina/data';
 import SiteHeader from "./SiteHeader.astro";
@@ -17,11 +18,16 @@ const { data } = Astro.props;
 const expectationIcons = [CalendarDays, Users, HandCoins];
 const contactUrl = data.contactUrl || "/contact/";
 const registrationUrl = data.registrationUrl || contactUrl;
+const hasInvitation = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsInvitation");
+const hasEvent = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsEvent");
+const hasBooking = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsBooking");
+const upcomingUrl = hasBooking ? "#booking" : hasEvent ? "#upcoming" : contactUrl;
+const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
 ---
 
 <SiteHeader active="weekend" />
 <div class="nw-page">
-  <main id="main-content">
+  <main data-tina-field={tinaField(data, "sections")} id="main-content">
     <Hero
       variant="weekend"
       parallax
@@ -47,265 +53,278 @@ const registrationUrl = data.registrationUrl || contactUrl;
       <p slot="description" class="nw-hero-description" data-tina-field={tinaField(data, "description")}>
         {data.description}
       </p>
-      <a href="#explore" class="nw-button nw-button-yellow">
+      <a href={exploreUrl} {...externalLinkAttributes(exploreUrl, Astro.url.origin)} class="nw-button nw-button-yellow">
         Explore the Weekend <WeekendIcon name="down" />
       </a>
     </Hero>
-
-    <section id="explore" class="intro-columns nw-invitation" aria-labelledby="invitation-title">
-      <div class="container intro-columns-inner">
-        <h2 id="invitation-title">The Invitation</h2>
-        <article>
-          <h3>About the weekend</h3>
-          <div data-tina-field={tinaField(data, "aboutWeekend")}>
-            <TinaMarkdown components={{ a: MarkdownLink }} content={data.aboutWeekend} />
-          </div>
-        </article>
-        <article>
-          <h3>Weekends in Hawaii</h3>
-          <div data-tina-field={tinaField(data, "weekendsInHawaii")}>
-            <TinaMarkdown components={{ a: MarkdownLink }} content={data.weekendsInHawaii} />
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section
-      id="expect"
-      class="container nw-section nw-expect"
-      aria-labelledby="expect-title"
-    >
-      <div class="nw-section-heading">
-        <h2 id="expect-title">What to expect</h2>
-      </div>
-      <div class="nw-expect-grid" data-tina-field={tinaField(data, "logistics")}>
-        {data.logistics?.map((item, i) => {
-          if (!item) return null;
-          const Icon = expectationIcons[i] ?? CalendarDays;
+    {data.sections?.map((section, sectionIndex) => {
+      if (!section) return null;
+      const id = (base: string) => sectionElementId(data.sections, sectionIndex, base);
+      switch (section.__typename) {
+        case "PageWeekendSectionsInvitation":
           return (
-            <article class="card" data-tina-field={tinaField(item)}>
-              <Icon size={24} stroke-width={2} aria-hidden="true" focusable="false" />
-              <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
-              <p data-tina-field={tinaField(item, "description")}>{item.description}</p>
-            </article>
-          );
-        })}
-      </div>
-      <div class="nw-expect-invitation">
-        <a href="#upcoming" class="nw-text-link">
-          Find your next step <WeekendIcon />
-        </a>
-      </div>
-    </section>
-
-    <section id="upcoming" class="nw-event-strip" aria-labelledby="upcoming-title">
-      <div class="container nw-section">
-        <h2 id="upcoming-title">Next Hawaii weekend</h2>
-        <div class="nw-event-strip-details">
-          <div>
-            <h3 data-tina-field={tinaField(data, "dates")}>{data.dates}</h3>
-            <p data-tina-field={tinaField(data, "location")}>{data.location}</p>
-          </div>
-          <div>
-            <p data-tina-field={tinaField(data, "cost")}>{data.cost}</p>
-            <p data-tina-field={tinaField(data, "status")}>{data.status}</p>
-          </div>
-          <a
-            class="button button-navy"
-            href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
-            data-tina-field={tinaField(data, "registrationUrl")}
-          >
-            {data.registrationUrl ? "Enroll in the weekend" : "Ask about enrollment"}
-            <WeekendIcon />
-          </a>
-        </div>
-        {Boolean(data.weekendContacts?.length) && (
-          <div class="nw-event-enrollment">
-            <h3 id="nw-contacts-title">Talk with the enrollment team</h3>
-            <ul class="nw-enrollment-contacts" data-tina-field={tinaField(data, "weekendContacts")}>
-              {data.weekendContacts?.map((person) => person && (
-                <li data-tina-field={tinaField(person)}>
-                  <h4 data-tina-field={tinaField(person, "name")}>
-                    {person.name?.trim().split(/\s+/)[0]}
-                  </h4>
-                  {person.email && (
-                    <a href={`mailto:${person.email}`} data-tina-field={tinaField(person, "email")}>
-                      {person.email}
-                    </a>
-                  )}
-                  {person.phone && (
-                    <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`} data-tina-field={tinaField(person, "phone")}>
-                      {person.phone}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </section>
-
-    <section id="stories" class="nw-stories" aria-labelledby="stories-title">
-      <div class="container nw-section">
-        <div class="nw-section-heading">
-          <div>
-            <h2
-              id="stories-title"
-              data-tina-field={tinaField(data, "storiesHeading")}
-            >
-              {data.storiesHeading}
-            </h2>
-          </div>
-        </div>
-        <div
-          class="nw-stories-grid"
-          data-tina-field={tinaField(data, "stories")}
-        >
-          {data.stories?.map(
-            (story) =>
-              story && (
-                <article class="card card--photo nw-story" data-tina-field={tinaField(story)}>
-                  <div
-                    class="nw-story-video"
-                    data-tina-field={tinaField(story, "vimeoId")}
-                  >
-                    {/^\d+$/.test(story.vimeoId || "") && (
-                      <iframe
-                        src={`https://player.vimeo.com/video/${story.vimeoId}?dnt=1`}
-                        title={story.title}
-                        width="540"
-                        height="540"
-                        loading="lazy"
-                        allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share"
-                        allowfullscreen
-                        referrerpolicy="strict-origin-when-cross-origin"
-                      />
-                    )}
-                  </div>
-                  <div class="nw-story-copy">
-                    <h3
-                      class="nw-story-title"
-                      data-tina-field={tinaField(story, "title")}
-                    >
-                      {story.title}
-                    </h3>
+            <section id={id("explore")} class="intro-columns nw-invitation" aria-labelledby={id("invitation-title")} data-tina-field={tinaField(section)}>
+              <div class="container intro-columns-inner">
+                <h2 id={id("invitation-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+                <article>
+                  <h3 data-tina-field={tinaField(section, "aboutHeading")}>{section.aboutHeading}</h3>
+                  <div data-tina-field={tinaField(section, "aboutWeekend")}>
+                    <TinaMarkdown components={{ a: MarkdownLink }} content={section.aboutWeekend} />
                   </div>
                 </article>
-              ),
-          )}
-        </div>
-      </div>
-    </section>
-
-    <section class="container nw-section" aria-labelledby="practical-title">
-      <div class="nw-section-heading">
-        <h2 id="practical-title">Logistics and costs</h2>
-      </div>
-      <div class="nw-practical-grid">
-        <article class="card card--inverse">
-          <h3>Logistics</h3>
-          <ul data-tina-field={tinaField(data, "practicalLogistics")}>
-            {data.practicalLogistics?.map(
-              (detail) => detail && <li>{detail}</li>,
-            )}
-          </ul>
-        </article>
-        <article class="card card--inverse">
-          <h3>Costs</h3>
-          <ul data-tina-field={tinaField(data, "practicalCosts")}>
-            {data.practicalCosts?.map((detail) => detail && <li>{detail}</li>)}
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section
-      id="booking"
-      class="container nw-upcoming"
-      aria-labelledby="booking-title"
-    >
-      <div class="nw-upcoming-heading">
-        <h2 id="booking-title">Your next adventure.</h2>
-        <p>Join us for the next New Warrior Training Adventure in Hawaii.</p>
-      </div>
-      <div class="card card--media nw-next-weekend" id="registration-details">
-        <div class="nw-next-photo">
-          <img
-            src={data.heroImage}
-            alt="Men gathered together on a lawn overlooking the Hawaii coast"
-            width="1208"
-            height="877"
-            loading="lazy"
-            data-tina-field={tinaField(data, "heroImage")}
-          />
-          <div class="nw-next-photo-caption">
-            <span>Show up as you are.</span>
-            <strong>Discover what’s possible.</strong>
-          </div>
-        </div>
-        <div class="nw-next-booking">
-          <div class="nw-next-date">
-            <h3 data-tina-field={tinaField(data, "dates")}>{data.dates}</h3>
-            <div class="nw-next-location">
-              <WeekendIcon name="pin" />
-              <span data-tina-field={tinaField(data, "location")}>
-                {data.location}
-              </span>
-            </div>
-          </div>
-          <div class="nw-next-offer">
-            <div class="nw-next-price">
-              <span class="nw-next-original">
-                <span class="sr-only">Regular price </span>
-                <s>$895</s>
-              </span>
-              <strong data-tina-field={tinaField(data, "cost")}>
-                {data.cost}
-              </strong>
-              <span>per person</span>
-            </div>
-            <p
-              class="nw-next-saving"
-              data-tina-field={tinaField(data, "status")}
+                <article>
+                  <h3 data-tina-field={tinaField(section, "hawaiiHeading")}>{section.hawaiiHeading}</h3>
+                  <div data-tina-field={tinaField(section, "weekendsInHawaii")}>
+                    <TinaMarkdown components={{ a: MarkdownLink }} content={section.weekendsInHawaii} />
+                  </div>
+                </article>
+              </div>
+            </section>
+          );
+        case "PageWeekendSectionsExpectations":
+          return (
+            <section
+              id={id("expect")}
+              class="container nw-section nw-expect"
+              aria-labelledby={id("expect-title")}
+              data-tina-field={tinaField(section)}
             >
-              {data.status}
-            </p>
-            <ul class="nw-next-inclusions">
-              <li>
-                <WeekendIcon name="check" /> Includes integration training
-              </li>
-              <li>Includes nudity</li>
-            </ul>
-          </div>
-          <div class="nw-next-action">
-            <a
-              class="nw-button nw-button-yellow"
-              href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
+              <div class="nw-section-heading">
+                <h2 id={id("expect-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+              </div>
+              <div class="nw-expect-grid" data-tina-field={tinaField(section, "logistics")}>
+                {section.logistics?.map((item, i) => {
+                  if (!item) return null;
+                  const Icon = expectationIcons[i] ?? CalendarDays;
+                  return (
+                    <article class="card" data-tina-field={tinaField(item)}>
+                      <Icon size={24} stroke-width={2} aria-hidden="true" focusable="false" />
+                      <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+                      <p data-tina-field={tinaField(item, "description")}>{item.description}</p>
+                    </article>
+                  );
+                })}
+              </div>
+              <div class="nw-expect-invitation">
+                <a href={upcomingUrl} {...externalLinkAttributes(upcomingUrl, Astro.url.origin)} class="nw-text-link">
+                  Find your next step <WeekendIcon />
+                </a>
+              </div>
+            </section>
+          );
+        case "PageWeekendSectionsEvent":
+          return (
+            <section id={hasBooking ? undefined : id("upcoming")} class="container nw-event-strip" aria-labelledby={id("nw-contacts-title")} data-tina-field={tinaField(section)}>
+              <div>
+                {Boolean(section.weekendContacts?.length) && (
+                  <div class="nw-event-enrollment">
+                    <h2 id={id("nw-contacts-title")} data-tina-field={tinaField(section, "contactsHeading")}>{section.contactsHeading}</h2>
+                    <ul class="nw-enrollment-contacts" data-tina-field={tinaField(section, "weekendContacts")}>
+                      {section.weekendContacts?.map((person) => person && (
+                        <li data-tina-field={tinaField(person)}>
+                          <div class="nw-enrollment-photo" data-tina-field={tinaField(person, "photo")}>
+                            {person.photo ? (
+                              <img src={person.photo} alt={`Photo of ${person.name}`} loading="lazy" />
+                            ) : (
+                              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                <circle cx="50" cy="36" r="15" />
+                                <path d="M20 87c2-20 14-31 30-31s28 11 30 31" />
+                              </svg>
+                            )}
+                          </div>
+                          <div class="nw-enrollment-info">
+                          <h4 data-tina-field={tinaField(person, "name")}>
+                            {person.name?.trim().split(/\s+/)[0]}
+                          </h4>
+                          {person.email && (
+                            <a href={`mailto:${person.email}`} data-tina-field={tinaField(person, "email")}>
+                              {person.email}
+                            </a>
+                          )}
+                          {person.phone && (
+                            <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`} data-tina-field={tinaField(person, "phone")}>
+                              {person.phone}
+                            </a>
+                          )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        case "PageWeekendSectionsStories":
+          return (
+            <section id={id("stories")} class="nw-stories" aria-labelledby={id("stories-title")} data-tina-field={tinaField(section)}>
+              <div class="container nw-section">
+                <div class="nw-section-heading">
+                  <div>
+                    <h2
+                      id={id("stories-title")}
+                      data-tina-field={tinaField(section, "storiesHeading")}
+                    >
+                      {section.storiesHeading}
+                    </h2>
+                  </div>
+                </div>
+                <div
+                  class="nw-stories-grid"
+                  data-tina-field={tinaField(section, "stories")}
+                >
+                  {section.stories?.map(
+                    (story) =>
+                      story && (
+                        <article class="card card--photo nw-story" data-tina-field={tinaField(story)}>
+                          <div
+                            class="nw-story-video"
+                            data-tina-field={tinaField(story, "vimeoId")}
+                          >
+                            {/^\d+$/.test(story.vimeoId || "") && (
+                              <iframe
+                                src={`https://player.vimeo.com/video/${story.vimeoId}?dnt=1`}
+                                title={story.title}
+                                width="540"
+                                height="540"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share"
+                                allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                              />
+                            )}
+                          </div>
+                          <div class="nw-story-copy">
+                            <h3
+                              class="nw-story-title"
+                              data-tina-field={tinaField(story, "title")}
+                            >
+                              {story.title}
+                            </h3>
+                          </div>
+                        </article>
+                      ),
+                  )}
+                </div>
+              </div>
+            </section>
+          );
+        case "PageWeekendSectionsPractical":
+          return (
+            <section class="container nw-section" aria-labelledby={id("practical-title")} data-tina-field={tinaField(section)}>
+              <div class="nw-section-heading">
+                <h2 id={id("practical-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+              </div>
+              <div class="nw-practical-grid">
+                <article class="card card--inverse">
+                  <h3 data-tina-field={tinaField(section, "logisticsHeading")}>{section.logisticsHeading}</h3>
+                  <ul data-tina-field={tinaField(section, "practicalLogistics")}>
+                    {section.practicalLogistics?.map(
+                      (detail) => detail && <li>{detail}</li>,
+                    )}
+                  </ul>
+                </article>
+                <article class="card card--inverse">
+                  <h3 data-tina-field={tinaField(section, "costsHeading")}>{section.costsHeading}</h3>
+                  <ul data-tina-field={tinaField(section, "practicalCosts")}>
+                    {section.practicalCosts?.map((detail) => detail && <li>{detail}</li>)}
+                  </ul>
+                </article>
+              </div>
+            </section>
+          );
+        case "PageWeekendSectionsBooking":
+          return (
+            <section
+              id={id("booking")}
+              class="container nw-upcoming"
+              aria-labelledby={id("booking-title")}
+              data-tina-field={tinaField(section)}
             >
-              {data.registrationUrl
-                ? "Register for the Weekend"
-                : "Ask about registration"}{" "}
-              <WeekendIcon />
-            </a>
-            <p>
-              {data.registrationUrl
-                ? "Take the next step. Show up as you are."
-                : "Connect with the Hawaii team to reserve your place."}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+              {hasEvent && <span id={id("upcoming")}></span>}
+              <div class="nw-upcoming-heading">
+                <h2 id={id("booking-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+                <p data-tina-field={tinaField(section, "description")}>{section.description}</p>
+              </div>
+              <div class="card card--media nw-next-weekend" id={id("registration-details")} >
+                <div class="nw-next-photo">
+                  <img
+                    src={data.heroImage}
+                    alt="Men gathered together on a lawn overlooking the Hawaii coast"
+                    width="1208"
+                    height="877"
+                    loading="lazy"
+                    data-tina-field={tinaField(data, "heroImage")}
+                  />
+                  <div class="nw-next-photo-caption">
+                    <span>Show up as you are.</span>
+                    <strong>Discover what’s possible.</strong>
+                  </div>
+                </div>
+                <div class="nw-next-booking">
+                  <div class="nw-next-date">
+                    <h3 data-tina-field={tinaField(data, "dates")}>{data.dates}</h3>
+                    <div class="nw-next-location">
+                      <WeekendIcon name="pin" />
+                      <span data-tina-field={tinaField(data, "location")}>
+                        {data.location}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="nw-next-offer">
+                    <div class="nw-next-price">
+                      <span class="nw-next-original">
+                        <span class="sr-only">Regular price </span>
+                        <s>$895</s>
+                      </span>
+                      <strong data-tina-field={tinaField(data, "cost")}>
+                        {data.cost}
+                      </strong>
+                      <span>per person</span>
+                    </div>
+                    <p
+                      class="nw-next-saving"
+                      data-tina-field={tinaField(data, "status")}
+                    >
+                      {data.status}
+                    </p>
+                    <ul class="nw-next-inclusions">
+                      <li>
+                        <WeekendIcon name="check" /> Includes integration training
+                      </li>
+                      <li>Includes nudity</li>
+                    </ul>
+                  </div>
+                  <div class="nw-next-action">
+                    <a
+                      class="nw-button nw-button-yellow"
+                      href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
+                    >
+                      {data.registrationUrl
+                        ? "Register for the Weekend"
+                        : "Ask about registration"}{" "}
+                      <WeekendIcon />
+                    </a>
+                    <p>
+                      {data.registrationUrl
+                        ? "Take the next step. Show up as you are."
+                        : "Connect with the Hawaii team to reserve your place."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+      }
+    })}
   </main>
   <SiteFooter />
   <div class="nw-mobile-cta" aria-label="Take the next step">
     <a href={contactUrl} {...externalLinkAttributes(contactUrl, Astro.url.origin)}>
       Let's talk <span aria-hidden="true">↗</span>
     </a>
-    <a class="nw-button nw-button-yellow" href="#upcoming">
-      Upcoming weekend <WeekendIcon />
+    <a class="nw-button nw-button-yellow" href={upcomingUrl} {...externalLinkAttributes(upcomingUrl, Astro.url.origin)}>
+      {hasEvent || hasBooking ? "Upcoming weekend" : "Ask about the weekend"} <WeekendIcon />
     </a>
   </div>
 </div>

@@ -1,0 +1,15 @@
+---
+import { tinaField } from '@tinacms/astro';
+import type { SectionOf } from '../../lib/sections';
+import CommunityCoordinators from '../CommunityCoordinators.astro';
+import SectionFrame from './SectionFrame.astro';
+interface Props { section: SectionOf<'Coordinators'>; id: (base: string) => string; }
+const { section, id } = Astro.props;
+const contact = section.__typename === 'PageContactSectionsCoordinators';
+const headingId = id('coordinators-title');
+---
+<SectionFrame section={section} headingId={headingId} sectionId={id('community-coordinators')} variant={contact ? 'contact-coordinators' : 'default'}>
+  <h2 id={headingId} data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+  {section.description && <p class={contact ? 'contact-coordinators-intro' : 'section-directory-intro'} data-tina-field={tinaField(section, 'description')}>{section.description}</p>}
+  <CommunityCoordinators variant={contact ? 'strip' : 'directory'} showSourceLinks={section.showSourceLinks ?? true} showCircleListings={section.showCircleListings ?? false} />
+</SectionFrame>

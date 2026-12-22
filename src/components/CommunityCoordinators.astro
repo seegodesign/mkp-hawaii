@@ -6,24 +6,25 @@ import { safeLink } from "../lib/page-paths";
 import Icon from "./Icon.astro";
 import IslandOutline from "./IslandOutline.astro";
 
-interface Props { showSourceLinks?: boolean; showCircleListings?: boolean; }
-const { showSourceLinks = true, showCircleListings = false } = Astro.props;
+interface Props { showSourceLinks?: boolean; showCircleListings?: boolean; variant?: 'directory' | 'strip'; }
+const { showSourceLinks = true, showCircleListings = false, variant = 'directory' } = Astro.props;
 const directory = await getCommunityCoordinators();
 ---
-<ul class="circles-directory" role="list" data-tina-field={tinaField(directory, "coordinators")}>
+<ul class:list={["circles-directory", { "coordinator-strip": variant === 'strip' }]} role="list" data-tina-field={tinaField(directory, "coordinators")}>
   {directory.coordinators?.map((coordinator) => {
     if (!coordinator) return null;
-    const count = coordinator.circleCount;
-    const hasCount = typeof count === "number" && Number.isInteger(count) && count >= 0;
-    const locations = coordinator.locations?.trim();
     const email = safeLink(`mailto:${coordinator.email}?subject=${encodeURIComponent(`Men’s circles on ${coordinator.island}`)}`);
     const phone = safeLink(`tel:${coordinator.phone.replace(/[^+\d]/g, "")}`);
     const source = safeLink(coordinator.sourceUrl);
     return (
       <li class="circles-directory-row" data-tina-field={tinaField(coordinator)}>
-        <div class="circles-directory-map">
-          <IslandOutline island={coordinator.island} unframed />
-        </div>
+        {variant === 'strip' ? (
+          <div class="coordinator-photo" data-tina-field={tinaField(coordinator, 'photo')}>
+            {coordinator.photo ? <img src={coordinator.photo} alt={`Photo of ${coordinator.name}`} loading="lazy" /> : (
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="36" r="15" /><path d="M20 87c2-20 14-31 30-31s28 11 30 31" /></svg>
+            )}
+          </div>
+        ) : <div class="circles-directory-map"><IslandOutline island={coordinator.island} unframed /></div>}
         <div class="circles-directory-island">
           <h3 data-tina-field={tinaField(coordinator, "island")}>{coordinator.island}</h3>
         </div>
@@ -44,7 +45,7 @@ const directory = await getCommunityCoordinators();
           )}
           <div class="circles-directory-links">
             <a class="text-link" href={email} data-tina-field={tinaField(coordinator, "email")}>
-              <span>Contact <span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span></span> <Icon name="arrow" />
+              <span>{variant === 'directory' && 'Contact '}<span data-tina-field={tinaField(coordinator, "name")}>{coordinator.name}</span></span> <Icon name="arrow" />
             </a>
             <a href={phone} data-tina-field={tinaField(coordinator, "phone")}>{coordinator.phone}</a>
             {showSourceLinks && source && <a href={source} {...externalLinkAttributes(source, Astro.url.origin)} data-tina-field={tinaField(coordinator, "sourceUrl")}>Island listing <span aria-hidden="true">↗</span></a>}
@@ -111,6 +112,27 @@ const directory = await getCommunityCoordinators();
   font-size: var(--text-body);
   line-height: 1.7;
 }
+.coordinator-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.coordinator-strip .circles-directory-row {
+  display: block;
+}
+.coordinator-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sage);
+  color: var(--forest-light);
+  margin-bottom: var(--space-5);
+}
+.coordinator-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.coordinator-photo svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; }
+.coordinator-strip .circles-directory-links { margin-top: var(--space-2); }
+.coordinator-strip .circles-directory-links a { font-size: var(--text-small); }
+@media (max-width: 1000px) {
+  .coordinator-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
   .circles-directory {
     grid-template-columns: 1fr;
@@ -121,5 +143,10 @@ const directory = await getCommunityCoordinators();
     grid-template-columns: var(--island-map-size) minmax(0, 1fr);
     gap: var(--space-4);
   }
+  .coordinator-strip { grid-template-columns: 1fr; gap: var(--space-8); }
+  .coordinator-strip .circles-directory-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; }
+  .coordinator-photo { grid-row: span 2; margin: 0; }
+  .coordinator-strip .circles-directory-details { grid-column: 2; }
+  .coordinator-strip .circles-directory-links { margin-top: 0; }
 }
 </style>

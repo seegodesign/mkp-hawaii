@@ -1,0 +1,24 @@
+---
+import { tinaField } from '@tinacms/astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { SectionOf } from '../../lib/sections';
+import MarkdownLink from '../MarkdownLink.astro';
+import SectionFrame from './SectionFrame.astro';
+interface Props { section: SectionOf<'Faq'>; headingId: string; }
+const { section, headingId } = Astro.props;
+---
+<SectionFrame section={section} headingId={headingId}>
+  <div class="custom-section-copy">
+    <h2 id={headingId} data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+    <div class="custom-faq" data-tina-field={tinaField(section, 'faqItems')}>
+      {section.faqItems?.map((item) => item && (
+        <details class="disclosure">
+          <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
+          <div class="disclosure-body custom-prose" data-tina-field={tinaField(item, 'answer')}>
+            <TinaMarkdown components={{ a: MarkdownLink }} content={item.answer} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</SectionFrame>

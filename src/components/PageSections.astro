@@ -1,0 +1,11 @@
+---
+import type { PageSection } from '../lib/sections';
+import { sectionElementId } from '../lib/section-ids';
+import PageSectionContent from './PageSection.astro';
+import '../styles/sections.css';
+interface Props { sections: readonly (PageSection | null)[] | null | undefined; }
+const { sections } = Astro.props;
+---
+{sections?.map((section, index) => section && (
+  <PageSectionContent section={section} elementId={(base) => sectionElementId(sections, index, base)} />
+))}

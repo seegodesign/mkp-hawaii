@@ -1,6 +1,6 @@
 # MKP Hawaii
 
-Astro with TinaCMS. The five core pages live in `content/pages/*.md` under the protected **Pages** collection, with their own templates and editing fields in `tina/config.ts`. Clients can create additional pages in **Custom Pages** using reusable sections, and manage header and footer links through **Navigation**. Each page supports visual editing.
+Astro with TinaCMS. The five core pages live in `content/pages/*.md` under the protected **Pages** collection, with their templates and editing fields in `tina/core-pages.ts`. Editors compose the content below each core page's hero using sections. Clients can create additional pages in **Custom Pages** using reusable sections, and manage header and footer links through **Navigation**. Each page supports visual editing.
 
 ## Local editing
 
@@ -38,6 +38,12 @@ npm run check
 
 # Check custom page URL and CMS link validation.
 npm run test:pages
+
+# Check section anchors, shared block defaults, and editor validation.
+npm run test:sections
+
+# With the dev stack running, check shared blocks through Tina preview overlays.
+npm run test:sections:preview
 
 # Production build, after configuring TinaCloud below.
 npm run build
@@ -77,27 +83,59 @@ Commit content, uploaded media, schema changes, and `tina/tina-lock.json`. The a
 
 See [Tina's Astro guide](https://tina.io/docs/frameworks/astro) for adding more editable regions and [Astro's deployment docs](https://docs.astro.build/en/guides/deploy/) for hosting options.
 
+## Editing core page sections
+
+Open **Pages**, choose a core page, and expand **Page sections**. Add a section from that page's available types, edit its fields, drag entries to reorder them, or remove entries. The list order is the page order. Removing a section deletes its content when saved; adding another instance starts a new section. Existing content has been migrated into sections without changing the published copy or initial section order.
+
+| Page | Available sections |
+| --- | --- |
+| Home | About MKP, Our values, Men’s Circles, Weekend introduction, Upcoming events, Participant stories |
+| Circles | About our circles, How circles work, Open Circles, Island directory |
+| Weekend | The Invitation, What to expect, Enrollment team, Video stories, Logistics and costs, Weekend registration |
+| Contact & Get Involved | Email and ways to get involved, plus the shared block library below |
+| FAQ | Questions and answers, Contact invitation |
+
+Page titles, hero headings, descriptions, and hero images remain page-level fields. The Home hero introduction remains in **Body**. Weekend contact/registration links, dates, venue, price, and registration status also remain page-level fields. Coordinator records still live in **Community Coordinators**; directory sections control their placement and introductory copy.
+
+Sections use the existing page designs and support Tina click-to-edit and live preview. Sections can appear more than once; additional instances get distinct HTML IDs. The first instance retains the original fragment URLs, such as `/weekend/#upcoming`. Built-in hero and next-step links hide or use a fallback if their destination section is removed. Update editor-authored links, rich-text links, and inbound links separately when deleting a section they point to.
+
+Core section schemas live in `tina/core-pages.ts`. Custom Pages and Contact share the templates in `tina/sections.ts` and use `PageSections.astro` to render the components in `src/components/sections/`. Other core pages retain their specialized section renderers. Creation and deletion of the five core page documents remain disabled. After changing a schema, let Tina's running dev server regenerate its client, types, admin assets, and `tina/tina-lock.json`; do not hand-edit generated files.
+
+## Shared block library
+
+Custom Pages and Contact have the same visual section picker, with schematic thumbnails and labels that include each section's heading. Choose **Text**, **Image with text**, **Questions and answers**, **Call to action**, **Cards**, **Video**, or **Community coordinators**. Contact also keeps its original **Email and ways to get involved** section. New blocks start with editable heading defaults and empty content lists; no event logistics or testimonials are supplied automatically.
+
+Each shared block offers **Background** (original style, light, or navy), **Content width** (wide or reading), and **Vertical spacing** (standard or compact). Image/text sections also support left/right image position. Leaving appearance options unset keeps the existing section style, including the yellow call-to-action background and Contact's coordinator section. The native Contact email/community composition keeps its established layout. All blocks use square corners and the shared design tokens.
+
+Cards support a heading, rich text, and an optional link per card. Enter both link text and a valid URL to show the link. Videos accept a numeric Vimeo ID and optional poster image; the player loads only when the visitor activates **Watch video**. Without JavaScript, that link opens Vimeo. The player and FAQ shortcut behavior initialize again after Tina preview replacements and clean up their event listeners when removed.
+
+Community coordinator blocks read the existing **Community Coordinators** settings document. Their heading and introduction belong to the page; names, email addresses, telephone numbers, and circle schedules remain shared. Toggle source links and named-circle schedules independently for each directory block. Changes to coordinator records appear wherever the directory is used.
+
+Rich-text FAQ blocks store their questions in `faqItems` to avoid a GraphQL type collision with the core FAQ page's plain-text `questions`. Existing custom-page FAQ data must use `faqItems` when upgrading; move the old `questions` array intact rather than rewriting answers. The current custom-page content was checked during this migration. Picker diagrams are local original SVGs under `public/section-previews/`; they are editor assets and do not appear on public pages.
+
+`npm run test:sections` checks anchor behavior, picker assets, defaults, and field validation. With both dev servers running, `npm run test:sections:preview` tests every shared block and appearance combination, repeated/reordered/removed blocks, safe links, and editing annotations on Contact and the existing `new-page` custom document using unsaved overlays. It never saves content. Set `SECTIONS_TEST_ORIGIN` if Astro uses a different origin. If the test document is renamed, update the test's relative path.
+
 ## Weekend page
 
-Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, photographs, two-column introduction (about the weekend and weekends in Hawaii/around the world), What to expect highlights (duration, leadership and staff, investment), participant stories, contact URL, and event dates, venue, price, status, and booking URL. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
+Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, contact URL, and event dates, venue, price, status, and booking URL. Open **Page sections** for the two-column introduction (about the weekend and weekends in Hawaii/around the world), What to expect highlights (duration, leadership and staff, investment), participant stories, and logistics/costs. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
-The event strip after **What to expect** uses the existing weekend dates, location, cost, registration status, and booking URL. Its enrollment team uses **Weekend contacts**, displaying first names with clickable email and phone links.
+The **Weekend registration** section displays the dates, location, cost, registration status, and booking link. The **Enrollment team** section follows it and uses **Weekend contacts**, displaying first names, editable photos, and clickable email and phone links.
 
 Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details.
 
 Photographs are hosted locally as optimized WebP files under `public/uploads/weekend/`. `connection.webp` derives from the supplied community photo; `coast.webp` derives from the existing landscape.
 
-The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaii NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Pages → Weekend → Stories section heading** and **Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
+The stories section embeds Steve, Matt, and Michael's Vimeo videos from [the original Hawaii NWTA page](https://hawaii.mkpusa.org/new-warrior-training-adventure/). Edit **Pages → Weekend → Page sections → Video stories** to change the heading, captions, video IDs, and order. Enter only the numeric Vimeo ID. The players load lazily, preserve the source's square proportions, and use Vimeo's `dnt=1` setting.
 
 ## Home page community content
 
-Edit **Pages → Home → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
+Edit **Pages → Home → Page sections → Upcoming events** to replace each placeholder gathering with confirmed details, including the time zone and contact person. Remove past events from this list. Contact links accept web links, `mailto:` email links, or `tel:` telephone links.
 
-Replace the sample text under **Text testimonials** and add approved video links under **Video testimonials**. An empty video URL displays a noninteractive coming-soon panel; a populated URL opens the video destination. Add an optional preview image through the media picker. Enable **Testimonials are approved for publication** after replacing all sample material with approved stories. Instagram and Facebook links appear in the homepage footer.
+In the **Participant stories** section, replace the sample text under **Text testimonials** and add approved video links under **Video testimonials**. An empty video URL displays a noninteractive coming-soon panel; a populated URL opens the video destination. Add an optional preview image through the media picker. Enable **Testimonials are approved for publication** after replacing all sample material with approved stories. Instagram and Facebook links appear in the homepage footer.
 
 ## FAQ page
 
-Visit `/faq/`, linked from desktop and mobile navigation and both footers. In TinaCMS, open **Pages → FAQ** to edit the page title, heading, introduction, and **Questions and answers**. Add, remove, or drag entries to reorder them; each entry is labeled with its question. Answers are plain text: put each paragraph on its own line and start bullet lines with `- `. Content is stored in `content/pages/faq.md`, with live visual editing wired through the FAQ Tina island.
+Visit `/faq/`, linked from desktop and mobile navigation and both footers. In TinaCMS, open **Pages → FAQ** to edit the page title, heading, and introduction. Under **Page sections → Questions and answers**, add, remove, or drag question entries to reorder them; each entry is labeled with its question. Answers are plain text: put each paragraph on its own line and start bullet lines with `- `. Content is stored in `content/pages/faq.md`, with live visual editing wired through the FAQ Tina island.
 
 The page is seeded with the supplied MKP Hawaii overview and all 19 answers from the attachment. The attachment contained no question headings, so matching questions were inferred. Answers use native HTML details/summary controls, which work with keyboards and without JavaScript; multiple answers can remain open at once.
 
@@ -119,7 +157,7 @@ The Circles island directory also shows **Named circles and schedules**, editabl
 
 Open `/admin/index.html`, choose **Custom Pages**, and click **Create New**. Enter the page title and check **Filename**: `our-mission` creates `/our-mission/`. Use lowercase letters, numbers, and hyphens. Existing site URLs and system paths are reserved. The filename is the URL; changing the title later keeps the URL stable. Each filename must be unique. Nested folders are disabled for this collection.
 
-Add a search/sharing description, main heading, introduction, and an optional hero photograph. Use **Page sections** to add and reorder **Text**, **Image with text**, **Questions and answers**, and **Call to action** sections. Text and answers support rich text. Add descriptive alternative text for photographs. Save the page, then open it from the collection to edit with a live preview. New pages appear on the deployed site after the Git-triggered production build finishes; the production preview URL for a newly created page also needs that first build.
+Add a search/sharing description, main heading, introduction, and an optional hero photograph. Use **Page sections** to choose blocks from the visual picker, edit their content and appearance, and drag them into order. Text, FAQ answers, and card copy support rich text. Add descriptive alternative text for photographs. See **Shared block library** above for the seven available section types. Save the page, then open it from the collection to edit with a live preview. New pages appear on the deployed site after the Git-triggered production build finishes; the production preview URL for a newly created page also needs that first build.
 
 Open **Navigation** in the CMS to add, remove, or reorder header and footer links. Use a path such as `/our-mission/` for a new page. Header links are shared by desktop and mobile navigation; enable **Display as a button** for a highlighted link. Navigation changes also publish through the normal build. Creating a page does not automatically add it to navigation. When deleting a custom page, remove any navigation links to it as well.
 
@@ -141,8 +179,8 @@ After UI changes, use `npm run check`, relevant existing tests, and the running 
 
 ## Contact & Get Involved
 
-`/contact/` combines the team email and ways to join a circle, explore the weekend, or volunteer. Edit **Pages → Contact & Get Involved** for the introduction, contact copy, email address, and community paths. The former `/get-involved/` URL permanently redirects to `/contact/`; keep its slug reserved. Navigation has one entry for the combined page. The removed “A little curious?” strip remains absent.
+`/contact/` combines the team email and ways to join a circle, explore the weekend, or volunteer. Its inquiry form uses the same Infusionsoft form and Hawaii routing fields as the existing MKP Hawaii contact site, including the provider's reCAPTCHA scripts. Verify submissions with MKP USA when changing its integration or before launch. Edit **Pages → Contact & Get Involved** for the introduction, contact copy, email address, and community paths. The former `/get-involved/` URL permanently redirects to `/contact/`; keep its slug reserved. Navigation has one entry for the combined page. The removed “A little curious?” strip remains absent.
 
 ## Shared community coordinators
 
-Edit **Community Coordinators** in TinaCMS to manage the island contacts used on both Circles and Contact. The single protected settings document is `content/settings/community-coordinators.json`; coordinator records no longer live in `content/pages/circles.md`. Names, islands, email addresses, phone numbers, public source links, and optional circle counts/locations are shared. `CommunityCoordinators.astro` renders the directory on both pages and registers its shared query with Tina for click-to-edit and live previews. Future pages can reuse the component or `getCommunityCoordinators()` from `src/lib/tina/community-coordinators.ts`. Production saves publish through the existing Git-triggered build.
+Edit **Community Coordinators** in TinaCMS to manage the island contacts used on both Circles and Contact. The single protected settings document is `content/settings/community-coordinators.json`; coordinator records no longer live in `content/pages/circles.md`. Names, islands, email addresses, phone numbers, public source links, optional photos, and optional circle counts/locations are shared. Contact displays photos in a strip, with placeholders until photos are added. `CommunityCoordinators.astro` renders the directory on both pages and registers its shared query with Tina for click-to-edit and live previews. Future pages can reuse the component or `getCommunityCoordinators()` from `src/lib/tina/community-coordinators.ts`. Production saves publish through the existing Git-triggered build.

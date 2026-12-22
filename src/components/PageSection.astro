@@ -1,0 +1,21 @@
+---
+import { isSection, type PageSection } from '../lib/sections';
+import TextSection from './sections/TextSection.astro';
+import ImageTextSection from './sections/ImageTextSection.astro';
+import FaqSection from './sections/FaqSection.astro';
+import CallToActionSection from './sections/CallToActionSection.astro';
+import CardsSection from './sections/CardsSection.astro';
+import VideoSection from './sections/VideoSection.astro';
+import CoordinatorsSection from './sections/CoordinatorsSection.astro';
+import ContactConnectionSection from './sections/ContactConnectionSection.astro';
+interface Props { section: PageSection; elementId: (base: string) => string; }
+const { section, elementId: id } = Astro.props;
+---
+{isSection(section, 'Text') && <TextSection section={section} headingId={id('text-title')} />}
+{isSection(section, 'ImageText') && <ImageTextSection section={section} headingId={id('image-text-title')} />}
+{isSection(section, 'Faq') && <FaqSection section={section} headingId={id('faq-block-title')} />}
+{isSection(section, 'CallToAction') && <CallToActionSection section={section} headingId={id('call-to-action-title')} />}
+{isSection(section, 'Cards') && <CardsSection section={section} headingId={id('cards-title')} />}
+{isSection(section, 'Video') && <VideoSection section={section} headingId={id('video-title')} />}
+{isSection(section, 'Coordinators') && <CoordinatorsSection section={section} id={id} />}
+{isSection(section, 'Connection') && <ContactConnectionSection section={section} id={id} />}

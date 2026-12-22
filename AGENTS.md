@@ -25,8 +25,11 @@ Treat `package.json`, `package-lock.json`, and the configuration files as the so
 | `src/lib/tina/custom-pages.ts` | Custom-page queries, paginated route enumeration, and navigation queries. |
 | `src/lib/tina/islands.ts` | Registry pairing Tina preview fetchers with content components. |
 | `src/pages/tina-island/[name].ts` | On-demand live-preview endpoint using Tina's experimental island API. |
-| `tina/config.ts` | Core page schemas, editor routing, media settings, and TinaCloud configuration. |
-| `tina/custom-pages.ts` | Custom-page section schemas and global navigation schema. |
+| `tina/config.ts` | Collection registration, media settings, and TinaCloud configuration. |
+| `tina/core-pages.ts` | Protected core page schemas, editor routing, and reorderable page section templates. |
+| `tina/sections.ts` | Shared block schemas, visual picker previews, and defaults for Custom Pages and Contact. |
+| `tina/custom-pages.ts` | Custom-page collection, URL validation, and global navigation schema. |
+| `src/components/PageSections.astro` | Shared section renderer for Custom Pages and Contact; typed block components live in `src/components/sections/`. |
 | `content/pages/*.md` | Five protected core documents; creation and deletion are disabled in the CMS. |
 | `content/custom-pages/*.md` | Editor-created pages composed of text, image/text, FAQ, and call-to-action sections. |
 | `content/settings/navigation.json` | Shared desktop/mobile header links and footer links. |
@@ -76,6 +79,8 @@ Astro handles component/style hot reload. `scripts/content-reload.mjs` watches M
 | --- | --- |
 | `npm run check` | Astro and TypeScript validation. |
 | `npm run test:pages` | Custom page slug and CMS link validation tests. |
+| `npm run test:sections` | Section fragment IDs, shared block defaults, preview assets, and editor field validation. |
+| `npm run test:sections:preview` | Unsaved preview integration tests against the running Astro/Tina stack. |
 | `npm run build:local` | Generate Tina assets/client and build against local content without cloud credentials. Stop the dev stack first. |
 | `npm run build` | Production TinaCloud build followed by Astro build. |
 | `npm run preview` | Preview the completed Astro build. |

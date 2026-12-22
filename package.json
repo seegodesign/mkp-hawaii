@@ -16,7 +16,9 @@
     "preview": "astro preview",
     "deploy": "wrangler deploy",
     "astro": "astro",
-    "test:pages": "node --experimental-strip-types --test scripts/page-paths.test.mjs"
+    "test:pages": "node --experimental-strip-types --test scripts/page-paths.test.mjs",
+    "test:sections": "node --experimental-strip-types --test scripts/section-ids.test.mjs scripts/shared-sections.test.mjs",
+    "test:sections:preview": "node --experimental-strip-types --test scripts/sections-preview.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",

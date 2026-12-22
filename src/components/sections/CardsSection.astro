@@ -1,0 +1,30 @@
+---
+import { tinaField } from '@tinacms/astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { externalLinkAttributes } from '../../lib/link-attributes';
+import { safeLink } from '../../lib/page-paths';
+import type { SectionOf } from '../../lib/sections';
+import MarkdownLink from '../MarkdownLink.astro';
+import SectionFrame from './SectionFrame.astro';
+interface Props { section: SectionOf<'Cards'>; headingId: string; }
+const { section, headingId } = Astro.props;
+---
+<SectionFrame section={section} headingId={headingId}>
+  <h2 id={headingId} data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+  {section.introduction && <p class="section-introduction" data-tina-field={tinaField(section, 'introduction')}>{section.introduction}</p>}
+  <div class="section-cards" data-tina-field={tinaField(section, 'cards')}>
+    {section.cards?.map((card) => {
+      if (!card) return null;
+      const href = safeLink(card.url);
+      return (
+        <article class="card card--rule" data-tina-field={tinaField(card)}>
+          <h3 data-tina-field={tinaField(card, 'heading')}>{card.heading}</h3>
+          <div class="custom-prose" data-tina-field={tinaField(card, 'body')}>
+            <TinaMarkdown components={{ a: MarkdownLink }} content={card.body} />
+          </div>
+          {href && card.label && <a class="text-link" href={href} {...externalLinkAttributes(href, Astro.url.origin)} data-tina-field={tinaField(card, 'label')}>{card.label}</a>}
+        </article>
+      );
+    })}
+  </div>
+</SectionFrame>

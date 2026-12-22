@@ -66,6 +66,7 @@ export const communityCoordinators: Collection = {
           label: "Coordinator name",
           required: true,
         },
+        { type: "image", name: "photo", label: "Coordinator photo" },
         {
           type: "string",
           name: "email",

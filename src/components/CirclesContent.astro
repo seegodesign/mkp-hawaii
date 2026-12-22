@@ -1,5 +1,6 @@
 ---
 import { externalLinkAttributes } from '../lib/link-attributes';
+import { sectionElementId } from "../lib/section-ids";
 import { tinaField } from "@tinacms/astro";
 import type { CirclesPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
@@ -14,12 +15,13 @@ interface Props {
   data: CirclesPage;
 }
 const { data } = Astro.props;
+const hasCoordinators = data.sections?.some((section) => section?.__typename === "PageCirclesSectionsCoordinators");
 const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpen, group: UsersRound };
 
 ---
 
 <SiteHeader active="circles" />
-<main id="main-content" class="circles-page">
+<main data-tina-field={tinaField(data, "sections")} id="main-content" class="circles-page">
   <Hero
     variant="circles"
     titleId="circles-title"
@@ -36,115 +38,108 @@ const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpe
     <p slot="description" data-tina-field={tinaField(data, "description")}>
       {data.description}
     </p>
-    <a class="button" href="#island-coordinators">
+    {hasCoordinators && <a class="button" href="#island-coordinators">
       Connect on your island <span aria-hidden="true">↓</span>
-    </a>
+    </a>}
   </Hero>
-  <section class="circles-intro" aria-labelledby="tradition-title">
-    <div class="container circles-section circles-intro-layout">
-      <h2 id="tradition-title">An Ancient Tradition for the Modern Man.</h2>
-      <div class="circles-intro-copy">
-        <h3>We're bringing it back.</h3>
-        <p>
-          For thousands of years, men have gathered in circles to share wisdom,
-          face challenges, celebrate victories, and support one another through
-          life's transitions. Somewhere along the way, many of us lost touch
-          with this tradition.
-        </p>
-        <p>
-          Our men's circles, including Open Circles and Integration Groups (I-Groups), bring
-          together everyday men from all walks of life who share a desire to
-          grow, live with integrity, and become better men, fathers, partners,
-          and leaders.
-        </p>
-      </div>
-      <div class="circles-intro-copy">
-        <h3>A place to show up as you are.</h3>
-        <p>
-          In a world that often expects men to figure everything out on their
-          own, we offer a place where you can put down the armor, speak
-          honestly, and be heard without judgment.
-        </p>
-        <p>
-          We don't try to fix each other. We don't give unsolicited advice. We
-          honor confidentiality, challenge each other with compassion, and take
-          responsibility for our own growth.
-        </p>
-        <p>
-          You don't need to have it all figured out. You just need to show up as
-          you are.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="circles-format" aria-label="How our circles work">
-    <ul class="icon-text-list" data-tina-field={tinaField(data, "howItWorks")}>
-      {data.howItWorks?.map((item) => {
-        if (!item) return null;
-        const CircleIcon = circleIcons[item.icon as keyof typeof circleIcons] || UsersRound;
+  {data.sections?.map((section, sectionIndex) => {
+    if (!section) return null;
+    const id = (base: string) => sectionElementId(data.sections, sectionIndex, base);
+    switch (section.__typename) {
+      case "PageCirclesSectionsTradition":
         return (
-          <li data-tina-field={tinaField(item)}>
-            <CircleIcon aria-hidden="true" focusable="false" size={24} stroke-width={2} data-tina-field={tinaField(item, "icon")} />
-            <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
-            <p data-tina-field={tinaField(item, "description")}>{item.description}</p>
-          </li>
+          <section class="circles-intro" aria-labelledby={id("tradition-title")} data-tina-field={tinaField(section)}>
+            <div class="container circles-section circles-intro-layout">
+              <h2 id={id("tradition-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+              <div class="circles-intro-copy">
+                <h3 data-tina-field={tinaField(section, "firstHeading")}>{section.firstHeading}</h3>
+                {section.firstParagraphs?.map((paragraph, index) => <p data-tina-field={tinaField(section, "firstParagraphs", index)}>{paragraph}</p>)}
+              </div>
+              <div class="circles-intro-copy">
+                <h3 data-tina-field={tinaField(section, "secondHeading")}>{section.secondHeading}</h3>
+                {section.secondParagraphs?.map((paragraph, index) => <p data-tina-field={tinaField(section, "secondParagraphs", index)}>{paragraph}</p>)}
+              </div>
+            </div>
+          </section>
         );
-      })}
-    </ul>
-  </section>
-  {data.openCircles && (
-    <section class="circles-open" aria-labelledby="open-circles-title">
-      <div class="container circles-section">
-        <div class="circles-open-heading">
-          <h2 id="open-circles-title" data-tina-field={tinaField(data.openCircles, "heading")}>
-            {data.openCircles.heading}
-          </h2>
-          <p data-tina-field={tinaField(data.openCircles, "description")}>{data.openCircles.description}</p>
-        </div>
-        <ul class="circles-open-groups" role="list" data-tina-field={tinaField(data.openCircles, "groups")}>
-          {data.openCircles.groups?.map((group) => {
-            if (!group) return null;
-            const registrationUrl = safeLink(group.registrationUrl);
-            return (
-              <li class="circles-open-group" data-tina-field={tinaField(group)}>
-                <div class="circles-open-details">
-                  <h3 data-tina-field={tinaField(group, "name")}>{group.name}</h3>
-                  <p class="circles-open-host" data-tina-field={tinaField(group, "host")}>{group.host}</p>
-                  <p data-tina-field={tinaField(group, "schedule")}>{group.schedule}</p>
-                  <p class="circles-open-format" data-tina-field={tinaField(group, "format")}>{group.format}</p>
-                  {group.notes && <p class="circles-open-notes" data-tina-field={tinaField(group, "notes")}>{group.notes}</p>}
+      case "PageCirclesSectionsFormat":
+        return (
+          <section class="circles-format" aria-label="How our circles work" data-tina-field={tinaField(section)}>
+            <ul class="icon-text-list" data-tina-field={tinaField(section, "howItWorks")}>
+              {section.howItWorks?.map((item) => {
+                if (!item) return null;
+                const CircleIcon = circleIcons[item.icon as keyof typeof circleIcons] || UsersRound;
+                return (
+                  <li data-tina-field={tinaField(item)}>
+                    <CircleIcon aria-hidden="true" focusable="false" size={24} stroke-width={2} data-tina-field={tinaField(item, "icon")} />
+                    <h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+                    <p data-tina-field={tinaField(item, "description")}>{item.description}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      case "PageCirclesSectionsOpenCircles":
+        if (!section.openCircles) return null;
+        return (
+          <section class="circles-open" aria-labelledby={id("open-circles-title")} data-tina-field={tinaField(section)}>
+            <div class="container circles-section">
+              <div class="circles-open-heading">
+                <h2 id={id("open-circles-title")} data-tina-field={tinaField(section.openCircles, "heading")}>
+                  {section.openCircles.heading}
+                </h2>
+                <p data-tina-field={tinaField(section.openCircles, "description")}>{section.openCircles.description}</p>
+              </div>
+              <ul class="circles-open-groups" role="list" data-tina-field={tinaField(section.openCircles, "groups")}>
+                {section.openCircles.groups?.map((group) => {
+                  if (!group) return null;
+                  const registrationUrl = safeLink(group.registrationUrl);
+                  return (
+                    <li class="circles-open-group" data-tina-field={tinaField(group)}>
+                      <div class="circles-open-details">
+                        <h3 data-tina-field={tinaField(group, "name")}>{group.name}</h3>
+                        <p class="circles-open-host" data-tina-field={tinaField(group, "host")}>{group.host}</p>
+                        <p data-tina-field={tinaField(group, "schedule")}>{group.schedule}</p>
+                        <p class="circles-open-format" data-tina-field={tinaField(group, "format")}>{group.format}</p>
+                        {group.notes && <p class="circles-open-notes" data-tina-field={tinaField(group, "notes")}>{group.notes}</p>}
+                      </div>
+                      {registrationUrl && (
+                        <a class="button" href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)} data-tina-field={tinaField(group, "registrationUrl")} aria-label={`Register for ${group.name}`}>
+                          Register <Icon name="arrow" />
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <div class="circles-open-national">
+                <div>
+                  <h3 data-tina-field={tinaField(section.openCircles, "nationalHeading")}>{section.openCircles.nationalHeading}</h3>
+                  <p data-tina-field={tinaField(section.openCircles, "nationalDescription")}>{section.openCircles.nationalDescription}</p>
                 </div>
-                {registrationUrl && (
-                  <a class="button" href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)} data-tina-field={tinaField(group, "registrationUrl")} aria-label={`Register for ${group.name}`}>
-                    Register <Icon name="arrow" />
+                {safeLink(section.openCircles.nationalUrl) && (
+                  <a class="text-link" href={safeLink(section.openCircles.nationalUrl)} {...externalLinkAttributes(safeLink(section.openCircles.nationalUrl), Astro.url.origin)} data-tina-field={tinaField(section.openCircles, "nationalUrl")}>
+                    Explore national open circles <Icon name="arrow" />
                   </a>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-        <div class="circles-open-national">
-          <div>
-            <h3 data-tina-field={tinaField(data.openCircles, "nationalHeading")}>{data.openCircles.nationalHeading}</h3>
-            <p data-tina-field={tinaField(data.openCircles, "nationalDescription")}>{data.openCircles.nationalDescription}</p>
-          </div>
-          {safeLink(data.openCircles.nationalUrl) && (
-            <a class="text-link" href={safeLink(data.openCircles.nationalUrl)} {...externalLinkAttributes(safeLink(data.openCircles.nationalUrl), Astro.url.origin)} data-tina-field={tinaField(data.openCircles, "nationalUrl")}>
-              Explore national open circles <Icon name="arrow" />
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
-  <section id="island-coordinators" class="circles-islands" aria-labelledby="islands-title">
-    <div class="container circles-section">
-      <div class="circles-directory-heading">
-        <h2 id="islands-title">Find a circle on your island</h2>
-        <p>Connect with your island coordinator for current circles and ways to join.</p>
-      </div>
-      <CommunityCoordinators showSourceLinks={false} showCircleListings />
-    </div>
-  </section>
+              </div>
+            </div>
+          </section>
+        );
+      case "PageCirclesSectionsCoordinators":
+        return (
+          <section id={id("island-coordinators")} class="circles-islands" aria-labelledby={id("islands-title")} data-tina-field={tinaField(section)}>
+            <div class="container circles-section">
+              <div class="circles-directory-heading">
+                <h2 id={id("islands-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+                <p data-tina-field={tinaField(section, "description")}>{section.description}</p>
+              </div>
+              <CommunityCoordinators showSourceLinks={false} showCircleListings />
+            </div>
+          </section>
+        );
+    }
+  })}
 </main>
 <SiteFooter />

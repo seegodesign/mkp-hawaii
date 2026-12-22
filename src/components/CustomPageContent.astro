@@ -1,12 +1,9 @@
 ---
-import MarkdownLink from './MarkdownLink.astro';
-import { externalLinkAttributes } from '../lib/link-attributes';
 import { tinaField } from '@tinacms/astro';
-import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import type { CustomPage } from '../lib/tina/custom-pages';
-import { safeLink } from '../lib/page-paths';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import PageSections from './PageSections.astro';
 import '../styles/custom-page.css';
 
 interface Props { data: CustomPage; }
@@ -22,35 +19,7 @@ const { data } = Astro.props;
     </div>
   </section>
   <div data-tina-field={tinaField(data, 'sections')}>
-    {data.sections?.map((section) => section && (
-      <section class:list={['custom-section', { 'custom-cta': section.__typename === 'CustomPageSectionsCallToAction' }]} data-tina-field={tinaField(section)}>
-        <div class:list={['container', {
-          'custom-image-text': section.__typename === 'CustomPageSectionsImageText',
-          'custom-image-right': section.__typename === 'CustomPageSectionsImageText' && section.imageSide === 'right',
-        }]}>
-          {section.__typename === 'CustomPageSectionsImageText' && section.image && (
-            <img class="custom-section-image" src={section.image} alt={section.imageAlt || ''} loading="lazy" data-tina-field={tinaField(section, 'image')} />
-          )}
-          <div class="custom-section-copy">
-            <h2 data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
-            {'body' in section && <div class="custom-prose" data-tina-field={tinaField(section, 'body')}><TinaMarkdown components={{ a: MarkdownLink }} content={section.body} /></div>}
-            {section.__typename === 'CustomPageSectionsFaq' && (
-              <div class="custom-faq" data-tina-field={tinaField(section, 'questions')}>
-                {section.questions?.map((item) => item && (
-                  <details class="disclosure">
-                    <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
-                    <div class="disclosure-body custom-prose" data-tina-field={tinaField(item, 'answer')}><TinaMarkdown components={{ a: MarkdownLink }} content={item.answer} /></div>
-                  </details>
-                ))}
-              </div>
-            )}
-            {section.__typename === 'CustomPageSectionsCallToAction' && safeLink(section.url) && (
-              <a class="button button-navy" href={safeLink(section.url)} {...externalLinkAttributes(safeLink(section.url), Astro.url.origin)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>
-            )}
-          </div>
-        </div>
-      </section>
-    ))}
+    <PageSections sections={data.sections} />
   </div>
 </main>
 <SiteFooter />

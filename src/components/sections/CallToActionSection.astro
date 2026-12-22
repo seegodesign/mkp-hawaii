@@ -1,0 +1,21 @@
+---
+import { tinaField } from '@tinacms/astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { externalLinkAttributes } from '../../lib/link-attributes';
+import { safeLink } from '../../lib/page-paths';
+import type { SectionOf } from '../../lib/sections';
+import MarkdownLink from '../MarkdownLink.astro';
+import SectionFrame from './SectionFrame.astro';
+interface Props { section: SectionOf<'CallToAction'>; headingId: string; }
+const { section, headingId } = Astro.props;
+const href = safeLink(section.url);
+---
+<SectionFrame section={section} headingId={headingId} className="custom-cta">
+  <div class="custom-section-copy">
+    <h2 id={headingId} data-tina-field={tinaField(section, 'heading')}>{section.heading}</h2>
+    <div class="custom-prose" data-tina-field={tinaField(section, 'body')}>
+      <TinaMarkdown components={{ a: MarkdownLink }} content={section.body} />
+    </div>
+    {href && <a class:list={['button', { 'button-navy': section.background !== 'navy' }]} href={href} {...externalLinkAttributes(href, Astro.url.origin)} data-tina-field={tinaField(section, 'label')}>{section.label}</a>}
+  </div>
+</SectionFrame>

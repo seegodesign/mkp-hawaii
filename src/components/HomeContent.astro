@@ -3,6 +3,7 @@ import MarkdownLink from './MarkdownLink.astro';
 import { externalLinkAttributes } from '../lib/link-attributes';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import { sectionElementId } from "../lib/section-ids";
 import { tinaField } from "@tinacms/astro";
 import type { HomePage } from '../lib/tina/data';
 import Icon from "./Icon.astro";
@@ -19,7 +20,6 @@ interface Props {
 }
 
 const { data } = Astro.props;
-const hasValuesHeading = Boolean(data.valuesHeading?.trim());
 const contactUrl = "/contact/";
 const weekendUrl = "/weekend/";
 const valueIcons: Record<string, typeof UsersRound> = {
@@ -31,7 +31,7 @@ const valueIcons: Record<string, typeof UsersRound> = {
 ---
 
 <SiteHeader active="home" />
-<main id="main-content">
+<main data-tina-field={tinaField(data, "sections")} id="main-content">
   <Hero
     titleId="hero-title"
     heading={data.heading}
@@ -51,235 +51,261 @@ const valueIcons: Record<string, typeof UsersRound> = {
       Get Involved <Icon name="arrow" />
     </a>
   </Hero>
-  <section class="intro-columns" aria-label="About the ManKind Project">
-    <div class="container intro-columns-inner">
-      <article>
-        <h2>What is MKP?</h2>
-        <div data-tina-field={tinaField(data, "aboutMkp")}>
-          <TinaMarkdown components={{ a: MarkdownLink }} content={data.aboutMkp} />
-        </div>
-      </article>
-      <article>
-        <h2>Why we exist</h2>
-        <div data-tina-field={tinaField(data, "whyWeExist")}>
-          <TinaMarkdown components={{ a: MarkdownLink }} content={data.whyWeExist} />
-        </div>
-      </article>
-    </div>
-  </section>
-  <section
-    class="values"
-    aria-labelledby={hasValuesHeading ? "values-title" : undefined}
-    aria-label={hasValuesHeading ? undefined : "Our values"}
-  >
-    {hasValuesHeading && (
-      <h2
-        id="values-title"
-        class="values-heading"
-        data-tina-field={tinaField(data, "valuesHeading")}
-      >
-        {data.valuesHeading}
-      </h2>
-    )}
-    <ul class="icon-text-list" data-tina-field={tinaField(data, "valueItems")}>
-      {data.valueItems?.map((value) => {
-        if (!value) return null;
-        const ValueIcon = valueIcons[value.icon || "users-round"] || UsersRound;
+  {data.sections?.map((section, sectionIndex) => {
+    if (!section) return null;
+    const id = (base: string) => sectionElementId(data.sections, sectionIndex, base);
+    switch (section.__typename) {
+      case "PageHomeSectionsIntroduction":
         return (
-          <li data-tina-field={tinaField(value)}>
-            <ValueIcon
-              aria-hidden="true"
-              focusable="false"
-              data-tina-field={tinaField(value, "icon")}
-            />
-            <h3 data-tina-field={tinaField(value, "label")}>{value.label}</h3>
-            <p data-tina-field={tinaField(value, "description")}>
-              {value.description}
-            </p>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-  <section class="home-circles" id="circles" aria-labelledby="circles-title">
-    <div class="container home-circles-inner">
-      <div class="home-circles-copy">
-        <h2 id="circles-title" data-tina-field={tinaField(data, "circlesHeading")}>
-          {data.circlesHeading}
-        </h2>
-        <p data-tina-field={tinaField(data, "circlesDescription")}>
-          {data.circlesDescription}
-        </p>
-        <a class="button" href="/circles/">
-          Explore Men’s Circles <Icon name="arrow" />
-        </a>
-      </div>
-      <div class="home-circles-visual">
-        <img
-          class="home-circles-photo"
-          src={data.circlesImage || "/uploads/heros/circles.avif"}
-          alt={data.circlesImageAlt || "An overhead view of a group lying in concentric circles on sunlit grass"}
-          width="1672"
-          height="941"
-          loading="lazy"
-          data-tina-field={tinaField(data, "circlesImage")}
-        />
-      </div>
-    </div>
-  </section>
-  <section class="offering weekend" id="weekend" aria-labelledby="weekend-title">
-    <div class="offering-copy">
-      <h2
-        id="weekend-title"
-        data-tina-field={tinaField(data, "weekendHeading")}
-      >
-        {data.weekendHeading}
-      </h2>
-      <div class="yellow-rule"></div>
-      <p data-tina-field={tinaField(data, "weekendDescription")}>
-        {data.weekendDescription}
-      </p>
-      <a class="button button-navy" href={weekendUrl}>
-        Learn About the Weekend <Icon name="arrow" />
-      </a>
-    </div>
-    <div class="offering-visual">
-      <img
-        class="offering-photo"
-        src={data.weekendImage || "/uploads/heros/nwta-hawaii.avif"}
-        alt="Men gathered on a green lawn overlooking the Hawaii coastline during the New Warrior Training Adventure"
-        width="1672"
-        height="941"
-        loading="lazy"
-        data-tina-field={tinaField(data, "weekendImage")}
-      />
-    </div>
-  </section>
-  <section class="events-section" id="events" aria-labelledby="events-title">
-    <div class="container home-section">
-      <div class="section-intro">
-        <h2 id="events-title">Upcoming events across Hawaii</h2>
-        <p>Find a place to connect, grow, and take your next step.</p>
-      </div>
-      <div class="event-grid">
-        {data.events?.map(
-          (event) =>
-            event && (
-              <article class="card card--paper event-card" data-tina-field={tinaField(event)}>
-                <h3>{event.title}</h3>
-                <p class="event-description">{event.description}</p>
-                <dl>
-                  <div>
-                    <dt>Date</dt>
-                    <dd>{event.date}</dd>
-                  </div>
-                  <div>
-                    <dt>Time</dt>
-                    <dd>{event.time}</dd>
-                  </div>
-                  {event.location && (
-                    <div>
-                      <dt>Place</dt>
-                      <dd>{event.location}</dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt>Contact</dt>
-                    <dd>{event.contactName}</dd>
-                  </div>
-                </dl>
-                <a class="text-link event-contact" href={event.contactUrl || contactUrl} {...externalLinkAttributes(event.contactUrl || contactUrl, Astro.url.origin)}>
-                  Ask about this event <Icon name="arrow" />
-                </a>
-              </article>
-            ),
-        )}
-      </div>
-      {!data.events?.length && (
-        <p>
-          New gatherings are being planned.{" "}
-          <a href={contactUrl}>Contact the Hawaii team for upcoming dates.</a>
-        </p>
-      )}
-    </div>
-  </section>
-  <section
-    class="stories-section"
-    id="testimonials"
-    aria-labelledby="testimonials-title"
-  >
-    <div class="container home-section">
-      <div class="section-intro">
-        <h2 id="testimonials-title">Every man has a story.</h2>
-        <p>Connection looks different for everyone. Hear what it can mean.</p>
-      </div>
-      <div class="testimonial-grid">
-        {data.testimonials?.map(
-          (story) =>
-            story && (
-              <figure
-                class="card testimonial-card"
-                data-tina-field={tinaField(story)}
-              >
-                <blockquote>
-                  <p>“{story.quote}”</p>
-                </blockquote>
-                <figcaption>
-                  {story.name}
-                  {!data.testimonialsApproved && (
-                    <span>Sample testimonial</span>
-                  )}
-                </figcaption>
-              </figure>
-            ),
-        )}
-      </div>
-      <div class="video-grid">
-        {data.videos?.map(
-          (video) =>
-            video && (
-              <article class="card card--media video-card" data-tina-field={tinaField(video)}>
-                {video.url ? (
-                  <a
-                    class="video-preview"
-                    href={video.url} {...externalLinkAttributes(video.url, Astro.url.origin)}
-                    aria-label={`Watch ${video.title}`}
-                  >
-                    {video.poster && (
-                      <img
-                        src={video.poster}
-                        alt=""
-                        width="960"
-                        height="540"
-                        loading="lazy"
-                      />
-                    )}
-                    <span class="video-play" aria-hidden="true">
-                      ▶
-                    </span>
-                    <span class="video-action">Watch video ↗</span>
-                  </a>
-                ) : (
-                  <div class="video-preview video-placeholder">
-                    <span class="video-placeholder-icon" aria-hidden="true">
-                      ▷
-                    </span>
-                    <span>Video testimonial coming soon</span>
-                  </div>
-                )}
-                <div class="video-caption">
-                  <h3>{video.title}</h3>
-                  <p>
-                    {video.url
-                      ? "Watch a participant share his experience."
-                      : "A space for a participant to share his experience in his own words."}
-                  </p>
+          <section class="intro-columns" aria-label="About the ManKind Project" data-tina-field={tinaField(section)}>
+            <div class="container intro-columns-inner">
+              <article>
+                <h2 data-tina-field={tinaField(section, "aboutHeading")}>{section.aboutHeading}</h2>
+                <div data-tina-field={tinaField(section, "aboutMkp")}>
+                  <TinaMarkdown components={{ a: MarkdownLink }} content={section.aboutMkp} />
                 </div>
               </article>
-            ),
-        )}
-      </div>
-    </div>
-  </section>
+              <article>
+                <h2 data-tina-field={tinaField(section, "whyHeading")}>{section.whyHeading}</h2>
+                <div data-tina-field={tinaField(section, "whyWeExist")}>
+                  <TinaMarkdown components={{ a: MarkdownLink }} content={section.whyWeExist} />
+                </div>
+              </article>
+            </div>
+          </section>
+        );
+      case "PageHomeSectionsPrinciples":
+        return (
+          <section
+            class="values"
+            aria-labelledby={Boolean(section.valuesHeading?.trim()) ? id("values-title") : undefined}
+            aria-label={Boolean(section.valuesHeading?.trim()) ? undefined : "Our values"}
+            data-tina-field={tinaField(section)}
+          >
+            {Boolean(section.valuesHeading?.trim()) && (
+              <h2
+                id={id("values-title")}
+                class="values-heading"
+                data-tina-field={tinaField(section, "valuesHeading")}
+              >
+                {section.valuesHeading}
+              </h2>
+            )}
+            <ul class="icon-text-list" data-tina-field={tinaField(section, "valueItems")}>
+              {section.valueItems?.map((value) => {
+                if (!value) return null;
+                const ValueIcon = valueIcons[value.icon || "users-round"] || UsersRound;
+                return (
+                  <li data-tina-field={tinaField(value)}>
+                    <ValueIcon
+                      aria-hidden="true"
+                      focusable="false"
+                      data-tina-field={tinaField(value, "icon")}
+                    />
+                    <h3 data-tina-field={tinaField(value, "label")}>{value.label}</h3>
+                    <p data-tina-field={tinaField(value, "description")}>
+                      {value.description}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      case "PageHomeSectionsCircles":
+        return (
+          <section class="home-circles" id={id("circles")} aria-labelledby={id("circles-title")} data-tina-field={tinaField(section)}>
+            <div class="container home-circles-inner">
+              <div class="home-circles-copy">
+                <h2 id={id("circles-title")} data-tina-field={tinaField(section, "circlesHeading")}>
+                  {section.circlesHeading}
+                </h2>
+                <p data-tina-field={tinaField(section, "circlesDescription")}>
+                  {section.circlesDescription}
+                </p>
+                <a class="button" href="/circles/">
+                  Explore Men’s Circles <Icon name="arrow" />
+                </a>
+              </div>
+              <div class="home-circles-visual">
+                <img
+                  class="home-circles-photo"
+                  src={section.circlesImage || "/uploads/heros/circles.avif"}
+                  alt={section.circlesImageAlt || "An overhead view of a group lying in concentric circles on sunlit grass"}
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                  data-tina-field={tinaField(section, "circlesImage")}
+                />
+              </div>
+            </div>
+          </section>
+        );
+      case "PageHomeSectionsWeekend":
+        return (
+          <section class="offering weekend" id={id("weekend")} aria-labelledby={id("weekend-title")} data-tina-field={tinaField(section)}>
+            <div class="offering-copy">
+              <h2
+                id={id("weekend-title")}
+                data-tina-field={tinaField(section, "weekendHeading")}
+              >
+                {section.weekendHeading}
+              </h2>
+              <div class="yellow-rule"></div>
+              <p data-tina-field={tinaField(section, "weekendDescription")}>
+                {section.weekendDescription}
+              </p>
+              <a class="button button-navy" href={weekendUrl}>
+                Learn About the Weekend <Icon name="arrow" />
+              </a>
+            </div>
+            <div class="offering-visual">
+              <img
+                class="offering-photo"
+                src={section.weekendImage || "/uploads/heros/nwta-hawaii.avif"}
+                alt="Men gathered on a green lawn overlooking the Hawaii coastline during the New Warrior Training Adventure"
+                width="1672"
+                height="941"
+                loading="lazy"
+                data-tina-field={tinaField(section, "weekendImage")}
+              />
+            </div>
+          </section>
+        );
+      case "PageHomeSectionsEvents":
+        return (
+          <section class="events-section" id={id("events")} aria-labelledby={id("events-title")} data-tina-field={tinaField(section)}>
+            <div class="container home-section">
+              <div class="section-intro">
+                <h2 id={id("events-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+                <p data-tina-field={tinaField(section, "description")}>{section.description}</p>
+              </div>
+              <div class="event-grid">
+                {section.events?.map(
+                  (event) =>
+                    event && (
+                      <article class="card card--paper event-card" data-tina-field={tinaField(event)}>
+                        <h3>{event.title}</h3>
+                        <p class="event-description">{event.description}</p>
+                        <dl>
+                          <div>
+                            <dt>Date</dt>
+                            <dd>{event.date}</dd>
+                          </div>
+                          <div>
+                            <dt>Time</dt>
+                            <dd>{event.time}</dd>
+                          </div>
+                          {event.location && (
+                            <div>
+                              <dt>Place</dt>
+                              <dd>{event.location}</dd>
+                            </div>
+                          )}
+                          <div>
+                            <dt>Contact</dt>
+                            <dd>{event.contactName}</dd>
+                          </div>
+                        </dl>
+                        <a class="text-link event-contact" href={event.contactUrl || contactUrl} {...externalLinkAttributes(event.contactUrl || contactUrl, Astro.url.origin)}>
+                          Ask about this event <Icon name="arrow" />
+                        </a>
+                      </article>
+                    ),
+                )}
+              </div>
+              {!section.events?.length && (
+                <p>
+                  New gatherings are being planned.{" "}
+                  <a href={contactUrl}>Contact the Hawaii team for upcoming dates.</a>
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      case "PageHomeSectionsTestimonials":
+        return (
+          <section
+            class="stories-section"
+            id={id("testimonials")}
+            aria-labelledby={id("testimonials-title")}
+            data-tina-field={tinaField(section)}
+          >
+            <div class="container home-section">
+              <div class="section-intro">
+                <h2 id={id("testimonials-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+                <p data-tina-field={tinaField(section, "description")}>{section.description}</p>
+              </div>
+              <div class="testimonial-grid">
+                {section.testimonials?.map(
+                  (story) =>
+                    story && (
+                      <figure
+                        class="card testimonial-card"
+                        data-tina-field={tinaField(story)}
+                      >
+                        <blockquote>
+                          <p>“{story.quote}”</p>
+                        </blockquote>
+                        <figcaption>
+                          {story.name}
+                          {!section.testimonialsApproved && (
+                            <span>Sample testimonial</span>
+                          )}
+                        </figcaption>
+                      </figure>
+                    ),
+                )}
+              </div>
+              <div class="video-grid">
+                {section.videos?.map(
+                  (video) =>
+                    video && (
+                      <article class="card card--media video-card" data-tina-field={tinaField(video)}>
+                        {video.url ? (
+                          <a
+                            class="video-preview"
+                            href={video.url} {...externalLinkAttributes(video.url, Astro.url.origin)}
+                            aria-label={`Watch ${video.title}`}
+                          >
+                            {video.poster && (
+                              <img
+                                src={video.poster}
+                                alt=""
+                                width="960"
+                                height="540"
+                                loading="lazy"
+                              />
+                            )}
+                            <span class="video-play" aria-hidden="true">
+                              ▶
+                            </span>
+                            <span class="video-action">Watch video ↗</span>
+                          </a>
+                        ) : (
+                          <div class="video-preview video-placeholder">
+                            <span class="video-placeholder-icon" aria-hidden="true">
+                              ▷
+                            </span>
+                            <span>Video testimonial coming soon</span>
+                          </div>
+                        )}
+                        <div class="video-caption">
+                          <h3>{video.title}</h3>
+                          <p>
+                            {video.url
+                              ? "Watch a participant share his experience."
+                              : "A space for a participant to share his experience in his own words."}
+                          </p>
+                        </div>
+                      </article>
+                    ),
+                )}
+              </div>
+            </div>
+          </section>
+        );
+    }
+  })}
 </main>
 <SiteFooter />

@@ -1,4 +1,7 @@
 ---
+import { safeLink } from "../lib/page-paths";
+import { externalLinkAttributes } from "../lib/link-attributes";
+import { sectionElementId } from "../lib/section-ids";
 import { tinaField } from "@tinacms/astro";
 import type { FaqPage } from "../lib/tina/data";
 import SiteHeader from "./SiteHeader.astro";
@@ -8,10 +11,16 @@ interface Props {
   data: FaqPage;
 }
 const { data } = Astro.props;
-const featuredQuestions = [0, 3, 11].flatMap((index) => {
-  const question = data.questions?.[index];
-  return question ? [{ index, question: question.question }] : [];
-});
+const questionLinks = data.sections?.flatMap((section, sectionIndex) =>
+  section?.__typename === "PageFaqSectionsQuestions"
+    ? (section.questions || []).flatMap((item, index) => item ? [{
+      id: sectionElementId(data.sections, sectionIndex, `faq-question-${index}`),
+      question: item.question,
+    }] : [])
+    : []
+) || [];
+const hasQuestions = data.sections?.some((section) => section?.__typename === "PageFaqSectionsQuestions");
+const featuredQuestions = [0, 3, 11].flatMap((index) => questionLinks[index] ? [questionLinks[index]] : []);
 
 // Keep CMS answers plain text, with paragraphs and consecutive bullet lines.
 function answerBlocks(answer: string) {
@@ -31,7 +40,7 @@ function answerBlocks(answer: string) {
 ---
 
 <SiteHeader active="faq" />
-<main id="main-content">
+<main data-tina-field={tinaField(data, "sections")} id="main-content">
   <section class="faq-hero" aria-labelledby="faq-title">
     <div class="faq-hero-inner">
       <div class="faq-hero-title">
@@ -53,76 +62,91 @@ function answerBlocks(answer: string) {
         >
           {data.description}
         </p>
-        <a class="text-link faq-browse" href="#faq-questions">
+        {hasQuestions && <a class="text-link faq-browse" href="#faq-questions">
           Explore the answers <span aria-hidden="true">↓</span>
-        </a>
+        </a>}
       </div>
-      <nav class="faq-featured" aria-label="Common questions">
-        {featuredQuestions.map(({ index, question }, position) => (
-          <a class="faq-featured-link" href={`#faq-question-${index}`}>
-            <span class="faq-featured-number" aria-hidden="true">
-              0{position + 1}
-            </span>
-            <span>{question}</span>
-            <span class="faq-featured-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        ))}
-      </nav>
+      {featuredQuestions.length > 0 && <faq-featured-links>
+        <nav class="faq-featured" aria-label="Common questions">
+          {featuredQuestions.map(({ id, question }, position) => (
+            <a class="faq-featured-link" href={`#${id}`}>
+              <span class="faq-featured-number" aria-hidden="true">
+                0{position + 1}
+              </span>
+              <span>{question}</span>
+              <span class="faq-featured-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))}
+        </nav>
+      </faq-featured-links>}
     </div>
   </section>
-  <section
-    id="faq-questions"
-    class="container container--reading faq-questions"
-    aria-label="Frequently asked questions"
-    data-tina-field={tinaField(data, "questions")}
-  >
-    {data.questions?.map(
-      (item, index) =>
-        item && (
-          <details class="faq-item disclosure" id={`faq-question-${index}`}>
-            <summary>
-              <h2 data-tina-field={tinaField(item, "question")}>
-                {item.question}
-              </h2>
-            </summary>
-            <div
-              class="disclosure-body faq-answer"
-              data-tina-field={tinaField(item, "answer")}
-            >
-              {answerBlocks(item.answer).map((block) =>
-                block.type === "list" ? (
-                  <ul>
-                    {block.lines.map((line) => (
-                      <li>{line}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>{block.lines[0]}</p>
+  {data.sections?.map((section, sectionIndex) => {
+    if (!section) return null;
+    const id = (base: string) => sectionElementId(data.sections, sectionIndex, base);
+    switch (section.__typename) {
+      case "PageFaqSectionsQuestions":
+        return (
+          <section
+            id={id("faq-questions")}
+            class="container container--reading faq-questions"
+            aria-label="Frequently asked questions"
+            data-tina-field={tinaField(section)}
+          >
+            {section.questions?.map(
+              (item, index) =>
+                item && (
+                  <details class="faq-item disclosure" id={id(`faq-question-${index}`)}>
+                    <summary>
+                      <h2 data-tina-field={tinaField(item, "question")}>
+                        {item.question}
+                      </h2>
+                    </summary>
+                    <div
+                      class="disclosure-body faq-answer"
+                      data-tina-field={tinaField(item, "answer")}
+                    >
+                      {answerBlocks(item.answer).map((block) =>
+                        block.type === "list" ? (
+                          <ul>
+                            {block.lines.map((line) => (
+                              <li>{line}</li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>{block.lines[0]}</p>
+                        ),
+                      )}
+                    </div>
+                  </details>
                 ),
-              )}
+            )}
+          </section>
+        );
+      case "PageFaqSectionsContact":
+        return (
+          <section class="faq-contact" aria-labelledby={id("faq-contact-title")} data-tina-field={tinaField(section)}>
+            <div class="container container--reading">
+              <h2 id={id("faq-contact-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
+              <p data-tina-field={tinaField(section, "description")}>{section.description}</p>
+              <a class="button" href={safeLink(section.url)} {...externalLinkAttributes(safeLink(section.url), Astro.url.origin)} data-tina-field={tinaField(section, "label")}>
+                {section.label} <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </details>
-        ),
-    )}
-  </section>
-  <section class="faq-contact" aria-labelledby="faq-contact-title">
-    <div class="container container--reading">
-      <h2 id="faq-contact-title">Still have a question?</h2>
-      <p>
-        Connect with our Hawaii community. We’re here to listen and help you
-        explore.
-      </p>
-      <a class="button" href="/contact/">
-        Let’s talk <span aria-hidden="true">→</span>
-      </a>
-    </div>
-  </section>
+          </section>
+        );
+    }
+  })}
 </main>
 <SiteFooter />
 
 <style>
+  faq-featured-links {
+    display: contents;
+  }
+
   .faq-hero {
     background: var(--cream);
     color: var(--navy);
@@ -313,15 +337,29 @@ function answerBlocks(answer: string) {
 </style>
 
 <script>
-  for (const link of document.querySelectorAll<HTMLAnchorElement>(
-    ".faq-featured-link",
-  )) {
-    link.addEventListener("click", () => {
+  class FaqFeaturedLinks extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener("click", this.openAnswer);
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener("click", this.openAnswer);
+    }
+
+    private openAnswer = (event: MouseEvent) => {
+      const link = event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>("a.faq-featured-link")
+        : null;
+      if (!link) return;
       const question = document.getElementById(link.hash.slice(1));
       if (question instanceof HTMLDetailsElement) {
         question.open = true;
         question.querySelector("summary")?.focus({ preventScroll: true });
       }
-    });
+    };
+  }
+
+  if (!customElements.get("faq-featured-links")) {
+    customElements.define("faq-featured-links", FaqFeaturedLinks);
   }
 </script>
