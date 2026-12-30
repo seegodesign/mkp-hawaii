@@ -20,8 +20,8 @@ sections:
     aboutHeading: About the weekend
     hawaiiHeading: In Hawaii (and beyond)
     _template: invitation
-  - heading: Your next adventure.
-    description: Join us for the next New Warrior Training Adventure in Hawaii.
+  - heading: 'Next Hawaii NWTA: Maui, March 2027'
+    description: 'Join us for a personal adventure at Camp Maluhia on Maui. '
     _template: booking
   - practicalLogistics:
       - 'Duration: 48 hours, Friday evening to Sunday afternoon.'
