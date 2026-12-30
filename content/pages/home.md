@@ -61,6 +61,18 @@ sections:
         description: 'Open to all men as a way to learn more about MKP. '
         contactName: Mike Davis • 800-555-1212
         contactUrl: /contact/
+      - title: Hawaii Online Open Circle
+        date: Every 4 Sundays (
+        time: '4:00 - 6:00 HST'
+        location: Zoom
+        description: |-
+          Open to all men to learn more about MKP. Registration is optional. Zoom link:
+
+          The Join Meeting Link is: https://mkpusa.zoom.us/j/86703334606?pwd=Spruyx0FALp5imKKMm7ObjbZCvHxGN.1
+          Meeting ID is: 867 0333 4606
+          The Passcode is: 657869
+        contactName: Mike Davis 800-555-1212 example@mikedavis.com
+        contactUrl: /contact
     heading: Upcoming events across Hawaii
     description: 'Find a place to connect, grow, and take your next step.'
     _template: events
