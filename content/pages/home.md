@@ -44,7 +44,7 @@ sections:
         name: Participant name
     videos: []
     heading: Every man has a story.
-    description: Connection looks different for everyone. Hear what it can mean.
+    description: Participation looks different for everyone. Hear what it can mean.
     _template: testimonials
   - events:
       - title: New Warrior Training Adventure
