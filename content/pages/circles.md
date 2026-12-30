@@ -52,7 +52,7 @@ sections:
           notes: Seating is limited. Register in advance; same-day registration may not allow you to attend that evening. Your confirmation email contains instructions for joining.
           registrationUrl: 'https://bk271.infusionsoft.app/app/form/national-oomg'
       nationalHeading: More Open Circles
-      nationalDescription: MKP communities host open circles across the country. Explore the national directory for more groups and current schedules.
+      nationalDescription: 'MKP communities across the country host regular open circles, and anyone is welcome to join. Explore the national directory for more groups and current schedules. This link opens in a new window.'
       nationalUrl: 'https://mkpusa.org/mens-group/'
     _template: openCircles
   - heading: Find a circle on your island
