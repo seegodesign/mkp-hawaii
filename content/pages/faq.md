@@ -1,13 +1,11 @@
 ---
-_template: faq
 title: Frequently Asked Questions | MKP Hawaii
 heading: FAQ
-description: Get to know MKP Hawaii, our men’s circles, and the New Warrior Training Adventure. There’s room for curiosity, skepticism, and honest questions.
+description: 'Get to know MKP Hawaii, our men’s circles, and the New Warrior Training Adventure. There’s room for curiosity, skepticism, and honest questions.'
 sections:
-  - _template: questions
-    questions:
-      - question: What is MKP Hawaii all about?
-        answer: This is the Hawaii center for The ManKind Project, a global nonprofit [501 (c)(3)] charitable organization that conducts challenging and highly rewarding programs for men at every stage of life.
+  - questions:
+      - question: Who is MKP Hawaii?
+        answer: 'MKP Hawaii is a chapter of The ManKind Project, a global nonprofit [501 (c)(3)] organization that is non-religious and non-partisan. MKP conducts challenging and rewarding programs for men at every stage of life.'
       - question: Is MKP a cult?
         answer: |-
           No. We're a community of ordinary men who come together to support each other in becoming better men.
@@ -50,7 +48,7 @@ sections:
           We all have blind spots. Maybe we get defensive when criticized, struggle to express anger constructively, or repeat unhealthy patterns in relationships without understanding why.
           Shadow work helps us recognize those patterns so we can make more conscious choices.
           It's not supernatural or mystical. It's a way of developing self-awareness and taking responsibility for our behavior.
-      - question: What do King, Warrior, Magician, and Lover mean?
+      - question: 'What do King, Warrior, Magician, and Lover mean?'
         answer: |-
           These are four archetypes, or symbolic models, that we use to explore different aspects of masculinity.
           - King: Leadership, responsibility, generosity, and creating order.
@@ -122,9 +120,12 @@ sections:
           At its heart, MKP is about men supporting men to become the best versions of themselves.
           We're not perfect, enlightened, or somehow above anyone else. We're ordinary men doing our best to live more conscious, connected, and meaningful lives.
           And we believe that's worth coming together for.
-  - _template: contact
-    heading: Still have a question?
+    _template: questions
+  - heading: Still have a question?
     description: Connect with our Hawaii community. We’re here to listen and help you explore.
     label: Let’s talk
     url: /contact/
+    _template: contact
+_template: faq
 ---
+
