@@ -35,7 +35,7 @@ sections:
         - name: Hawaii Open Circle (online)
           host: Monthly open meeting to introduce Hawaii men to the ManKind project.
           day: SUN
-          schedule: 'Every four weeks on Sunday · 6:30 pm – 8:30 pm HST'
+          schedule: 'Every four weeks on Sunday · 6:30 pm – 8:30 pm HST. Next date: 1/24/27'
           format: Online (via Zoom)
           notes: |-
             RSVP to Joseph Kohn (requested, not required): 808-359-6605 or Joseph.Kohn@att.net
