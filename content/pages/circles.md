@@ -32,11 +32,19 @@ sections:
       heading: Open Circles
       description: 'Open Circles welcome men new to MKP and men''s work. They''re a good introduction to the organization and the men involved. '
       groups:
-        - name: Hawaii
-          host: Hosted by the Hawaii community
+        - name: Hawaii Open Circle (online)
+          host: Monthly open meeting to introduce Hawaii men to the ManKind project.
           day: SUN
-          schedule: 'Every four weeks on Sunday · 6:30 am – 8:30 am HT'
-          format: Online
+          schedule: 'Every four weeks on Sunday · 6:30 pm – 8:30 pm HST'
+          format: Online (via Zoom)
+          notes: |-
+            Next date: Jan 24, 2027
+
+            RSVP to Joseph Kohn (requested, not required): 808-359-6605 or Joseph.Kohn@att.net
+
+            The Join Meeting Link is: https://mkpusa.zoom.us/j/86703334606?pwd=Spruyx0FALp5imKKMm7ObjbZCvHxGN.1
+            Meeting ID is: 867 0333 4606
+            The Passcode is: 657869
           registrationUrl: 'https://bk271.infusionsoft.app/app/form/hawaii-omg'
         - name: National Online Men’s Group
           host: 'Free, confidential, and facilitated'
