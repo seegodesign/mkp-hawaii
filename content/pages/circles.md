@@ -7,12 +7,12 @@ sections:
   - heading: An Ancient Tradition for the Modern Man.
     firstHeading: History and Modernity
     firstParagraphs:
-      - 'For thousands of years, men have gathered in circles to share wisdom, face challenges, celebrate victories, and support one another through life''s transitions. Somewhere along the way, many of us lost touch with this tradition.'
-      - 'Our men''s circles, including Open Circles and Integration Groups (I-Groups), bring together everyday men from all walks of life who share a desire to grow, live with integrity, and become better men, fathers, partners, and leaders.'
+      - 'For thousands of years, men have gathered in circles to share wisdom, face challenges, celebrate victories, and support one another through life''s transitions.'
+      - 'Our circles bring together everyday men from all walks of life who share a desire to grow, live with integrity, and become better men, fathers, partners, and leaders.'
     secondHeading: A place to show up as you are.
     secondParagraphs:
-      - 'In a world that often expects men to figure everything out on their own, we offer a place where you can put down the armor, speak honestly, and be heard without judgment.'
-      - 'We don''t try to fix each other. We don''t give unsolicited advice. We honor confidentiality, challenge each other with compassion, and take responsibility for our own growth.'
+      - 'In a world that often expects men to figure everything out on their own, we offer a place to put down the armor, speak honestly, and be heard without judgment.'
+      - 'We don''t try to "fix" each other. We don''t give unsolicited advice. We honor confidentiality, challenge each other with compassion, and take responsibility for our own growth.'
       - You don't need to have it all figured out. You just need to show up as you are.
     _template: tradition
   - howItWorks:
