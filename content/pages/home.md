@@ -31,7 +31,7 @@ sections:
     circlesImageAlt: An overhead view of a group lying in concentric circles on sunlit grass
     _template: circles
   - weekendHeading: The New Warrior Training Adventure
-    weekendDescription: 'A 48-hour experiential weekend for men ready to go deeper, break through old patterns, and connect with what truly matters.'
+    weekendDescription: 'A challenging, supportive, experiential weekend for men ready to go deeper, break through old patterns, and connect with what truly matters.'
     weekendImage: /uploads/heros/nwta-hawaii.avif
     _template: weekend
   - events:
