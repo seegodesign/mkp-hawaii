@@ -46,11 +46,11 @@ sections:
             Meeting ID is: 867 0333 4606
             The Passcode is: 657869
           registrationUrl: 'https://bk271.infusionsoft.app/app/form/hawaii-omg'
-        - name: National Online Men’s Group
-          host: 'Free, confidential, and facilitated'
+        - name: National Open Circle (online)
+          host: 'Weekly open meeting hosted by the national organization. '
           day: TUE
-          schedule: 'Every Tuesday · 7:30 pm – 9:00 pm Eastern Time'
-          format: Online
+          schedule: 'Every Tuesday · 7:30 pm – 9:00 pm Eastern Time. Local time (HST) varies based on the season.'
+          format: Online (via Zoom)
           notes: Seating is limited. Register in advance; same-day registration may not allow you to attend that evening. Your confirmation email contains instructions for joining.
           registrationUrl: 'https://bk271.infusionsoft.app/app/form/national-oomg'
       nationalHeading: More Open Circles
