@@ -62,8 +62,8 @@ sections:
       nationalDescription: 'MKP communities across the country host regular open circles, and anyone is welcome to join. Explore the national directory for more groups and current schedules. This link opens in a new window.'
       nationalUrl: 'https://mkpusa.org/mens-group/'
     _template: openCircles
-  - heading: I-Groups
-    description: Connect with your island coordinator for current circles and ways to join.
+  - heading: I-Groups (Integration Groups)
+    description: 'I-Groups are in-person men''s circles, typically comprised of men who have completed some level of MKP training, or have experience with men''s work. '
     _template: coordinators
 _template: circles
 ---
