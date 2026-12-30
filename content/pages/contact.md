@@ -22,7 +22,8 @@ sections:
         url: '#email-title'
     _template: connection
   - heading: Community coordinators
-    description: Connect with the coordinator on your island for local circles and ways to get involved.
+    description: Connect with the coordinator on your island for info on local men's circles and other ways to get involved.
+    showCircleListings: false
     _template: coordinators
 _template: contact
 ---
