@@ -44,22 +44,6 @@ sections:
       - title: Michael learns to connect
         vimeoId: '1144403910'
     _template: stories
-  - weekendContacts:
-      - name: Sam Molitas
-        location: Maui
-        description: Sam is a certified co-leader and has staffed over 40 NWTA weekends.
-        phone: 808-854-7243
-        email: sam_molitas@hotmail.com
-      - name: Joel Cosseboom
-        location: Oʻahu
-        phone: (808) 778-1304
-        email: joel@cosseboom.com
-      - name: Jordan Doronila
-        location: Los Angeles
-        phone: 973-902-2601
-        email: jmdoronila@ucla.edu
-    contactsHeading: Talk with the enrollment team
-    _template: event
 _template: weekend
 ---
 
