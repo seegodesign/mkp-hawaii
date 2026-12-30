@@ -1,7 +1,7 @@
 ---
 title: Circles & I-Groups | ManKind Project Hawaii
 heading: Men's Circles across Hawaii
-description: 'MKP''s circles provide regular support, accountability, and growth to successfully navigate the challenges of daily life. Circles meet on Oahu, Maui, Kauai, and the Island of Hawaii.'
+description: 'MKP''s circles provide regular support, accountability, and growth to successfully navigate the challenges of daily life. Groups meet on Oahu, Maui, Kauai, and the Island of Hawaii, as well as online.'
 heroImage: /uploads/mens-circle.png
 sections:
   - heading: An Ancient Tradition for the Modern Man
@@ -63,7 +63,7 @@ sections:
       nationalUrl: 'https://mkpusa.org/mens-group/'
     _template: openCircles
   - heading: I-Groups (Integration Groups)
-    description: 'I-Groups are in-person men''s circles, typically comprised of men who have completed some level of MKP training, or have experience with men''s work. '
+    description: 'I-Groups are in-person men''s circles, typically comprised of men who have completed some level of MKP training, or have experience with men''s work. Each group sets its own membership and visitor agreements; your island coordinator can help you find a fit.'
     _template: coordinators
 _template: circles
 ---
