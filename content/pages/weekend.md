@@ -20,7 +20,7 @@ sections:
     aboutHeading: About the weekend
     hawaiiHeading: In Hawaii (and beyond)
     _template: invitation
-  - heading: 'Next Hawaii NWTA: Maui, March 2027'
+  - heading: 'Next Hawaii NWTA: March 2027 on Maui'
     description: 'Join us for a personal adventure at Camp Maluhia on Maui. '
     _template: booking
   - practicalLogistics:
