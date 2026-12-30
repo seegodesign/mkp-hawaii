@@ -1,5 +1,5 @@
 ---
-title: Circles & I-Groups | ManKind Project Hawaii
+title: Men's Support Groups Across Hawaii | MKP Hawaii
 heading: Men's Circles across Hawaii
 description: 'MKP''s circles provide regular support, accountability, and growth to successfully navigate the challenges of daily life. Groups meet on Oahu, Maui, Kauai, and the Island of Hawaii, as well as online.'
 heroImage: /uploads/mens-circle.png
