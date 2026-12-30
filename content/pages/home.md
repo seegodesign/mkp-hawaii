@@ -4,22 +4,22 @@ heading: Connection. Support. Transformation.
 heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
 sections:
   - aboutMkp: |
-      The ManKind Project is **men’s community for the 21st Century**. MKP USA is a nonprofit training and education organization with three decades of proven success hosting **life-changing experiential personal development programs** for men. MKP supports a global network of peer-facilitated men’s groups and supports men in leading lives of **integrity, authenticity, and service**.
+      The ManKind Project is men’s community for the 21st Century. We've hosted peer-facilitated **men's circles** and life-changing  **personal development programs** for four decades. We are non-profit, non-religious, and non-partisan.
     whyWeExist: |
-      We believe that **emotionally mature, powerful, compassionate, and purpose-driven men** will help heal some of our society’s deepest wounds. We support the powerful brilliance of men and we are willing to look at, and **take full responsibility** for, the pain we are also capable of creating – and suffering. We care deeply about **men, our families, communities, and the planet**.
+      We support the powerful brilliance of men pursuing lives of integrity, authenticity, and service. We believe that emotionally mature, purpose-driven, and compassionate men can help heal ourselves and society. We care deeply about our families, communities, and the planet.  
     aboutHeading: What is MKP?
     whyHeading: Why we exist
     _template: introduction
   - valuesHeading: ''
     valueItems:
       - label: Connection
-        description: 'Building authentic connections with other men through trust, vulnerability, and mutual support. A place where men can be themselves without judgment.'
+        description: 'Building authentic connections with other men through trust, vulnerability, and mutual support. '
         icon: users-round
       - label: Growth
-        description: 'Developing self-awareness, confronting blind spots, exploring shadow work, and breaking patterns that no longer serve us.'
+        description: 'Developing self-awareness, confronting blind spots, and breaking patterns that no longer serve us.'
         icon: sprout
       - label: Leadership
-        description: 'Learning to lead with integrity, take responsibility for our actions, establish healthy boundaries, and show up more fully in our families and communities.'
+        description: 'Living with integrity, taking responsibility for our actions, establishing healthy boundaries, and showing up fully in our families and communities.'
         icon: heart-handshake
       - label: Purpose
         description: 'Discovering what truly matters, living with intention, and using our strengths to make a positive difference in the lives of others.'
