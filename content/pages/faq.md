@@ -13,9 +13,9 @@ sections:
           There's no expectation that you abandon your beliefs, change your lifestyle, or devote your life to MKP. We're simply men who have discovered that life is better when we don't have to figure everything out alone.
       - question: Is MKP a religious or spiritual organization?
         answer: |-
-          Not really. Although some of our practices draw from psychology, mythology, and ancient traditions, we're not a religious or spiritual organization.
-          Our members come from all walks of life. We're fathers, husbands, tradesmen, professionals, artists, business owners, and retirees. Some of us are spiritual. Some aren't. We have different beliefs, backgrounds, and perspectives.
-          What brings us together isn't a shared ideology. It's a desire to grow, build meaningful friendships, and live with greater integrity.
+          No. While our inspirations draw from psychology, mythology, and ancient traditions, we're not a religious or spiritual organization.
+          Our members come from all walks of life -- we're fathers, husbands, tradesmen, professionals, artists, business owners, and retirees. Some of us are spiritual, and some aren't. We respect different beliefs, backgrounds, and perspectives.
+          What brings us together is a shared desire to grow, build meaningful friendships, and live with greater integrity.
       - question: What happens in a men's circle?
         answer: |-
           We sit together, check in about what's happening in our lives, and give each other space to be heard.
