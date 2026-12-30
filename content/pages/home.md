@@ -38,8 +38,8 @@ sections:
     testimonials:
       - quote: I came looking for connection. What stayed with me was the feeling that I could show up as myself.
         name: Participant name
-      - quote: Having space to listen and be heard helped me see new possibilities in my life.
-        name: Participant name
+      - quote: 'When a friend recommended MKP, I resisted -- "I''m an introvert, I don''t like groups, and I don''t trust men." Ten years later, I still get so much out of it. '
+        name: 'Jerri, Maui'
       - quote: Having space to listen and be heard helped me see new possibilities in my life.
         name: Participant name
     videos: []
