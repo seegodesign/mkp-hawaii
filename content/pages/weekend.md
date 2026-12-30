@@ -46,9 +46,9 @@ sections:
       - Prices vary by location; the average is $995 US.
       - 'Includes accommodations, meals, and materials.'
       - Financial assistance and payment plans are often available.
-    heading: Logistics and costs
+    heading: What to Expect
     logisticsHeading: Logistics
-    costsHeading: Costs
+    costsHeading: Investment
     _template: practical
   - heading: Your next adventure.
     description: Join us for the next New Warrior Training Adventure in Hawaii.
