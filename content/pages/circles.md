@@ -30,7 +30,7 @@ sections:
     _template: format
   - openCircles:
       heading: Open Circles
-      description: 'Open Circles welcome men with or without prior MKP training. Join a group hosted by the Hawaii community, or connect with men through national online circles. Hawaii currently has one open group.'
+      description: 'Open Circles welcome men new to MKP and men''s work. They''re a good introduction to the organization and the men involved. '
       groups:
         - name: Hawaii
           host: Hosted by the Hawaii community
