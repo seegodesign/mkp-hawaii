@@ -54,12 +54,12 @@ sections:
         description: 'A weekend of personal growth, honest conversation, and connection with other men.'
         contactName: Sam Molitas • sam_molitas@hotmail.com
         contactUrl: /contact/
-      - title: Community Connection Circle
-        date: Date to be confirmed
-        time: Time to be confirmed · HST
-        location: Location to be confirmed
-        description: 'A sample community gathering for men to connect, listen, and learn about our local circles. Details are still being planned.'
-        contactName: Circle host to be confirmed
+      - title: Oahu Open Circle
+        date: Every other Sunday
+        time: '2:00pm - 4:00pm'
+        location: This park in Oahu
+        description: 'Open to all men as a way to learn more about MKP. '
+        contactName: Mike Davis • 800-555-1212
         contactUrl: /contact/
     heading: Upcoming events across Hawaii
     description: 'Find a place to connect, grow, and take your next step.'
