@@ -257,12 +257,6 @@ export const corePages: Collection = {
           ]),
           block('testimonials', 'Participant stories', [
             {
-              type: 'boolean',
-              name: 'testimonialsApproved',
-              label:
-                'Testimonials are approved for publication (removes sample labels)',
-            },
-            {
               type: 'object',
               name: 'testimonials',
               label: 'Text testimonials',

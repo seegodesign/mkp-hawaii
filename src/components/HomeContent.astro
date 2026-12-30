@@ -238,22 +238,27 @@ const valueIcons: Record<string, typeof UsersRound> = {
               </div>
               <div class="testimonial-grid">
                 {section.testimonials?.map(
-                  (story) =>
+                  (story, storyIndex) =>
                     story && (
+                      <testimonial-card>
                       <figure
                         class="card testimonial-card"
                         data-tina-field={tinaField(story)}
                       >
                         <blockquote>
-                          <p>“{story.quote}”</p>
+                          <p class="testimonial-excerpt" data-tina-field={tinaField(story, "quote")}>“{story.quote}”</p>
                         </blockquote>
                         <figcaption>
-                          {story.name}
-                          {!section.testimonialsApproved && (
-                            <span>Sample testimonial</span>
-                          )}
+                          &mdash; {story.name}
                         </figcaption>
+                        <button class="text-link testimonial-open" type="button" hidden aria-haspopup="dialog">Read full story<span class="sr-only"> from {story.name}</span></button>
+                        <dialog class="testimonial-dialog" aria-labelledby={`${id("testimonial-dialog")}-${storyIndex}`}>
+                          <h3 id={`${id("testimonial-dialog")}-${storyIndex}`}>Story from {story.name}</h3>
+                          <blockquote><p>“{story.quote}”</p></blockquote>
+                          <button class="button button-navy testimonial-close" type="button">Close</button>
+                        </dialog>
                       </figure>
+                      </testimonial-card>
                     ),
                 )}
               </div>
@@ -309,3 +314,27 @@ const valueIcons: Record<string, typeof UsersRound> = {
   })}
 </main>
 <SiteFooter />
+
+<script>
+  class TestimonialCard extends HTMLElement {
+    private controller?: AbortController;
+
+    connectedCallback() {
+      const button = this.querySelector<HTMLButtonElement>('.testimonial-open');
+      const dialog = this.querySelector<HTMLDialogElement>('dialog');
+      if (!button || !dialog) return;
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      this.setAttribute('data-interactive', '');
+      button.hidden = false;
+      button.addEventListener('click', () => dialog.showModal(), { signal });
+      dialog.querySelector<HTMLButtonElement>('.testimonial-close')?.addEventListener('click', () => dialog.close(), { signal });
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+    }
+  }
+
+  if (!customElements.get('testimonial-card')) customElements.define('testimonial-card', TestimonialCard);
+</script>
