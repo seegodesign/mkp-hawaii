@@ -44,8 +44,8 @@ sections:
       - 'Leadership: Internationally certified leader team.'
     practicalCosts:
       - Prices vary by location; the average is $995 US.
-      - 'Includes accommodations, meals, and materials.'
       - Financial assistance and payment plans are often available.
+      - 'Includes accommodations, meals, and materials.'
     heading: What to Expect
     logisticsHeading: Logistics
     costsHeading: Investment
