@@ -20,15 +20,9 @@ sections:
     aboutHeading: About the weekend
     hawaiiHeading: In Hawaii (and beyond)
     _template: invitation
-  - storiesHeading: Hear from men who have done the weekend
-    stories:
-      - title: Steve discovers how we show up
-        vimeoId: '1144403915'
-      - title: Matt finds his power
-        vimeoId: '1144403906'
-      - title: Michael learns to connect
-        vimeoId: '1144403910'
-    _template: stories
+  - heading: Your next adventure.
+    description: Join us for the next New Warrior Training Adventure in Hawaii.
+    _template: booking
   - practicalLogistics:
       - 'Duration: 48 hours, Friday evening to Sunday afternoon.'
       - 'Location: Camp facility with group accommodations.'
@@ -41,9 +35,15 @@ sections:
     logisticsHeading: Logistics
     costsHeading: Investment
     _template: practical
-  - heading: Your next adventure.
-    description: Join us for the next New Warrior Training Adventure in Hawaii.
-    _template: booking
+  - storiesHeading: Hear from men who have done the weekend
+    stories:
+      - title: Steve discovers how we show up
+        vimeoId: '1144403915'
+      - title: Matt finds his power
+        vimeoId: '1144403906'
+      - title: Michael learns to connect
+        vimeoId: '1144403910'
+    _template: stories
   - weekendContacts:
       - name: Sam Molitas
         location: Maui
