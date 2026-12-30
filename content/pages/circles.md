@@ -4,7 +4,7 @@ heading: Men's Circles across Hawaii
 description: 'MKP''s circles provide regular support, accountability, and growth to successfully navigate the challenges of daily life. Circles meet on Oahu, Maui, Kauai, and the Island of Hawaii.'
 heroImage: /uploads/mens-circle.png
 sections:
-  - heading: An Ancient Tradition for the Modern Man.
+  - heading: An Ancient Tradition for the Modern Man
     firstHeading: Gather in support
     firstParagraphs:
       - 'For thousands of years, men have gathered in circles to share wisdom, face challenges, celebrate victories, and support one another through life''s transitions.'
