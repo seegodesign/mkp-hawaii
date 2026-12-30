@@ -1,5 +1,5 @@
 ---
-title: The Weekend · New Warrior Training Adventure | ManKind Project Hawaii
+title: New Warrior Training Adventure NWTA Weekend in Hawaii | MKP Hawaii
 heading: New Warrior Training Adventure
 description: The NWTA is a life affirming personal development event.  It’s the most widely recognized modern initiation experience for men in the world.
 heroImage: /uploads/heros/nwta-hawaii.avif
