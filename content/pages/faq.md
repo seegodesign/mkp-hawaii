@@ -99,8 +99,7 @@ sections:
           You don't need to be in crisis to benefit from meaningful connection and personal growth.
       - question: Will I be pressured to sign up or pay for something?
         answer: |-
-          Our goal is to create a welcoming community, not to sell anyone on a particular path.
-          The NWTA is a paid training experience, while local men's circles may have different arrangements depending on the group.
+          Our goal is to create a welcoming community, not to sell anyone on a particular path. Most men's circles are free to join and participate in. The NWTA weekend is a paid training experience.
           You're welcome to ask about costs, commitments, and expectations before participating. We want men to make informed decisions without pressure.
       - question: What if MKP isn’t right for me?
         answer: |-
