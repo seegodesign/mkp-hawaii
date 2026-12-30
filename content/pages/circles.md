@@ -13,7 +13,6 @@ sections:
     secondParagraphs:
       - 'In a world that often expects men to figure everything out on their own, we offer a place to put down the armor, speak honestly, and be heard without judgment.'
       - 'We don''t try to "fix" each other. We don''t give unsolicited advice. We honor confidentiality, challenge each other with compassion, and take responsibility for our own growth.'
-      - You don't need to have it all figured out. You just need to show up as you are.
     _template: tradition
   - howItWorks:
       - icon: calendar
