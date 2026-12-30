@@ -34,24 +34,6 @@ sections:
     weekendDescription: 'A challenging, supportive, experiential weekend for men ready to go deeper, break through old patterns, and connect with what truly matters.'
     weekendImage: /uploads/heros/nwta-hawaii.avif
     _template: weekend
-  - events:
-      - title: New Warrior Training Adventure
-        date: Dates to be confirmed
-        time: Time to be confirmed · HST
-        location: Hawaii · venue to be confirmed
-        description: 'A weekend of personal growth, honest conversation, and connection with other men.'
-        contactName: Hawaiʻi team · individual contact to be confirmed
-        contactUrl: /contact/
-      - title: Community Connection Circle
-        date: Date to be confirmed
-        time: Time to be confirmed · HST
-        location: Location to be confirmed
-        description: 'A sample community gathering for men to connect, listen, and learn about our local circles. Details are still being planned.'
-        contactName: Circle host to be confirmed
-        contactUrl: /contact/
-    heading: Upcoming events across Hawaii
-    description: 'Find a place to connect, grow, and take your next step.'
-    _template: events
   - testimonialsApproved: false
     testimonials:
       - quote: I came looking for connection. What stayed with me was the feeling that I could show up as myself.
@@ -64,6 +46,24 @@ sections:
     heading: Every man has a story.
     description: Connection looks different for everyone. Hear what it can mean.
     _template: testimonials
+  - events:
+      - title: New Warrior Training Adventure
+        date: 'March 12 - 14, 2027'
+        time: 48 hours (Friday 5pm to Sunday 5pm)
+        location: 'Camp Maluhia, Maui, Hawaii'
+        description: 'A weekend of personal growth, honest conversation, and connection with other men.'
+        contactName: Sam Molitas • sam_molitas@hotmail.com
+        contactUrl: /contact/
+      - title: Community Connection Circle
+        date: Date to be confirmed
+        time: Time to be confirmed · HST
+        location: Location to be confirmed
+        description: 'A sample community gathering for men to connect, listen, and learn about our local circles. Details are still being planned.'
+        contactName: Circle host to be confirmed
+        contactUrl: /contact/
+    heading: Upcoming events across Hawaii
+    description: 'Find a place to connect, grow, and take your next step.'
+    _template: events
 _template: home
 ---
 
