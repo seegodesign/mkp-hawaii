@@ -26,7 +26,7 @@ sections:
         icon: hand-heart
     _template: principles
   - circlesHeading: Men’s Circles
-    circlesDescription: 'Regular, peer-led circles where men find support, accountability, and space for emotional growth. Connect with other men and bring the work into your everyday life.'
+    circlesDescription: 'Peer-led circles across the Hawaiian islands where men find support, accountability, and space for emotional growth.'
     circlesImage: /uploads/mens-circle.png
     circlesImageAlt: An overhead view of a group lying in concentric circles on sunlit grass
     _template: circles
