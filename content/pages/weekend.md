@@ -20,15 +20,6 @@ sections:
     aboutHeading: About the weekend
     hawaiiHeading: In Hawaii (and beyond)
     _template: invitation
-  - logistics:
-      - title: Duration
-        description: 'A 48-hour experience, from Friday evening through Sunday afternoon.'
-      - title: Leadership and staff
-        description: 'Led by an internationally certified leader team with extensive experience in men’s transformational work, and staffed largely by volunteers from the Hawaii MKP community.'
-      - title: Investment
-        description: 'Includes accommodations, meals, materials, and follow-up integration training. Financial assistance and payment plans are often available.'
-    heading: What to expect
-    _template: expectations
   - storiesHeading: Hear from men who have done the weekend
     stories:
       - title: Steve discovers how we show up
