@@ -10,10 +10,10 @@ const { data } = await getCircles();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={data.page.description} />
+    <meta name="description" content={data.page.metaDescription || data.page.description} />
     <meta name="theme-color" content="#003e45" />
     <meta property="og:title" content={data.page.title} />
-    <meta property="og:description" content={data.page.description} />
+    <meta property="og:description" content={data.page.metaDescription || data.page.description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
     <link rel="preload" href="/fonts/lato-regular.ttf" as="font" type="font/ttf" crossorigin />

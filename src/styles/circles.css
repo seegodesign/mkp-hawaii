@@ -216,6 +216,8 @@
   font-size: var(--text-caption);
 }
 .circles-open-notes {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
   max-width: var(--layout-reading);
   margin-top: var(--space-4);
   color: var(--color-text-muted);

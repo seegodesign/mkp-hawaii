@@ -1,6 +1,7 @@
 ---
 import MarkdownLink from './MarkdownLink.astro';
 import { externalLinkAttributes } from '../lib/link-attributes';
+import { safeLink } from '../lib/page-paths';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { sectionElementId } from "../lib/section-ids";
@@ -17,12 +18,11 @@ interface Props {
 const { data } = Astro.props;
 const expectationIcons = [CalendarDays, Users, HandCoins];
 const contactUrl = data.contactUrl || "/contact/";
-const registrationUrl = data.registrationUrl || contactUrl;
-const hasInvitation = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsInvitation");
+const confirmedRegistrationUrl = safeLink(data.registrationUrl);
+const registrationUrl = confirmedRegistrationUrl || safeLink(contactUrl) || "/contact/";
 const hasEvent = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsEvent");
 const hasBooking = data.sections?.some((section) => section?.__typename === "PageWeekendSectionsBooking");
 const upcomingUrl = hasBooking ? "#booking" : hasEvent ? "#upcoming" : contactUrl;
-const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
 ---
 
 <SiteHeader active="weekend" />
@@ -53,9 +53,6 @@ const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
       <p slot="description" class="nw-hero-description" data-tina-field={tinaField(data, "description")}>
         {data.description}
       </p>
-      <a href={exploreUrl} {...externalLinkAttributes(exploreUrl, Astro.url.origin)} class="nw-button nw-button-yellow">
-        Explore the Weekend <WeekendIcon name="down" />
-      </a>
     </Hero>
     {data.sections?.map((section, sectionIndex) => {
       if (!section) return null;
@@ -63,17 +60,16 @@ const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
       switch (section.__typename) {
         case "PageWeekendSectionsInvitation":
           return (
-            <section id={id("explore")} class="intro-columns nw-invitation" aria-labelledby={id("invitation-title")} data-tina-field={tinaField(section)}>
+            <section id={id("explore")} class="intro-columns nw-invitation" aria-label="About the weekend" data-tina-field={tinaField(section)}>
               <div class="container intro-columns-inner">
-                <h2 id={id("invitation-title")} data-tina-field={tinaField(section, "heading")}>{section.heading}</h2>
                 <article>
-                  <h3 data-tina-field={tinaField(section, "aboutHeading")}>{section.aboutHeading}</h3>
+                  <h2 data-tina-field={tinaField(section, "aboutHeading")}>{section.aboutHeading}</h2>
                   <div data-tina-field={tinaField(section, "aboutWeekend")}>
                     <TinaMarkdown components={{ a: MarkdownLink }} content={section.aboutWeekend} />
                   </div>
                 </article>
                 <article>
-                  <h3 data-tina-field={tinaField(section, "hawaiiHeading")}>{section.hawaiiHeading}</h3>
+                  <h2 data-tina-field={tinaField(section, "hawaiiHeading")}>{section.hawaiiHeading}</h2>
                   <div data-tina-field={tinaField(section, "weekendsInHawaii")}>
                     <TinaMarkdown components={{ a: MarkdownLink }} content={section.weekendsInHawaii} />
                   </div>
@@ -249,16 +245,16 @@ const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
               <div class="card card--media nw-next-weekend" id={id("registration-details")} >
                 <div class="nw-next-photo">
                   <img
-                    src={data.heroImage}
-                    alt="Men gathered together on a lawn overlooking the Hawaii coast"
+                    src={section.bookingImage || data.heroImage}
+                    alt={section.bookingImageAlt ?? "Men gathered together on a lawn overlooking the Hawaii coast"}
                     width="1208"
                     height="877"
                     loading="lazy"
-                    data-tina-field={tinaField(data, "heroImage")}
+                    data-tina-field={tinaField(section, "bookingImage")}
                   />
                   <div class="nw-next-photo-caption">
-                    <span>Show up as you are.</span>
-                    <strong>Discover what’s possible.</strong>
+                    <span data-tina-field={tinaField(section, "caption")}>{section.caption ?? "Show up as you are."}</span>
+                    <strong data-tina-field={tinaField(section, "captionEmphasis")}>{section.captionEmphasis ?? "Discover what’s possible."}</strong>
                   </div>
                 </div>
                 <div class="nw-next-booking">
@@ -273,14 +269,14 @@ const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
                   </div>
                   <div class="nw-next-offer">
                     <div class="nw-next-price">
-                      <span class="nw-next-original">
+                      {section.regularPrice && <span class="nw-next-original" data-tina-field={tinaField(section, "regularPrice")}>
                         <span class="sr-only">Regular price </span>
-                        <s>$895</s>
-                      </span>
+                        <s>{section.regularPrice}</s>
+                      </span>}
                       <strong data-tina-field={tinaField(data, "cost")}>
                         {data.cost}
                       </strong>
-                      <span>per person</span>
+                      <span data-tina-field={tinaField(section, "priceUnit")}>{section.priceUnit ?? "per person"}</span>
                     </div>
                     <p
                       class="nw-next-saving"
@@ -288,27 +284,27 @@ const exploreUrl = hasInvitation ? "#explore" : upcomingUrl;
                     >
                       {data.status}
                     </p>
-                    <ul class="nw-next-inclusions">
-                      <li>
-                        <WeekendIcon name="check" /> Includes integration training
-                      </li>
-                      <li>Includes nudity</li>
+                    <ul class="nw-next-inclusions" data-tina-field={tinaField(section, "inclusions")}>
+                      {(section.inclusions ?? []).map((item, index) => item && (
+                        <li data-tina-field={tinaField(section, "inclusions", index)}><WeekendIcon name="check" /> {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div class="nw-next-action">
                     <a
                       class="nw-button nw-button-yellow"
                       href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)}
+                      data-tina-field={tinaField(data, confirmedRegistrationUrl ? "registrationUrl" : "contactUrl")}
                     >
-                      {data.registrationUrl
-                        ? "Register for the Weekend"
-                        : "Ask about registration"}{" "}
+                      {confirmedRegistrationUrl
+                        ? (section.registerLabel ?? "Register for the Weekend")
+                        : (section.contactLabel ?? "Ask about registration")}{" "}
                       <WeekendIcon />
                     </a>
-                    <p>
-                      {data.registrationUrl
-                        ? "Take the next step. Show up as you are."
-                        : "Connect with the Hawaii team to reserve your place."}
+                    <p data-tina-field={tinaField(section, confirmedRegistrationUrl ? "registerNote" : "contactNote")}>
+                      {confirmedRegistrationUrl
+                        ? (section.registerNote ?? "Take the next step. Show up as you are.")
+                        : (section.contactNote ?? "Connect with the Hawaii team to reserve your place.")}
                     </p>
                   </div>
                 </div>

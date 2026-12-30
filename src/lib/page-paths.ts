@@ -1,6 +1,6 @@
 // Shared by the CMS form and the build so invalid URLs cannot be published.
 const reserved = new Set([
-  'home', 'index', 'circles', 'weekend', 'faq', 'contact', 'get-involved',
+  'home', 'index', 'circles', 'groups', 'weekend', 'faq', 'contact', 'get-involved',
   'admin', 'tina-island', 'uploads', 'fonts', '_astro', '_image',
   'favicon', 'robots', 'sitemap',
 ]);

@@ -39,14 +39,9 @@
   padding-block: var(--section-space);
 }
 
-.nw-invitation #invitation-title {
-  grid-column: 1 / -1;
-  color: var(--color-text-heading);
-  text-align: center;
-}
-.nw-invitation article h3 {
-  color: var(--color-action-secondary);
-  margin-bottom: var(--space-5);
+.nw-invitation article h2 {
+  line-height: var(--leading-heading);
+  letter-spacing: normal;
 }
 
 .nw-hero {

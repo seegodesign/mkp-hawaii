@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, Men’s Circles and weekend copy and images, upcoming events (date, time, location, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
+Open http://localhost:4321/admin/index.html to edit **Pages → Home** (use the port Astro prints if 4321 is busy). The homepage title, heading, hero copy and image, Men’s Groups and weekend copy and images, upcoming events (date, time, location, optional Zoom link, description, and contact), text testimonials, and video testimonial links and preview images are editable. Local editing needs no TinaCloud account; saves update the Markdown file on disk. Uploaded media goes into `public/uploads/`.
 
-The homepage uses placeholder event details and sample testimonials until confirmed content is available. Circles opens `/circles/`, Weekend and the homepage training button open `/weekend/`, and Get Involved opens the combined Contact & Get Involved page at `/contact/`. Both pages use unconfirmed event placeholders.
+The homepage uses placeholder event details and sample testimonials until confirmed content is available. Groups opens `/groups/`, Weekend and the homepage training button open `/weekend/`, and Get Involved opens the combined Contact & Get Involved page at `/contact/`. Both pages use unconfirmed event placeholders.
 
 The hero photograph is the provided project asset. The logo comes from [ManKind Project USA](https://mkpusa.org/wp-content/uploads/2017/12/MKPUSA_logo_hor.png), the coastal photograph is by [Pascal Debrunner on Unsplash](https://unsplash.com/photos/KFq835juuy4), and the locally hosted [Inter font](https://github.com/rsms/inter) includes its license in `public/fonts/LICENSE.txt`.
 
@@ -89,9 +89,9 @@ Open **Pages**, choose a core page, and expand **Page sections**. Add a section 
 
 | Page | Available sections |
 | --- | --- |
-| Home | About MKP, Our values, Men’s Circles, Weekend introduction, Upcoming events, Participant stories |
-| Circles | About our circles, How circles work, Open Circles, Island directory |
-| Weekend | The Invitation, What to expect, Enrollment team, Video stories, Logistics and costs, Weekend registration |
+| Home | About MKP, Our values, Men’s Groups, Weekend introduction, Upcoming events, Participant stories |
+| Groups | About our circles, Open Circles, Island directory |
+| Weekend | About the weekend, What to expect, Enrollment team, Video stories, Logistics and costs, Weekend registration |
 | Contact & Get Involved | Email and ways to get involved, plus the shared block library below |
 | FAQ | Questions and answers, Contact invitation |
 
@@ -119,7 +119,7 @@ Rich-text FAQ blocks store their questions in `faqItems` to avoid a GraphQL type
 
 Visit `/weekend/`. In TinaCMS, open **Pages → Weekend** to edit the hero, contact URL, and event dates, venue, price, status, and booking URL. Open **Page sections** for the two-column introduction (about the weekend and weekends in Hawaii/around the world), What to expect highlights (duration, leadership and staff, investment), participant stories, and logistics/costs. Content is stored in `content/pages/weekend.md`. Both pages share `src/components/SiteHeader.astro`; the Weekend layout and plain CSS styling live in `src/components/WeekendContent.astro` and `src/styles/weekend.css`.
 
-The **Weekend registration** section displays the dates, location, cost, registration status, and booking link. The **Enrollment team** section follows it and uses **Weekend contacts**, displaying first names, editable photos, and clickable email and phone links.
+The **Weekend registration** section controls its image and alternative text, caption, regular price, price unit, registration details, and button text and notes. Dates, location, cost, status, and registration URL are editable in the Weekend page fields. The **Enrollment team** section follows it and uses **Weekend contacts**, displaying first names, editable photos, and clickable email and phone links.
 
 Leave the registration URL empty until the booking destination is confirmed. The registration button then opens the contact page with an explicit explanation. Before launch, confirm logistical and policy details.
 
@@ -139,19 +139,19 @@ Visit `/faq/`, linked from desktop and mobile navigation and both footers. In Ti
 
 The page is seeded with the supplied MKP Hawaii overview and all 19 answers from the attachment. The attachment contained no question headings, so matching questions were inferred. Answers use native HTML details/summary controls, which work with keyboards and without JavaScript; multiple answers can remain open at once.
 
-## Circles page
+## Groups page
 
-Visit `/circles/` from desktop or mobile navigation. In TinaCMS, open **Pages → Circles** to edit the hero, how circles work (including icons and Open Circle / I-Group descriptions), and Open Circle listings. Content lives in `content/pages/circles.md`; live editing uses the Circles Tina island.
+Visit `/groups/` from desktop or mobile navigation. In TinaCMS, open **Pages → Groups** to edit the hero, page sections, and Open Circle listings. Content lives in `content/pages/circles.md`; live editing uses the Circles Tina island. The former `/circles/` URL redirects to `/groups/`.
 
-Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaii island directories on November 22, 2026. Public source listings remain in the shared CMS records; Circles hides these links. Reconfirm these details with the community as roles change; update **Community Coordinators** in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaii contact form and published area email.
+Coordinator names, email addresses, and phone numbers were sourced from the public MKP Hawaii island directories on November 22, 2026. Public source listings remain in the shared CMS records; Groups hides these links. Reconfirm these details with the community as roles change; update **Community Coordinators** in TinaCMS. Email buttons open a message with an island-specific subject, and phone links open the dialer. General inquiries link to the existing Hawaii contact form and published area email.
 
-The **Open Circles section** fields control the introduction, Hawaii and national group listings (host, day, schedule, format, registration notes, and registration URL), and national directory description/link. The initial Hawaii online listing and registration URL were supplied by the site owner; the every-four-weeks Sunday schedule, 6:30–8:30 am HT, also appears in [MKP USA’s directory](https://mkpusa.org/mens-group/). The national online group meets Tuesdays, 7:30–9 pm Eastern Time, with advance registration recommended; its direct registration URL was also supplied by the site owner. Keep schedules current and include the time zone. Open Circle listings are separate from the island directory’s unconfirmed circle counts.
+The **Open Circles section** fields control the introduction, Hawaii and national group listings (host, day, schedule, format, registration notes, and registration URL), and national directory description/link. The initial Hawaii online listing and registration URL were supplied by the site owner; the every-four-weeks Sunday schedule, 6:30–8:30 am HT, also appears in [MKP USA’s directory](https://mkpusa.org/mens-group/). The national online group meets Tuesdays, 7:30–9 pm Eastern Time, with advance registration recommended; its direct registration URL was also supplied by the site owner. Registration notes preserve line breaks and automatically link web and email addresses; use `[link text](https://example.com)` or `[email us](mailto:hello@example.com)` for a custom link label. Keep schedules current and include the time zone. Open Circle listings are separate from the island directory’s unconfirmed circle counts.
 
 The island directory replaces the interactive map. Each entry in the shared **Community Coordinators** collection has optional **Active circle count** and **General circle locations** fields. Leave both blank until confirmed: an absent count stays hidden, and absent locations show “Contact the island coordinator for current circle locations.” Enter locations as place names; the page supplies “Active circles in …”. Count circles separately from locations, and use zero only when confirmed. These fields and coordinator details support Tina click-to-edit and live previews.
 
 The page explains typical meeting frequency and duration and the difference between Open Circles and I-Groups. Open Circles welcome men without prior training; I-Group membership and visitor agreements vary. This distinction follows [MKP USA’s men’s group overview](https://mkpusa.org/mens-group/) and the [MKP men’s group / I-Group toolkit](https://www.wvmkp.org/wp-content/uploads/2022/04/Mens-Group-and-I-Group-Tool-Kit-2021-DH.pdf).
 
-The Circles island directory also shows **Named circles and schedules**, editable under **Community Coordinators**. Six named I-Groups and their schedules were transcribed from the site owner's screenshot of the previous directory on December 12, 2026. These historical listings do not establish current active-circle counts. Their schedules are marked unconfirmed until **Schedule confirmed as current** is enabled after coordinator confirmation. Times are shown in Hawaii Standard Time. The screenshot lists three named Maui groups; the separately confirmed total of four and Upcountry location remain intact. The Contact page keeps the shorter coordinator directory without named schedules.
+The Groups island directory also shows **Named circles and schedules**, editable under **Community Coordinators**. Six named I-Groups and their schedules were transcribed from the site owner's screenshot of the previous directory on December 12, 2026. These historical listings do not establish current active-circle counts. Their schedules are marked unconfirmed until **Schedule confirmed as current** is enabled after coordinator confirmation. Times are shown in Hawaii Standard Time. The screenshot lists three named Maui groups; the separately confirmed total of four and Upcountry location remain intact. The Contact page keeps the shorter coordinator directory without named schedules.
 
 ## Creating pages in the CMS
 
@@ -164,6 +164,8 @@ Open **Navigation** in the CMS to add, remove, or reorder header and footer link
 The five existing pages remain in **Pages**, with creation and deletion disabled. Custom pages are stored in `content/custom-pages/*.md`; navigation is stored in `content/settings/navigation.json`. `src/pages/[...slug].astro` builds all custom page routes, including collections larger than one API response. The CMS validates filenames before saving, and the build independently rejects reserved or malformed URLs, including nested paths. Keep published filenames stable; a URL rename requires updating inbound links and adding a redirect in code.
 
 Custom pages use the existing Tina island preview endpoint. Navigation can be edited in its global form or selected through its links in a page preview. Deploy using the existing production build workflow (`npm run build`); local builds point at the local Tina server and must not be deployed. No new hosting services or credentials are needed.
+
+Each built-in page has a **Meta description** field in TinaCMS for search results and link sharing. Custom pages use their existing **Meta description** field for the same purpose; this is separate from the visible introduction.
 
 ## Shared design rules
 
@@ -179,8 +181,8 @@ After UI changes, use `npm run check`, relevant existing tests, and the running 
 
 ## Contact & Get Involved
 
-`/contact/` combines the team email and ways to join a circle, explore the weekend, or volunteer. Its inquiry form uses the same Infusionsoft form and Hawaii routing fields as the existing MKP Hawaii contact site, including the provider's reCAPTCHA scripts. Verify submissions with MKP USA when changing its integration or before launch. Edit **Pages → Contact & Get Involved** for the introduction, contact copy, email address, and community paths. The former `/get-involved/` URL permanently redirects to `/contact/`; keep its slug reserved. Navigation has one entry for the combined page. The removed “A little curious?” strip remains absent.
+`/contact/` provides an inquiry form, editable social links, and community coordinator contacts. The national social accounts are listed by [ManKind Project USA](https://mkpusa.org/resources-for-new-warriors/). Its inquiry form uses the same Infusionsoft form and Hawaii routing fields as the existing MKP Hawaii contact site, including the provider's reCAPTCHA scripts. Verify submissions with MKP USA when changing its integration or before launch. Edit **Pages → Contact & Get Involved** for the introduction, contact copy, email address, and community paths. The former `/get-involved/` URL permanently redirects to `/contact/`; keep its slug reserved. Navigation has one entry for the combined page. The removed “A little curious?” strip remains absent.
 
 ## Shared community coordinators
 
-Edit **Community Coordinators** in TinaCMS to manage the island contacts used on both Circles and Contact. The single protected settings document is `content/settings/community-coordinators.json`; coordinator records no longer live in `content/pages/circles.md`. Names, islands, email addresses, phone numbers, public source links, optional photos, and optional circle counts/locations are shared. Contact displays photos in a strip, with placeholders until photos are added. `CommunityCoordinators.astro` renders the directory on both pages and registers its shared query with Tina for click-to-edit and live previews. Future pages can reuse the component or `getCommunityCoordinators()` from `src/lib/tina/community-coordinators.ts`. Production saves publish through the existing Git-triggered build.
+Edit **Community Coordinators** in TinaCMS to manage the island contacts used on both Groups and Contact. The single protected settings document is `content/settings/community-coordinators.json`; coordinator records no longer live in `content/pages/circles.md`. Names, islands, email addresses, phone numbers, public source links, optional photos, and optional circle counts/locations are shared. Contact displays photos in a strip, with placeholders until photos are added. `CommunityCoordinators.astro` renders the directory on both pages and registers its shared query with Tina for click-to-edit and live previews. Future pages can reuse the component or `getCommunityCoordinators()` from `src/lib/tina/community-coordinators.ts`. Production saves publish through the existing Git-triggered build.

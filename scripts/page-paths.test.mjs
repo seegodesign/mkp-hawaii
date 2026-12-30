@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { slugError, linkError, safeLink } from '../src/lib/page-paths.ts';
 
 test('custom page URLs reject core routes, system paths, and nested or malformed names', () => {
-  for (const slug of ['home', 'index', 'circles', 'weekend', 'faq', 'contact', 'get-involved', 'admin', 'tina-island', 'uploads', 'fonts', '_astro', '_image', 'robots', 'sitemap', '', '../contact', 'about/team', 'About', 'our--mission', '-mission', 'mission-', 'about.md', 'about?x=1', null]) {
+  for (const slug of ['home', 'index', 'circles', 'groups', 'weekend', 'faq', 'contact', 'get-involved', 'admin', 'tina-island', 'uploads', 'fonts', '_astro', '_image', 'robots', 'sitemap', '', '../contact', 'about/team', 'About', 'our--mission', '-mission', 'mission-', 'about.md', 'about?x=1', null]) {
     assert.ok(slugError(slug), `Should reject ${slug}`);
   }
   for (const slug of ['our-mission', 'community', '2027-events']) assert.equal(slugError(slug), undefined);

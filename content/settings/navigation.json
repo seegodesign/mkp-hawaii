@@ -1,8 +1,8 @@
 {
   "headerLinks": [
     {
-      "label": "Circles",
-      "url": "/circles/"
+      "label": "Groups",
+      "url": "/groups/"
     },
     {
       "label": "The Weekend",
@@ -20,8 +20,8 @@
   ],
   "footerLinks": [
     {
-      "label": "Circles",
-      "url": "/circles/"
+      "label": "Groups",
+      "url": "/groups/"
     },
     {
       "label": "Weekend",

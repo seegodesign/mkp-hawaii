@@ -40,6 +40,14 @@ function block(name: string, label: string, fields: TinaField[]): Template {
   };
 }
 
+const metaDescription: TinaField = {
+  type: 'string',
+  name: 'metaDescription',
+  label: 'Meta description',
+  description: 'Used in search results and when sharing this page.',
+  ui: { component: 'textarea' },
+};
+
 export const corePages: Collection = {
   name: 'page',
   label: 'Pages',
@@ -50,7 +58,7 @@ export const corePages: Collection = {
     router: ({ document }) => {
       const routes: Record<string, string> = {
         home: '/',
-        circles: '/circles/',
+        circles: '/groups/',
         weekend: '/weekend/',
         faq: '/faq/',
         contact: '/contact/',
@@ -70,6 +78,7 @@ export const corePages: Collection = {
           isTitle: true,
           required: true,
         },
+        metaDescription,
         {
           type: 'string',
           name: 'heading',
@@ -158,27 +167,27 @@ export const corePages: Collection = {
               ],
             },
           ]),
-          block('circles', 'Men’s Circles', [
+          block('circles', 'Men’s Groups', [
             {
               type: 'string',
               name: 'circlesHeading',
-              label: 'Men’s Circles heading',
+              label: 'Men’s Groups heading',
             },
             {
               type: 'string',
               name: 'circlesDescription',
-              label: 'Men’s Circles description',
+              label: 'Men’s Groups description',
               ui: { component: 'textarea' },
             },
             {
               type: 'image',
               name: 'circlesImage',
-              label: 'Men’s Circles image',
+              label: 'Men’s Groups image',
             },
             {
               type: 'string',
               name: 'circlesImageAlt',
-              label: 'Men’s Circles image description',
+              label: 'Men’s Groups image description',
             },
           ]),
           block('weekend', 'Weekend introduction', [
@@ -222,6 +231,16 @@ export const corePages: Collection = {
                   required: true,
                 },
                 { type: 'string', name: 'location', label: 'Location' },
+                {
+                  type: 'string',
+                  name: 'zoomUrl',
+                  label: 'Zoom link (optional)',
+                  ui: {
+                    validate: (value) => value && (!/^https:\/\//i.test(value) || linkError(value))
+                      ? 'Enter a valid https:// link.'
+                      : undefined,
+                  },
+                },
                 {
                   type: 'string',
                   name: 'description',
@@ -316,7 +335,7 @@ export const corePages: Collection = {
     },
     {
       name: 'circles',
-      label: 'Circles',
+      label: 'Groups',
       fields: [
         {
           type: 'string',
@@ -325,6 +344,7 @@ export const corePages: Collection = {
           isTitle: true,
           required: true,
         },
+        metaDescription,
         {
           type: 'string',
           name: 'heading',
@@ -334,7 +354,7 @@ export const corePages: Collection = {
         {
           type: 'string',
           name: 'description',
-          label: 'Introduction / search description',
+          label: 'Introduction',
           ui: { component: 'textarea' },
         },
         {
@@ -539,6 +559,7 @@ export const corePages: Collection = {
           isTitle: true,
           required: true,
         },
+        metaDescription,
         {
           type: 'string',
           name: 'heading',
@@ -747,6 +768,17 @@ export const corePages: Collection = {
               required: true,
               ui: { component: 'textarea' },
             },
+            { type: 'image', name: 'bookingImage', label: 'Registration image' },
+            { type: 'string', name: 'bookingImageAlt', label: 'Registration image description' },
+            { type: 'string', name: 'caption', label: 'Image caption' },
+            { type: 'string', name: 'captionEmphasis', label: 'Image caption emphasis' },
+            { type: 'string', name: 'regularPrice', label: 'Regular price (optional)' },
+            { type: 'string', name: 'priceUnit', label: 'Price unit' },
+            { type: 'string', name: 'inclusions', label: 'Registration details', list: true },
+            { type: 'string', name: 'registerLabel', label: 'Registration button text' },
+            { type: 'string', name: 'registerNote', label: 'Registration button note' },
+            { type: 'string', name: 'contactLabel', label: 'Contact button text (when registration link is empty)' },
+            { type: 'string', name: 'contactNote', label: 'Contact button note (when registration link is empty)' },
           ]),
         ]),
       ],
@@ -762,6 +794,7 @@ export const corePages: Collection = {
           isTitle: true,
           required: true,
         },
+        metaDescription,
         {
           type: 'string',
           name: 'heading',
@@ -771,7 +804,7 @@ export const corePages: Collection = {
         {
           type: 'string',
           name: 'description',
-          label: 'Introduction / search description',
+          label: 'Introduction',
           ui: { component: 'textarea' },
         },
         sectionList([contactConnection, ...sharedSectionTemplates]),
@@ -788,6 +821,7 @@ export const corePages: Collection = {
           isTitle: true,
           required: true,
         },
+        metaDescription,
         {
           type: 'string',
           name: 'heading',
@@ -797,7 +831,7 @@ export const corePages: Collection = {
         {
           type: 'string',
           name: 'description',
-          label: 'Introduction / search description',
+          label: 'Introduction',
           ui: { component: 'textarea' },
         },
         sections([

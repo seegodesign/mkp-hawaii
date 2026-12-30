@@ -10,17 +10,17 @@ import { CalendarDays, HandHeart, DoorOpen, UsersRound } from "@lucide/astro";
 import Icon from "./Icon.astro";
 import CommunityCoordinators from "./CommunityCoordinators.astro";
 import { safeLink } from "../lib/page-paths";
+import { noteLinks } from "../lib/note-links";
 import "../styles/circles.css";
 interface Props {
   data: CirclesPage;
 }
 const { data } = Astro.props;
-const hasCoordinators = data.sections?.some((section) => section?.__typename === "PageCirclesSectionsCoordinators");
 const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpen, group: UsersRound };
 
 ---
 
-<SiteHeader active="circles" />
+<SiteHeader active="groups" />
 <main data-tina-field={tinaField(data, "sections")} id="main-content" class="circles-page">
   <Hero
     variant="circles"
@@ -38,9 +38,6 @@ const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpe
     <p slot="description" data-tina-field={tinaField(data, "description")}>
       {data.description}
     </p>
-    {hasCoordinators && <a class="button" href="#island-coordinators">
-      Connect on your island <span aria-hidden="true">↓</span>
-    </a>}
   </Hero>
   {data.sections?.map((section, sectionIndex) => {
     if (!section) return null;
@@ -102,7 +99,7 @@ const circleIcons = { calendar: CalendarDays, practice: HandHeart, open: DoorOpe
                         <p class="circles-open-host" data-tina-field={tinaField(group, "host")}>{group.host}</p>
                         <p data-tina-field={tinaField(group, "schedule")}>{group.schedule}</p>
                         <p class="circles-open-format" data-tina-field={tinaField(group, "format")}>{group.format}</p>
-                        {group.notes && <p class="circles-open-notes" data-tina-field={tinaField(group, "notes")}>{group.notes}</p>}
+                        {group.notes && <p class="circles-open-notes" data-tina-field={tinaField(group, "notes")}>{noteLinks(group.notes).map((part) => part.href ? <a href={part.href} {...externalLinkAttributes(part.href, Astro.url.origin)}>{part.text}</a> : part.text)}</p>}
                       </div>
                       {registrationUrl && (
                         <a class="button" href={registrationUrl} {...externalLinkAttributes(registrationUrl, Astro.url.origin)} data-tina-field={tinaField(group, "registrationUrl")} aria-label={`Register for ${group.name}`}>

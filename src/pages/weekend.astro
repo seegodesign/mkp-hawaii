@@ -9,10 +9,10 @@ const { data } = await getWeekend();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Explore the New Warrior Training Adventure in Hawaii. An immersive personal development weekend for men, with space for honest questions and meaningful connection." />
+    <meta name="description" content={data.page.metaDescription || data.page.description} />
     <meta name="theme-color" content="#153d36" />
     <meta property="og:title" content={data.page.title} />
-    <meta property="og:description" content={data.page.description} />
+    <meta property="og:description" content={data.page.metaDescription || data.page.description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
     <link rel="preload" href="/fonts/lato-regular.ttf" as="font" type="font/ttf" crossorigin />

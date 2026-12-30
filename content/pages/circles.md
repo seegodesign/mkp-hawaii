@@ -1,6 +1,7 @@
 ---
 title: Men's Groups Across Hawaii | MKP Hawaii
-heading: Men's Circles across Hawaii
+metaDescription: Free online and in-person men's circles across the islands. See meeting times and contact a local coordinator.
+heading: Men's Groups across Hawaii
 description: 'MKP''s circles provide regular support, accountability, and growth to successfully navigate the challenges of daily life. Groups meet on Oahu, Maui, Kauai, and the Island of Hawaii, as well as online.'
 heroImage: /uploads/mens-circle.png
 sections:
@@ -14,20 +15,6 @@ sections:
       - 'In a world that often expects men to figure everything out on their own, we offer a place to put down the armor, speak honestly, and be heard without judgment.'
       - 'We don''t try to "fix" each other. We don''t give unsolicited advice. We honor confidentiality, challenge each other with compassion, and take responsibility for our own growth.'
     _template: tradition
-  - howItWorks:
-      - icon: calendar
-        title: We meet regularly
-        description: 'Groups typically meet weekly or biweekly for 2 to 3 hours in a confidential, peer-led circle. Each group sets its own schedule and format.'
-      - icon: practice
-        title: We take the work home
-        description: 'We practice active listening, speaking from our own experience with ‘I’ statements, setting boundaries, resolving conflict, and following through on commitments.'
-      - icon: open
-        title: Open Circles
-        description: 'Open Circles welcome men who are new to this work, with no prior MKP training required. They offer a way to experience a circle, share honestly, and meet other men. Ask your island coordinator about available options.'
-      - icon: group
-        title: I-Groups
-        description: 'Integration Groups (I-Groups) offer ongoing practice and support, typically for men who have completed the New Warrior Training Adventure (NWTA). Each group sets its own membership and visitor agreements; your coordinator can help you find a fit.'
-    _template: format
   - openCircles:
       heading: Open Circles
       description: 'Open Circles welcome men new to MKP and men''s work. They''re a good introduction to the organization and the men involved. '
@@ -38,9 +25,10 @@ sections:
           schedule: 'Every four weeks on Sunday · 6:30 pm – 8:30 pm HST. Next date: 1/24/27'
           format: Online (via Zoom)
           notes: |-
-            RSVP to Joseph Kohn (requested, not required): 808-359-6605 or Joseph.Kohn@att.net
+            RSVP to Joseph Kohn (requested, not required):
+            808-359-6605 or Joseph.Kohn@att.net
 
-            The Join Meeting Link is: https://mkpusa.zoom.us/j/86703334606?pwd=Spruyx0FALp5imKKMm7ObjbZCvHxGN.1
+            [Join the Zoom meeting](https://mkpusa.zoom.us/j/86703334606?pwd=Spruyx0FALp5imKKMm7ObjbZCvHxGN.1)
             Meeting ID is: 867 0333 4606
             The Passcode is: 657869
           registrationUrl: 'https://bk271.infusionsoft.app/app/form/hawaii-omg'

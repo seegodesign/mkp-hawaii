@@ -1,5 +1,6 @@
 ---
 import { safeLink } from "../lib/page-paths";
+import { noteLinks } from "../lib/note-links";
 import { externalLinkAttributes } from "../lib/link-attributes";
 import { sectionElementId } from "../lib/section-ids";
 import { tinaField } from "@tinacms/astro";
@@ -11,17 +12,6 @@ interface Props {
   data: FaqPage;
 }
 const { data } = Astro.props;
-const questionLinks = data.sections?.flatMap((section, sectionIndex) =>
-  section?.__typename === "PageFaqSectionsQuestions"
-    ? (section.questions || []).flatMap((item, index) => item ? [{
-      id: sectionElementId(data.sections, sectionIndex, `faq-question-${index}`),
-      question: item.question,
-    }] : [])
-    : []
-) || [];
-const hasQuestions = data.sections?.some((section) => section?.__typename === "PageFaqSectionsQuestions");
-const featuredQuestions = [0, 3, 11].flatMap((index) => questionLinks[index] ? [questionLinks[index]] : []);
-
 // Keep CMS answers plain text, with paragraphs and consecutive bullet lines.
 function answerBlocks(answer: string) {
   const blocks: { type: "paragraph" | "list"; lines: string[] }[] = [];
@@ -55,32 +45,13 @@ function answerBlocks(answer: string) {
         </svg>
       </div>
       <div class="faq-hero-copy">
-        <h2>No such thing as a bad question. We've got answers.</h2>
         <p
           class="faq-description"
           data-tina-field={tinaField(data, "description")}
         >
           {data.description}
         </p>
-        {hasQuestions && <a class="text-link faq-browse" href="#faq-questions">
-          Explore the answers <span aria-hidden="true">↓</span>
-        </a>}
       </div>
-      {featuredQuestions.length > 0 && <faq-featured-links>
-        <nav class="faq-featured" aria-label="Common questions">
-          {featuredQuestions.map(({ id, question }, position) => (
-            <a class="faq-featured-link" href={`#${id}`}>
-              <span class="faq-featured-number" aria-hidden="true">
-                0{position + 1}
-              </span>
-              <span>{question}</span>
-              <span class="faq-featured-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          ))}
-        </nav>
-      </faq-featured-links>}
     </div>
   </section>
   {data.sections?.map((section, sectionIndex) => {
@@ -112,11 +83,11 @@ function answerBlocks(answer: string) {
                         block.type === "list" ? (
                           <ul>
                             {block.lines.map((line) => (
-                              <li>{line}</li>
+                              <li>{noteLinks(line).map((part) => part.href ? <a href={part.href} {...externalLinkAttributes(part.href, Astro.url.origin)}>{part.text}</a> : part.text)}</li>
                             ))}
                           </ul>
                         ) : (
-                          <p>{block.lines[0]}</p>
+                          <p>{noteLinks(block.lines[0]).map((part) => part.href ? <a href={part.href} {...externalLinkAttributes(part.href, Astro.url.origin)}>{part.text}</a> : part.text)}</p>
                         ),
                       )}
                     </div>
@@ -143,10 +114,6 @@ function answerBlocks(answer: string) {
 <SiteFooter />
 
 <style>
-  faq-featured-links {
-    display: contents;
-  }
-
   .faq-hero {
     background: var(--cream);
     color: var(--navy);
@@ -177,63 +144,11 @@ function answerBlocks(answer: string) {
     color: var(--yellow);
     transform: rotate(-2deg);
   }
-  .faq-hero h2 {
-    font-size: var(--text-hero);
-    line-height: 1.06;
-    font-weight: 700;
-    letter-spacing: -0.045em;
-  }
   .faq-description {
-    margin-top: var(--space-6);
     max-width: 540px;
     font-size: var(--text-body);
     line-height: 1.7;
     color: var(--text);
-  }
-  .faq-browse {
-    margin-top: var(--space-6);
-  }
-  .faq-browse:hover {
-    color: var(--teal-bright);
-  }
-  .faq-featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--sage-muted);
-  }
-  .faq-featured-link {
-    display: grid;
-    grid-template-columns: 24px 1fr 20px;
-    align-items: start;
-    gap: var(--space-4);
-    padding: 28px var(--space-6);
-    font-size: var(--text-body);
-    font-weight: 700;
-    line-height: 1.45;
-    text-decoration: none;
-  }
-  .faq-featured-link:first-child {
-    padding-left: 0;
-  }
-  .faq-featured-link:last-child {
-    padding-right: 0;
-  }
-  .faq-featured-link + .faq-featured-link {
-    border-left: 1px solid var(--sage-muted);
-  }
-  .faq-featured-number {
-    font-size: var(--text-caption);
-    font-weight: 700;
-    color: var(--text-muted);
-    padding-top: var(--space-1);
-  }
-  .faq-featured-arrow {
-    font-size: var(--text-title);
-    line-height: 1;
-  }
-  .faq-featured-link:hover {
-    background: var(--yellow);
   }
   .faq-item {
     scroll-margin-top: 110px;
@@ -292,18 +207,6 @@ function answerBlocks(answer: string) {
     .faq-hero h2 {
       font-size: var(--text-hero);
     }
-    .faq-featured {
-      grid-template-columns: 1fr;
-    }
-    .faq-featured-link,
-    .faq-featured-link:first-child,
-    .faq-featured-link:last-child {
-      padding: var(--space-5) var(--space-1);
-    }
-    .faq-featured-link + .faq-featured-link {
-      border-left: 0;
-      border-top: 1px solid var(--border);
-    }
   }
   @media (max-width: 560px) {
     .faq-hero-inner {
@@ -335,31 +238,3 @@ function answerBlocks(answer: string) {
     }
   }
 </style>
-
-<script>
-  class FaqFeaturedLinks extends HTMLElement {
-    connectedCallback() {
-      this.addEventListener("click", this.openAnswer);
-    }
-
-    disconnectedCallback() {
-      this.removeEventListener("click", this.openAnswer);
-    }
-
-    private openAnswer = (event: MouseEvent) => {
-      const link = event.target instanceof Element
-        ? event.target.closest<HTMLAnchorElement>("a.faq-featured-link")
-        : null;
-      if (!link) return;
-      const question = document.getElementById(link.hash.slice(1));
-      if (question instanceof HTMLDetailsElement) {
-        question.open = true;
-        question.querySelector("summary")?.focus({ preventScroll: true });
-      }
-    };
-  }
-
-  if (!customElements.get("faq-featured-links")) {
-    customElements.define("faq-featured-links", FaqFeaturedLinks);
-  }
-</script>

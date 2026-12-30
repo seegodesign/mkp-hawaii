@@ -5,7 +5,7 @@ import '../styles/system.css';
 import { getNavigation } from '../lib/tina/custom-pages';
 import { safeLink } from '../lib/page-paths';
 import { tinaField } from '@tinacms/astro';
-interface Props { active?: 'home' | 'weekend' | 'faq' | 'circles' | 'contact'; activePath?: string; }
+interface Props { active?: 'home' | 'weekend' | 'faq' | 'groups' | 'contact'; activePath?: string; }
 const { active = 'home', activePath } = Astro.props;
 const currentPath = activePath || (active === 'home' ? '/' : `/${active}/`);
 const navigation = await getNavigation();

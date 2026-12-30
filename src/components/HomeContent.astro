@@ -1,6 +1,7 @@
 ---
 import MarkdownLink from './MarkdownLink.astro';
 import { externalLinkAttributes } from '../lib/link-attributes';
+import { safeLink } from '../lib/page-paths';
 import Hero from "./Hero.astro";
 import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { sectionElementId } from "../lib/section-ids";
@@ -47,9 +48,6 @@ const valueIcons: Record<string, typeof UsersRound> = {
     <div slot="description" class="hero-description" data-tina-field={tinaField(data, "body")}>
       <TinaMarkdown components={{ a: MarkdownLink }} content={data.body} />
     </div>
-    <a class="button" href="/contact/">
-      Get Involved <Icon name="arrow" />
-    </a>
   </Hero>
   {data.sections?.map((section, sectionIndex) => {
     if (!section) return null;
@@ -123,8 +121,8 @@ const valueIcons: Record<string, typeof UsersRound> = {
                 <p data-tina-field={tinaField(section, "circlesDescription")}>
                   {section.circlesDescription}
                 </p>
-                <a class="button" href="/circles/">
-                  Explore Men’s Circles <Icon name="arrow" />
+                <a class="button" href="/groups/">
+                  Explore Men’s Groups <Icon name="arrow" />
                 </a>
               </div>
               <div class="home-circles-visual">
@@ -200,6 +198,12 @@ const valueIcons: Record<string, typeof UsersRound> = {
                             <div>
                               <dt>Place</dt>
                               <dd>{event.location}</dd>
+                            </div>
+                          )}
+                          {event.zoomUrl && /^https:\/\//i.test(event.zoomUrl) && safeLink(event.zoomUrl) && (
+                            <div>
+                              <dt>Zoom</dt>
+                              <dd><a class="text-link" href={safeLink(event.zoomUrl)} {...externalLinkAttributes(safeLink(event.zoomUrl), Astro.url.origin)} data-tina-field={tinaField(event, "zoomUrl")}>Join on Zoom</a></dd>
                             </div>
                           )}
                           <div>

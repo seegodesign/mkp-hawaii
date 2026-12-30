@@ -9,6 +9,7 @@ import contentReload from './scripts/content-reload.mjs';
 export default defineConfig({
   session: false,
   redirects: {
+    "/circles/": { destination: "/groups/", status: 301 },
     "/get-involved/": { destination: "/contact/", status: 301 },
   },
   adapter: cloudflare({

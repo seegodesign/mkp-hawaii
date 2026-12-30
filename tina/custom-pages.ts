@@ -66,7 +66,8 @@ export const customPages: Collection = {
     {
       type: 'string',
       name: 'description',
-      label: 'Search and sharing description',
+      label: 'Meta description',
+      description: 'Used in search results and when sharing this page.',
       required: true,
       ui: { component: 'textarea' },
     },

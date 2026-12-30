@@ -1,5 +1,6 @@
 ---
 title: New Warrior Training Adventure NWTA Weekend in Hawaii | MKP Hawaii
+metaDescription: 'A transformative 48-hour men''s retreat weekend held in Hawaii. Dates, cost, what to expect and how to register.'
 heading: New Warrior Training Adventure
 description: The NWTA is a life affirming personal development event.  It’s the most widely recognized modern initiation experience for men in the world.
 heroImage: /uploads/heros/nwta-hawaii.avif
@@ -22,6 +23,19 @@ sections:
     _template: invitation
   - heading: 'Next Hawaii NWTA: March 2027 on Maui'
     description: 'Join us for a personal adventure at Camp Maluhia on Maui. '
+    bookingImage: /uploads/heros/nwta-hawaii.avif
+    bookingImageAlt: Men gathered together on a lawn overlooking the Hawaii coast
+    caption: Show up as you are.
+    captionEmphasis: Discover what’s possible.
+    regularPrice: $895
+    priceUnit: per person
+    inclusions:
+      - Includes integration training
+      - Includes nudity
+    registerLabel: Register for the Weekend
+    registerNote: Take the next step. Show up as you are.
+    contactLabel: Ask about registration
+    contactNote: Connect with the Hawaii team to reserve your place.
     _template: booking
   - practicalLogistics:
       - 'Duration: 48 hours, Friday evening to Sunday afternoon.'

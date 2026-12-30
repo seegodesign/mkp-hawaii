@@ -1,9 +1,20 @@
 ---
 title: Frequently Asked Questions | MKP Hawaii
+metaDescription: Questions and answers about men’s groups and the NWTA retreat weekend.
 heading: FAQ
 description: 'Get to know MKP Hawaii, our men’s circles, and the New Warrior Training Adventure. There’s room for curiosity, skepticism, and honest questions.'
 sections:
   - questions:
+      - question: Is there a men's group on Maui?
+        answer: Yes. MKP Hawaii has men's groups on Maui. Contact the Maui coordinator through the [Groups page](/groups/#island-coordinators) to ask about current meeting times, locations, and which group may be a good fit.
+      - question: When is the next New Warrior weekend in Hawaii?
+        answer: The next Hawaii New Warrior Training Adventure is listed for March 12–14, 2027, on Maui. Visit the [Weekend page](/weekend/#booking) for current details and registration information.
+      - question: How much does the NWTA cost?
+        answer: The upcoming Hawaii weekend lists an early-bird price of $795 per person through January 29, 2027, with a regular price of $895. Visit the [Weekend page](/weekend/#booking) or contact the team to confirm current pricing.
+      - question: Is there financial help?
+        answer: Financial assistance and payment plans are often available for the NWTA. Availability can vary, so [contact the Hawaii team](/contact/) to ask about options for the upcoming weekend.
+      - question: Can I try a men's group online first?
+        answer: Yes. Hawaii and national Open Circles meet online and welcome men who are new to MKP. Visit the [Groups page](/groups/) for the current listings and registration details.
       - question: Who is MKP Hawaii?
         answer: 'MKP Hawaii is a chapter of The ManKind Project, a global nonprofit [501 (c)(3)] organization that is non-religious and non-partisan. MKP conducts challenging and rewarding programs for men at every stage of life.'
       - question: Is MKP a cult or high control organization?

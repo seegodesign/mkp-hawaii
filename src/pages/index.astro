@@ -13,7 +13,9 @@ const { data } = await getHome();
 		<link rel="icon" type="image/webp" href="/uploads/MKPUSA_favicon.webp" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Join the ManKind Project Hawaii: a brotherhood of men committed to personal growth, emotional integrity, and service to our communities." />
+		<meta name="description" content={data.page.metaDescription || "Join the ManKind Project Hawaii: a brotherhood of men committed to personal growth, emotional integrity, and service to our communities."} />
+		<meta property="og:title" content={data.page.title} />
+		<meta property="og:description" content={data.page.metaDescription || "Join the ManKind Project Hawaii: a brotherhood of men committed to personal growth, emotional integrity, and service to our communities."} />
 		<meta name="theme-color" content="#0c192a" />
 		<link rel="preload" href="/fonts/lato-regular.ttf" as="font" type="font/ttf" crossorigin />
 		<title>{data.page.title}</title>
