@@ -38,8 +38,6 @@ sections:
           schedule: 'Every four weeks on Sunday · 6:30 pm – 8:30 pm HST'
           format: Online (via Zoom)
           notes: |-
-            Next date: Jan 24, 2027
-
             RSVP to Joseph Kohn (requested, not required): 808-359-6605 or Joseph.Kohn@att.net
 
             The Join Meeting Link is: https://mkpusa.zoom.us/j/86703334606?pwd=Spruyx0FALp5imKKMm7ObjbZCvHxGN.1
