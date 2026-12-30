@@ -6,10 +6,10 @@ sections:
   - questions:
       - question: Who is MKP Hawaii?
         answer: 'MKP Hawaii is a chapter of The ManKind Project, a global nonprofit [501 (c)(3)] organization that is non-religious and non-partisan. MKP conducts challenging and rewarding programs for men at every stage of life.'
-      - question: Is MKP a cult?
+      - question: Is MKP a cult or high control organization?
         answer: |-
           No. We're a community of ordinary men who come together to support each other in becoming better men.
-          We don't follow a guru, subscribe to a particular religion, or tell anyone what to believe. We encourage men to think for themselves, take responsibility for their lives, and make their own choices.
+          We don't follow a guru, subscribe to an ideology, or tell anyone what to believe. We encourage men to think for themselves, take responsibility for their lives, and make their own choices.
           There's no expectation that you abandon your beliefs, change your lifestyle, or devote your life to MKP. We're simply men who have discovered that life is better when we don't have to figure everything out alone.
       - question: Is MKP a religious or spiritual organization?
         answer: |-
