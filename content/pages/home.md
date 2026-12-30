@@ -4,9 +4,9 @@ heading: Connection. Support. Transformation.
 heroImage: /uploads/heros/mkp-hawaii-hero-1.avif
 sections:
   - aboutMkp: |
-      The ManKind Project is men’s community for the 21st Century. We've hosted peer-facilitated **men's circles** and life-changing  **personal development programs** for four decades. We are non-profit, non-religious, and non-partisan.
+      The ManKind Project is men’s community for the 21st Century. We've hosted peer-facilitated **[men's circles](/circles)** and life-changing  **personal development programs** for four decades. We are non-profit, non-religious, and non-partisan.
     whyWeExist: |
-      We support the powerful brilliance of men pursuing lives of integrity, authenticity, and service. We believe that emotionally mature, purpose-driven, and compassionate men can help heal ourselves and society. We care deeply about our families, communities, and the planet.  
+      We support the powerful brilliance of men pursuing lives of integrity, authenticity, and service. We believe that emotionally mature, purpose-driven, and compassionate men can help heal ourselves and society. We care deeply about our families, communities, and the planet.
     aboutHeading: What is MKP?
     whyHeading: Why we exist
     _template: introduction
