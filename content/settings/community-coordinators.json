@@ -5,6 +5,7 @@
       "circleCount": 1,
       "locations": "Kapa'a",
       "name": "Adam Marchacos",
+      "photo": "/uploads/coordinators/adam-marchacos.avif",
       "email": "adammarchacos@gmail.com",
       "phone": "(808) 977-2334",
       "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/kauai/",
@@ -22,6 +23,7 @@
       "circleCount": 4,
       "locations": "Kihei, Wailuku, Haiku, and Upcountry",
       "name": "Steven Kimmelman",
+      "photo": "/uploads/coordinators/steven-k.avif",
       "email": "steven.kimmelman@gmail.com",
       "phone": "(707) 888-3111",
       "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/maui/",
@@ -49,6 +51,7 @@
     {
       "island": "Oahu",
       "name": "Wayne Bow",
+      "photo": "/uploads/coordinators/wayne-bow.avif",
       "email": "waynebow@mkp.org",
       "phone": "(808) 282-2230",
       "sourceUrl": "https://hawaii.mkpusa.org/mkp-local/oahu/",
